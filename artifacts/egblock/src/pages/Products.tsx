@@ -2,13 +2,13 @@ import { useState, useEffect } from "react";
 import { useSearch } from "wouter";
 import { Link } from "wouter";
 import { Filter, ArrowRight, SlidersHorizontal } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { products, categories, categorySymbol, type ProductCategory } from "@/data/products";
 import PageHeader from "@/components/PageHeader";
 import ProductCard from "@/components/ProductCard";
 
-const allLabel = "All Products";
-
 export default function Products() {
+  const { t } = useTranslation();
   const search = useSearch();
   const params = new URLSearchParams(search);
   const urlCategory = params.get("category") as ProductCategory | null;
@@ -18,15 +18,14 @@ export default function Products() {
     if (urlCategory) setActiveCategory(urlCategory);
   }, [urlCategory]);
 
-  const filtered =
-    activeCategory === "all" ? products : products.filter((p) => p.category === activeCategory);
+  const filtered = activeCategory === "all" ? products : products.filter((p) => p.category === activeCategory);
 
   return (
     <main className="pt-16 overflow-x-hidden">
       <PageHeader
-        tag="Product Catalog"
-        title="Our Products"
-        subtitle="Heavy density concrete products manufactured to Egyptian Standards (1292-2015). Every product certified, every delivery on time."
+        tag={t("products.header.tag")}
+        title={t("products.header.title")}
+        subtitle={t("products.header.subtitle")}
         testId="products-header"
         headingTestId="products-heading"
       />
@@ -39,10 +38,8 @@ export default function Products() {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`p-5 text-left border transition-all duration-300 ${
-                  activeCategory === cat.id
-                    ? "border-orange-500 bg-orange-500/10"
-                    : "border-gray-700 hover:border-gray-500"
+                className={`p-5 text-start border transition-all duration-300 ${
+                  activeCategory === cat.id ? "border-orange-500 bg-orange-500/10" : "border-gray-700 hover:border-gray-500"
                 }`}
                 data-testid={`category-overview-${cat.id}`}
               >
@@ -50,10 +47,10 @@ export default function Products() {
                   {categorySymbol[cat.id]}
                 </div>
                 <div className={`font-display font-bold text-sm uppercase tracking-wide ${activeCategory === cat.id ? "text-orange-500" : "text-gray-400"}`}>
-                  {cat.label}
+                  {t(`categories.${cat.id}.label`)}
                 </div>
                 <div className="text-xs text-gray-600 mt-1">
-                  {products.filter((p) => p.category === cat.id).length} products
+                  {t("products.categoryOverview.count", { count: products.filter((p) => p.category === cat.id).length })}
                 </div>
               </button>
             ))}
@@ -65,9 +62,9 @@ export default function Products() {
       <section className="bg-gray-50 border-b border-gray-200 sticky top-16 z-30" data-testid="filter-bar">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
           <div className="flex items-center gap-3 overflow-x-auto">
-            <div className="flex items-center gap-2 text-gray-500 shrink-0 mr-2">
+            <div className="flex items-center gap-2 text-gray-500 shrink-0 me-2">
               <SlidersHorizontal size={15} />
-              <span className="font-semibold uppercase text-xs tracking-wider">Filter:</span>
+              <span className="font-semibold uppercase text-xs tracking-wider">{t("products.filter.label")}</span>
             </div>
             {(["all", ...categories.map((c) => c.id)] as const).map((cat) => (
               <button
@@ -80,11 +77,11 @@ export default function Products() {
                 }`}
                 data-testid={`filter-btn-${cat}`}
               >
-                {cat === "all" ? allLabel : categories.find((c) => c.id === cat)?.label ?? cat}
+                {cat === "all" ? t("products.filter.all") : t(`categories.${cat}.label`)}
               </button>
             ))}
-            <div className="ml-auto shrink-0 text-sm text-gray-400 font-semibold">
-              {filtered.length} product{filtered.length !== 1 ? "s" : ""}
+            <div className="ms-auto shrink-0 text-sm text-gray-400 font-semibold">
+              {t("products.filter.count", { count: filtered.length })}
             </div>
           </div>
         </div>
@@ -96,7 +93,7 @@ export default function Products() {
           {filtered.length === 0 ? (
             <div className="text-center py-24 text-gray-400">
               <Filter size={40} className="mx-auto mb-4 opacity-30" />
-              <p className="font-display font-bold text-xl uppercase">No products found</p>
+              <p className="font-display font-bold text-xl uppercase">{t("products.filter.all")}</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -113,12 +110,12 @@ export default function Products() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
             <div>
-              <h3 className="font-display font-bold text-xl text-gray-900 uppercase mb-1">All Products Use Premium Raw Materials</h3>
-              <p className="text-gray-500 text-sm">High grade Portland cement · Dolomite aggregates · Sand · Usable after 28 days from production date</p>
+              <h3 className="font-display font-bold text-xl text-gray-900 uppercase mb-1">{t("products.materials.title")}</h3>
+              <p className="text-gray-500 text-sm">{t("products.materials.text")}</p>
             </div>
             <Link href="/contact">
-              <button className="shrink-0 bg-orange-500 hover:bg-orange-600 text-white px-7 py-3 font-display font-bold uppercase tracking-wider text-sm transition-colors flex items-center gap-2" data-testid="request-quote-btn">
-                Request Quote <ArrowRight size={15} />
+              <button className="shrink-0 bg-orange-500 hover:bg-orange-600 text-white px-7 py-3 font-display font-bold uppercase tracking-wider text-sm transition-colors flex items-center gap-2 rtl:flex-row-reverse" data-testid="request-quote-btn">
+                {t("products.materials.cta")} <ArrowRight size={15} className="rtl:rotate-180" />
               </button>
             </Link>
           </div>

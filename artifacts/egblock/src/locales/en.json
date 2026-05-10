@@ -1,0 +1,412 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "products": "Products",
+    "projects": "Projects",
+    "certificates": "Certificates",
+    "contact": "Contact",
+    "getQuote": "Get a Quote"
+  },
+  "footer": {
+    "tagline": "Egypt's premier construction materials manufacturer. Built on a foundation of quality, innovation, and trust since our founding.",
+    "products": "Products",
+    "company": "Company",
+    "contact": "Contact",
+    "rights": "All rights reserved.",
+    "certified": "Egyptian Standards (1292-2015) Certified"
+  },
+  "home": {
+    "hero": {
+      "tag": "Since 2014",
+      "line1": "THE BEST",
+      "line2": "QUALITY",
+      "line3": "YOU CAN HAVE",
+      "description": "Egypt's premier manufacturer of heavy density concrete products — hollow blocks, solid bricks, interlock pavers, and curbstones. Built to last, delivered on time.",
+      "btnProducts": "View Products",
+      "btnContact": "Contact Us",
+      "scroll": "Scroll"
+    },
+    "stats": {
+      "years": { "value": "10+", "label": "Years of Experience" },
+      "companies": { "value": "3", "label": "Companies Merged" },
+      "contractors": { "value": "30+", "label": "Major Contractors" },
+      "standards": { "value": "100%", "label": "Egyptian Standards" }
+    },
+    "intro": {
+      "tag": "Who We Are",
+      "title1": "Built on a Foundation of",
+      "title2": "Excellence",
+      "body1": "EG Block is the result of the merger of three established construction materials companies with over 10 years of combined market experience in Egypt. We specialize in manufacturing and marketing a complete range of heavy density concrete products.",
+      "body2": "Equipped with the finest Turkish production machinery and an extensive transportation fleet, we deliver conformant, certified products to every governorate across Egypt — on schedule, every time.",
+      "cta": "Learn Our Story"
+    },
+    "whyUs": {
+      "certifiedQuality": { "title": "Certified Quality", "desc": "All products conform to Egyptian Standards (1292-2015)" },
+      "turkishMachinery": { "title": "Turkish Machinery", "desc": "Finest Turkish equipment for consistent precision manufacturing" },
+      "nationwideDelivery": { "title": "Nationwide Delivery", "desc": "Large transportation fleet covering all Egyptian governorates" },
+      "trustedByLeaders": { "title": "Trusted by Leaders", "desc": "Preferred supplier for Egypt's top real-estate developers" }
+    },
+    "categories": {
+      "tag": "Product Range",
+      "title": "What We Manufacture",
+      "viewProducts": "View Products"
+    },
+    "featured": {
+      "tag": "Featured",
+      "title": "Top Products",
+      "viewAll": "View All Products"
+    },
+    "cta": {
+      "title1": "Ready to Build",
+      "title2": "with the Best?",
+      "description": "Contact our team today for product specifications, pricing, and project consultation.",
+      "contact": "Contact Us",
+      "browse": "Browse Products"
+    },
+    "clients": {
+      "tag": "Our Track Record",
+      "title1": "Trusted by Egypt's",
+      "title2": "Top Developers",
+      "description": "From Palm Hills to Mövenpick, EG Block has supplied construction materials to Egypt's most prestigious residential, commercial, and hospitality projects.",
+      "viewAll": "View All Projects"
+    }
+  },
+  "about": {
+    "header": {
+      "tag": "About EG Block",
+      "line1": "Built to Last,",
+      "line2": "Made in Egypt",
+      "subtitle": "The result of a strategic merger of three market leaders — delivering precision-manufactured construction materials with unwavering quality since 2014."
+    },
+    "stats": {
+      "years": "Years of Excellence",
+      "companies": "Merged Companies",
+      "categories": "Product Categories",
+      "contractors": "Major Contractors"
+    },
+    "story": {
+      "tag": "Our Story",
+      "title1": "Three Strengths,",
+      "title2": "One Company",
+      "body1": "EG Block was born from a strategic merger of three large, established companies that had been operating in the Egyptian construction materials market for over a decade. By combining our strengths, we created a company with unmatched production capacity, market reach, and technical expertise.",
+      "body2": "We own and operate a set of the finest Turkish construction equipment and building material machinery and production lines. This grants us the capacity to manufacture all kinds of cement products of high quality, conforming to the specifications and standards of Egyptian and international standards.",
+      "body3": "EG Block also excels by owning a large transportation fleet of carriers that enables us to supply all governorates across Egypt with required materials in the agreed time — ensuring every project stays on schedule."
+    },
+    "journey": { "tag": "Our Journey" },
+    "milestones": {
+      "2014": "Three leading construction companies merge to form EG Block",
+      "2016": "Investment in state-of-the-art Turkish production machinery",
+      "2018": "Expansion to three factory locations across Egypt",
+      "2020": "Partnership with Egypt's top 30+ real-estate contractors",
+      "2023": "ISO-compliant processes, Egyptian Standards (1292-2015) certified"
+    },
+    "direction": {
+      "tag": "Direction",
+      "title": "Vision & Mission"
+    },
+    "vision": {
+      "title": "Our Vision",
+      "text": "To be Egypt's most trusted and innovative construction materials company — delivering value through cutting-edge technology, unwavering quality, and a commitment to staying ahead of our customers' expectations at every turn."
+    },
+    "mission": {
+      "title": "Our Mission",
+      "text": "To enhance the business growth of our customers by applying the latest and most advanced construction material manufacturing techniques — producing certified, high-quality products that consistently exceed project specifications and timeline requirements."
+    },
+    "values": [
+      "Quality conformance to Egyptian Standards (1292-2015)",
+      "Reliable nationwide delivery through our own fleet",
+      "Continuous investment in advanced production technology",
+      "Transparent partnerships with contractors and developers",
+      "Consistent product specifications across all production batches",
+      "Environmental responsibility in our manufacturing process"
+    ],
+    "advantages": {
+      "tag": "Advantages",
+      "title": "Why Choose EG Block"
+    },
+    "why": {
+      "turkishMachinery": { "title": "Turkish Machinery", "desc": "We invested in the finest Turkish construction equipment and building material production lines, granting us the capacity to manufacture all kinds of cement products at scale with precision." },
+      "certifiedStandards": { "title": "Egyptian Standards Certified", "desc": "Every product is tested and certified to conform to Egyptian Standards (1292-2015) and is accredited by specialized research institutions in the field of building materials." },
+      "nationwideFleet": { "title": "Nationwide Fleet", "desc": "EG Block owns a large transportation fleet of carriers that enables us to supply all Egyptian governorates with required materials in the agreed time — no exceptions." },
+      "provenTrack": { "title": "Proven Track Record", "desc": "Privileged to have worked with Egypt's top real-estate and construction companies including Hassan Allam Sons, Arab Contractors, Palm Hills, Sodic, and many more." },
+      "internationalStandards": { "title": "International Standards", "desc": "Products conform to both Egyptian and international specifications, accredited by specialized research centers and institutions in building materials manufacturing." },
+      "expertTeam": { "title": "Expert Team", "desc": "Our experienced team of engineers and production specialists ensures every batch meets the highest quality benchmarks before leaving our factories." }
+    },
+    "ctaBtn": "Start Your Project"
+  },
+  "products": {
+    "header": {
+      "tag": "Product Catalog",
+      "title": "Our Products",
+      "subtitle": "Heavy density concrete products manufactured to Egyptian Standards (1292-2015). Every product certified, every delivery on time."
+    },
+    "categoryOverview": { "count": "{{count}} products" },
+    "filter": {
+      "label": "Filter:",
+      "all": "All Products",
+      "count_one": "{{count}} product",
+      "count_other": "{{count}} products"
+    },
+    "materials": {
+      "title": "All Products Use Premium Raw Materials",
+      "text": "High grade Portland cement · Dolomite aggregates · Sand · Usable after 28 days from production date",
+      "cta": "Request Quote"
+    },
+    "card": {
+      "weight": "Weight",
+      "density": "Density",
+      "compressive": "Compressive",
+      "waterAbs": "Water Abs.",
+      "details": "Details",
+      "standard": "ES 1292-2015",
+      "featured": "Featured"
+    }
+  },
+  "productDetail": {
+    "notFound": "Product Not Found",
+    "backToProducts": "Back to Products",
+    "back": "Back to Products",
+    "featuredProduct": "Featured Product",
+    "requestQuote": "Request Quote",
+    "browseMore": "Browse More",
+    "specs": {
+      "title": "Technical Specifications",
+      "dimensions": "Dimensions",
+      "weight": "Average Weight",
+      "density": "Dry Product Density",
+      "compressiveStrength": "Compressive Strength",
+      "fireResistance": "Fire Resistance",
+      "waterAbsorption": "Average Water Absorption",
+      "loadedSurfaceArea": "Loaded Surface Area",
+      "thickness": "Thickness Options",
+      "blocksPerM2": "Blocks per m²",
+      "weightPerM2": "Weight per m²"
+    },
+    "materials": "Raw Materials",
+    "packaging": "Packaging",
+    "standards": "Standards",
+    "usageNote": "Product can be used 28 days from production date.",
+    "colors": "Available Colors",
+    "applications": "Applications & Usage",
+    "relatedTitle": "More",
+    "quickSpec": {
+      "weight": "Weight",
+      "density": "Density",
+      "compressive": "Compressive",
+      "fireResist": "Fire Resist.",
+      "waterAbs": "Water Abs.",
+      "surfaceArea": "Surface Area"
+    }
+  },
+  "projects": {
+    "header": {
+      "tag": "Delivered Projects",
+      "title1": "Our Work",
+      "title2": "Across Egypt",
+      "subtitle": "EG Block has proudly supplied construction materials to Egypt's most prestigious real-estate, commercial, and infrastructure projects, working alongside the nation's top contractors."
+    },
+    "stats": {
+      "projects": "Delivered Projects",
+      "contractors": "Contractors Served",
+      "governorates": "Egyptian Governorates",
+      "partnership": "Years of Partnership"
+    },
+    "byContractor": {
+      "tag": "By Contractor",
+      "title": "Partner Companies",
+      "projectCount_one": "{{count}} project",
+      "projectCount_other": "{{count}} projects"
+    },
+    "fullList": {
+      "tag": "Full List",
+      "title": "All Delivered Projects",
+      "contractor": "Contractor",
+      "project": "Project",
+      "sector": "Sector"
+    },
+    "sectors": {
+      "residential": "Residential",
+      "commercial": "Commercial",
+      "hospitality": "Hospitality",
+      "infrastructure": "Infrastructure",
+      "mixed-use": "Mixed-Use"
+    },
+    "cta": {
+      "title": "Let's Build Your Next Project Together",
+      "subtitle": "Join Egypt's leading contractors in trusting EG Block for your construction materials needs.",
+      "btn": "Contact Us Today"
+    }
+  },
+  "certificates": {
+    "header": {
+      "tag": "Quality Assurance",
+      "title1": "Certified",
+      "title2": "Quality",
+      "subtitle": "Every EG Block product is tested, certified, and verified to conform to Egyptian and international construction standards. Our commitment to quality is not a promise — it is documented proof."
+    },
+    "badges": {
+      "egyptianStandards": "Egyptian Standards",
+      "qualityTested": "Quality Tested",
+      "certifiedMaterials": "Certified Materials",
+      "productionCertified": "Production Certified",
+      "perBatch": "Per Batch",
+      "portlandCement": "Portland Cement",
+      "turkishMachinery": "Turkish Machinery"
+    },
+    "cards": {
+      "tag": "Our Certifications",
+      "title": "Verified Compliance",
+      "testsCovered": "Tests Covered"
+    },
+    "matrix": {
+      "tag": "Testing Parameters",
+      "title": "Quality Control Matrix",
+      "parameter": "Parameter",
+      "method": "Test Method",
+      "frequency": "Frequency",
+      "requirement": "Minimum Requirement"
+    },
+    "promise": {
+      "tag": "Our Promise",
+      "title1": "Quality is Not an Option —",
+      "title2": "It's the Standard",
+      "description": "At EG Block, every product that leaves our factory has been tested, measured, and verified. We don't just claim compliance — we document it. Our accreditation by specialized research institutions means your project is backed by independently verified quality.",
+      "batchCoverage": "Batch testing coverage",
+      "certifiedLabel": "1292-2015 certified",
+      "labFacility": "In-house testing facility",
+      "cureTime": "Cure before field use"
+    },
+    "cta": {
+      "title": "Need Certification Documents?",
+      "subtitle": "Contact us to request official test reports for any product.",
+      "btn": "Request Documents"
+    },
+    "certData": {
+      "cert-1": {
+        "title": "Egyptian Standards Certification",
+        "code": "ES 1292-2015",
+        "description": "All EG Block products fully comply with Egyptian Standards specification 1292-2015 for concrete masonry units. This certification validates dimensions, compressive strength, water absorption, and fire resistance parameters.",
+        "tests": ["Compressive strength", "Water absorption", "Dimensional accuracy", "Fire resistance"],
+        "issuer": "Egyptian Organization for Standardization and Quality"
+      },
+      "cert-2": {
+        "title": "Laboratory Testing Protocol",
+        "code": "QC-LAB-001",
+        "description": "Every production batch undergoes rigorous laboratory testing at our accredited in-house facility. Tests are conducted by specialized engineers in accordance with international building materials research standards.",
+        "tests": ["Batch compressive testing", "Density verification", "Absorption rate measurement", "Visual inspection"],
+        "issuer": "EG Block Internal Quality Control"
+      },
+      "cert-3": {
+        "title": "Raw Materials Certification",
+        "code": "RM-CERT-2015",
+        "description": "Our raw material suppliers — Portland cement, dolomite aggregates, and sand — are certified by national research institutions to confirm chemical composition and mechanical suitability for construction-grade concrete products.",
+        "tests": ["Portland cement grade", "Dolomite purity", "Sand gradation", "Mix proportion validation"],
+        "issuer": "National Building Research Center"
+      },
+      "cert-4": {
+        "title": "Production Quality Assurance",
+        "code": "PQA-2018",
+        "description": "EG Block's Turkish manufacturing machinery and production lines are certified for precision and consistency. The Turkish equipment certification ensures each production run meets exact dimensional and strength specifications.",
+        "tests": ["Machine calibration records", "Output consistency audits", "Production line inspections", "Tolerance verification"],
+        "issuer": "Turkish Equipment Certification Authority"
+      }
+    },
+    "testingMatrix": [
+      { "parameter": "Compressive Strength", "method": "Hydraulic press testing per ES 1292-2015", "frequency": "Per production batch", "min": "13.1 MPa (solid) / 4.14 MPa (hollow non-bearing)" },
+      { "parameter": "Water Absorption", "method": "Immersion and drying cycle per standard", "frequency": "Per production batch", "min": "Max 5% average" },
+      { "parameter": "Dimensional Accuracy", "method": "Calibrated measurement tools", "frequency": "Continuous sampling", "min": "Within ±2% tolerance" },
+      { "parameter": "Fire Resistance", "method": "Furnace test per Egyptian fire standards", "frequency": "Per product type", "min": "1–3 hours per product spec" },
+      { "parameter": "Density", "method": "Weight-to-volume ratio testing", "frequency": "Per production batch", "min": "2000–2200 kg/m³" }
+    ]
+  },
+  "contact": {
+    "header": {
+      "tag": "Get In Touch",
+      "title1": "Contact",
+      "title2": "EG Block",
+      "subtitle": "Ready to start your project? Our team is available to discuss specifications, pricing, delivery schedules, and bulk orders across all Egyptian governorates."
+    },
+    "quickBar": {
+      "hours": "Sat – Thu, 8am – 6pm"
+    },
+    "form": {
+      "tag": "Send a Message",
+      "title": "Get a Quote",
+      "success": {
+        "title": "Message Sent!",
+        "body": "Thank you for contacting EG Block. Our team will get back to you within 24 hours.",
+        "another": "Send Another Message"
+      },
+      "name": "Full Name *",
+      "namePlaceholder": "Your full name",
+      "phone": "Phone Number *",
+      "phonePlaceholder": "010 XXXX XXXX",
+      "email": "Email Address",
+      "emailPlaceholder": "your@email.com (optional)",
+      "message": "Message *",
+      "messagePlaceholder": "Describe your project, required products, quantities, and any specific requirements...",
+      "submit": "Send Message"
+    },
+    "info": {
+      "tag": "Contact Info",
+      "title": "Reach Us Directly",
+      "phones": "Phone Numbers",
+      "email": "Email",
+      "hours": "Working Hours",
+      "satToThu": "Saturday – Thursday",
+      "satHours": "8:00 AM – 6:00 PM",
+      "friday": "Friday",
+      "fridayStatus": "Closed"
+    },
+    "locations": {
+      "tag": "Locations",
+      "title": "Our Offices & Factories",
+      "headOffice": "Head Office",
+      "factory": "Factory",
+      "nasr": {
+        "name": "Nasr City HQ",
+        "address": "13 Abd Elhamid Lotfy St, Last Makram Ebeid\nIn front of Hours School\nNasr City, Cairo"
+      },
+      "badr": {
+        "name": "Badr City Factory",
+        "address": "Industrial Area\n800 Acres — Plot 3 & Plot 4\nBadr City"
+      },
+      "ramadan": {
+        "name": "10th of Ramadan",
+        "address": "Industrial Zone\n710 Acres — Plot 50 & Plot 51\n10th of Ramadan City"
+      },
+      "october": {
+        "name": "6th of October",
+        "address": "Mariouteya Axis\nWhite Road\n6th of October City"
+      }
+    }
+  },
+  "categories": {
+    "hollow-blocks": {
+      "label": "Hollow Blocks",
+      "description": "Heavy density concrete hollow blocks for load-bearing and non-load-bearing wall construction."
+    },
+    "solid-bricks": {
+      "label": "Solid Bricks",
+      "description": "High-density solid bricks conforming to Egyptian standards for durable structural applications."
+    },
+    "interlock": {
+      "label": "Interlock Pavers",
+      "description": "Interlocking concrete pavers in multiple shapes and colors for roads, walkways, and landscapes."
+    },
+    "curbstones": {
+      "label": "Curbstones",
+      "description": "Precision-formed curbstones for road separation, garden edging, and vehicle barriers."
+    }
+  },
+  "common": {
+    "featured": "Featured",
+    "esStandard": "ES 1292-2015",
+    "viewDetails": "View Details",
+    "learnMore": "Learn More",
+    "requestQuote": "Request Quote",
+    "contactUs": "Contact Us",
+    "scrollDown": "Scroll"
+  }
+}

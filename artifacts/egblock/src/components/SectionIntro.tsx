@@ -19,35 +19,26 @@ export default function SectionIntro({
   className,
 }: SectionIntroProps) {
   return (
-    <div className={cn("mb-14", centered && "text-center", className)}>
-      <div
-        className={cn(
-          "flex items-center gap-3 mb-4",
-          centered && "justify-center",
-        )}
-      >
+    <div className={cn("mb-14", centered && "text-center", !centered && "rtl:text-right", className)}>
+      <div className={cn("flex items-center gap-3 mb-4", centered && "justify-center", !centered && "rtl:flex-row-reverse rtl:justify-end")}>
         <div className="h-px w-8 bg-orange-500" />
         <span className="text-orange-500 font-display font-bold uppercase tracking-widest text-sm">
           {tag}
         </span>
         {centered && <div className="h-px w-8 bg-orange-500" />}
       </div>
-      <h2
-        className={cn(
-          "font-display font-black text-4xl lg:text-5xl uppercase leading-tight",
-          dark ? "text-white" : "text-gray-900",
-        )}
-      >
+      <h2 className={cn(
+        "font-display font-black text-4xl lg:text-5xl uppercase leading-tight",
+        dark ? "text-white" : "text-gray-900",
+      )}>
         {title}
       </h2>
       {description && (
-        <p
-          className={cn(
-            "mt-4 max-w-2xl leading-relaxed",
-            centered && "mx-auto",
-            dark ? "text-gray-400" : "text-gray-500",
-          )}
-        >
+        <p className={cn(
+          "mt-4 max-w-2xl leading-relaxed",
+          centered && "mx-auto",
+          dark ? "text-gray-400" : "text-gray-500",
+        )}>
           {description}
         </p>
       )}

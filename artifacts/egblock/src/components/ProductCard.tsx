@@ -1,60 +1,70 @@
 import { Link } from "wouter";
 import { ArrowRight, Star } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import type { Product } from "@/data/products";
 import { categoryVisual, categorySymbol } from "@/data/products";
+import { productImages } from "@/data/images";
 
 interface ProductCardProps {
   product: Product;
   showFeaturedBadge?: boolean;
 }
 
-export default function ProductCard({
-  product,
-  showFeaturedBadge = false,
-}: ProductCardProps) {
+export default function ProductCard({ product, showFeaturedBadge = false }: ProductCardProps) {
+  const { t } = useTranslation();
+  const imgSrc = productImages[product.id];
+
+  const specs = [
+    { label: t("products.card.weight"),     value: product.weight },
+    { label: t("products.card.density"),    value: product.density },
+    { label: t("products.card.compressive"), value: product.compressiveStrength.split("/")[0].split("(")[0].trim() },
+    { label: t("products.card.waterAbs"),   value: product.waterAbsorption },
+  ];
+
   return (
     <Link href={`/products/${product.id}`}>
       <div
         className="bg-white border border-gray-200 group hover:border-orange-500/40 hover:shadow-xl transition-all duration-300 cursor-pointer overflow-hidden h-full flex flex-col"
         data-testid={`product-card-${product.id}`}
       >
-        {/* Visual */}
-        <div
-          className={`bg-gradient-to-br ${categoryVisual[product.category]} h-44 flex items-center justify-center relative overflow-hidden shrink-0`}
-        >
+        {/* Visual / Image */}
+        <div className={`bg-gradient-to-br ${categoryVisual[product.category]} h-44 flex items-center justify-center relative overflow-hidden shrink-0`}>
+          {imgSrc && (
+            <img
+              src={imgSrc}
+              alt={product.name}
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-70 group-hover:scale-105 transition-all duration-500"
+              onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+            />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
           <div className="absolute inset-0 opacity-5">
             {[...Array(5)].map((_, i) => (
               <div
                 key={i}
                 className="absolute border border-orange-500/40"
-                style={{
-                  width: `${(i + 1) * 30}px`,
-                  height: `${(i + 1) * 30}px`,
-                  left: `${50 - (i + 1) * 15}%`,
-                  top: `${50 - (i + 1) * 15}%`,
-                }}
+                style={{ width: `${(i + 1) * 30}px`, height: `${(i + 1) * 30}px`, left: `${50 - (i + 1) * 15}%`, top: `${50 - (i + 1) * 15}%` }}
               />
             ))}
           </div>
-          <div className="relative text-center px-4">
-            <div className="font-display font-black text-3xl text-white/30 group-hover:text-orange-500/50 transition-colors duration-300">
+          <div className="relative text-center px-4 z-10">
+            <div className="font-display font-black text-3xl text-white/50 group-hover:text-orange-400/70 transition-colors duration-300">
               {categorySymbol[product.category]}
             </div>
-            <div className="font-display font-bold text-xs text-white/30 uppercase tracking-wider mt-2">
-              {product.category.replace(/-/g, " ")}
-            </div>
           </div>
+
           {showFeaturedBadge && product.featured && (
-            <div className="absolute top-3 right-3">
+            <div className="absolute top-3 end-3 z-10">
               <span className="bg-orange-500 text-white text-[10px] font-bold uppercase px-2 py-1 flex items-center gap-1">
-                <Star size={10} fill="white" /> Featured
+                <Star size={10} fill="white" /> {t("products.card.featured")}
               </span>
             </div>
           )}
           {!showFeaturedBadge && product.featured && (
-            <div className="absolute top-3 left-3">
+            <div className="absolute top-3 start-3 z-10">
               <span className="bg-orange-500 text-white text-[10px] font-bold uppercase px-2 py-1 tracking-wider">
-                Featured
+                {t("products.card.featured")}
               </span>
             </div>
           )}
@@ -64,7 +74,7 @@ export default function ProductCard({
         <div className="p-5 flex flex-col flex-1">
           <div className="mb-3">
             <span className="text-xs font-bold uppercase tracking-wider text-orange-500 mb-1 block">
-              {product.category.replace(/-/g, " ")}
+              {t(`categories.${product.category}.label`)}
             </span>
             <h3 className="font-display font-bold text-lg text-gray-900 uppercase leading-tight">
               {product.name}
@@ -73,28 +83,10 @@ export default function ProductCard({
           </div>
 
           <div className="grid grid-cols-2 gap-1.5 mb-4">
-            {[
-              { label: "Weight", value: product.weight },
-              { label: "Density", value: product.density },
-              {
-                label: "Compressive",
-                value: product.compressiveStrength
-                  .split("/")[0]
-                  .split("(")[0]
-                  .trim(),
-              },
-              { label: "Water Abs.", value: product.waterAbsorption },
-            ].map(({ label, value }) => (
-              <div
-                key={label}
-                className="bg-gray-50 border border-gray-100 px-2.5 py-2"
-              >
-                <div className="text-[9px] font-bold uppercase text-gray-400 tracking-wider">
-                  {label}
-                </div>
-                <div className="text-xs font-bold text-gray-900 mt-0.5 truncate">
-                  {value}
-                </div>
+            {specs.map(({ label, value }) => (
+              <div key={label} className="bg-gray-50 border border-gray-100 px-2.5 py-2">
+                <div className="text-[9px] font-bold uppercase text-gray-400 tracking-wider">{label}</div>
+                <div className="text-xs font-bold text-gray-900 mt-0.5 truncate">{value}</div>
               </div>
             ))}
           </div>
@@ -102,10 +94,7 @@ export default function ProductCard({
           {product.colors && (
             <div className="flex flex-wrap gap-1 mb-3">
               {product.colors.map((color) => (
-                <span
-                  key={color}
-                  className="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 font-semibold uppercase tracking-wide"
-                >
+                <span key={color} className="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 font-semibold uppercase tracking-wide">
                   {color}
                 </span>
               ))}
@@ -114,10 +103,10 @@ export default function ProductCard({
 
           <div className="border-t border-gray-100 pt-3 mt-auto flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase text-gray-400 tracking-wider">
-              ES 1292-2015
+              {t("products.card.standard")}
             </span>
             <div className="flex items-center gap-1.5 text-orange-500 font-display font-bold uppercase text-xs tracking-wider group-hover:gap-2.5 transition-all duration-200">
-              Details <ArrowRight size={12} />
+              {t("products.card.details")} <ArrowRight size={12} className="rtl:rotate-180" />
             </div>
           </div>
         </div>

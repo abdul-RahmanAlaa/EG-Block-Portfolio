@@ -3,6 +3,7 @@ import { Mail, Phone, MapPin, Clock, Send, CheckCircle2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { useTranslation } from "react-i18next";
 import {
   Form, FormControl, FormField, FormItem, FormLabel, FormMessage,
 } from "@/components/ui/form";
@@ -11,31 +12,34 @@ import { Textarea } from "@/components/ui/textarea";
 import PageHeader from "@/components/PageHeader";
 import SectionIntro from "@/components/SectionIntro";
 
-const contactSchema = z.object({
-  name:    z.string().min(2, "Name must be at least 2 characters"),
-  phone:   z.string().min(8, "Please enter a valid phone number"),
-  email:   z.string().email("Please enter a valid email").or(z.literal("")),
-  message: z.string().min(10, "Message must be at least 10 characters"),
-});
-type ContactForm = z.infer<typeof contactSchema>;
-
 const phones = ["010 0978 7330", "011 1647 7771", "011 8555 420", "012 2327 2829"];
 
-const locations = [
-  {
-    id: "nasr-city",
-    type: "Head Office" as const,
-    name: "Nasr City HQ",
-    address: "13 Abd Elhamid Lotfy St, Last Makram Ebeid\nIn front of Hours School\nNasr City, Cairo",
-    badge: "HQ",
-  },
-  { id: "badr-city",  type: "Factory" as const, name: "Badr City Factory",  address: "Industrial Area\n800 Acres — Plot 3 & Plot 4\nBadr City",               badge: "FAC" },
-  { id: "10-ramadan", type: "Factory" as const, name: "10th of Ramadan",    address: "Industrial Zone\n710 Acres — Plot 50 & Plot 51\n10th of Ramadan City",   badge: "FAC" },
-  { id: "6-october",  type: "Factory" as const, name: "6th of October",     address: "Mariouteya Axis\nWhite Road\n6th of October City",                       badge: "FAC" },
-];
+const locationIds = ["nasr", "badr", "ramadan", "october"] as const;
+type LocationId = typeof locationIds[number];
+const locationTypes: Record<LocationId, "headOffice" | "factory"> = {
+  nasr: "headOffice",
+  badr: "factory",
+  ramadan: "factory",
+  october: "factory",
+};
+const locationBadges: Record<LocationId, string> = {
+  nasr: "HQ",
+  badr: "FAC",
+  ramadan: "FAC",
+  october: "FAC",
+};
 
 export default function Contact() {
+  const { t } = useTranslation();
   const [submitted, setSubmitted] = useState(false);
+
+  const contactSchema = z.object({
+    name:    z.string().min(2),
+    phone:   z.string().min(8),
+    email:   z.string().email().or(z.literal("")),
+    message: z.string().min(10),
+  });
+  type ContactForm = z.infer<typeof contactSchema>;
 
   const form = useForm<ContactForm>({
     resolver: zodResolver(contactSchema),
@@ -48,12 +52,18 @@ export default function Contact() {
     form.reset();
   }
 
+  const formFields = [
+    { name: "name"  as const, label: t("contact.form.name"),  placeholder: t("contact.form.namePlaceholder"),  type: "text" },
+    { name: "phone" as const, label: t("contact.form.phone"), placeholder: t("contact.form.phonePlaceholder"), type: "tel" },
+    { name: "email" as const, label: t("contact.form.email"), placeholder: t("contact.form.emailPlaceholder"), type: "email" },
+  ];
+
   return (
     <main className="pt-16 overflow-x-hidden">
       <PageHeader
-        tag="Get In Touch"
-        title={<>Contact<br /><span className="text-orange-500">EG Block</span></>}
-        subtitle="Ready to start your project? Our team is available to discuss specifications, pricing, delivery schedules, and bulk orders across all Egyptian governorates."
+        tag={t("contact.header.tag")}
+        title={<>{t("contact.header.title1")}<br /><span className="text-orange-500">{t("contact.header.title2")}</span></>}
+        subtitle={t("contact.header.subtitle")}
         testId="contact-header"
         headingTestId="contact-heading"
       />
@@ -62,16 +72,16 @@ export default function Contact() {
       <section className="bg-orange-500 py-5" data-testid="quick-contact-bar">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-10">
-            <a href="mailto:info@egblock.com" className="flex items-center gap-3 text-white hover:text-orange-100 transition-colors" data-testid="quick-contact-email">
+            <a href="mailto:info@egblock.com" className="flex items-center gap-3 text-white hover:text-orange-100 transition-colors rtl:flex-row-reverse" data-testid="quick-contact-email">
               <Mail size={18} /><span className="font-bold">info@egblock.com</span>
             </a>
             <div className="hidden sm:block w-px h-6 bg-orange-400" />
-            <a href="tel:01009787330" className="flex items-center gap-3 text-white hover:text-orange-100 transition-colors" data-testid="quick-contact-phone">
+            <a href="tel:01009787330" className="flex items-center gap-3 text-white hover:text-orange-100 transition-colors rtl:flex-row-reverse" data-testid="quick-contact-phone">
               <Phone size={18} /><span className="font-bold">010 0978 7330</span>
             </a>
             <div className="hidden sm:block w-px h-6 bg-orange-400" />
-            <div className="flex items-center gap-3 text-white">
-              <Clock size={18} /><span className="font-bold">Sat – Thu, 8am – 6pm</span>
+            <div className="flex items-center gap-3 text-white rtl:flex-row-reverse">
+              <Clock size={18} /><span className="font-bold">{t("contact.quickBar.hours")}</span>
             </div>
           </div>
         </div>
@@ -83,24 +93,20 @@ export default function Contact() {
           <div className="grid lg:grid-cols-2 gap-16">
             {/* FORM */}
             <div>
-              <SectionIntro tag="Send a Message" title="Get a Quote" centered={false} className="mb-8" />
+              <SectionIntro tag={t("contact.form.tag")} title={t("contact.form.title")} centered={false} className="mb-8" />
               {submitted ? (
                 <div className="bg-green-50 border border-green-200 p-8 text-center" data-testid="success-message">
                   <CheckCircle2 size={40} className="text-green-500 mx-auto mb-4" />
-                  <h3 className="font-display font-bold text-xl text-gray-900 uppercase mb-2">Message Sent!</h3>
-                  <p className="text-gray-500 text-sm mb-6">Thank you for contacting EG Block. Our team will get back to you within 24 hours.</p>
+                  <h3 className="font-display font-bold text-xl text-gray-900 uppercase mb-2">{t("contact.form.success.title")}</h3>
+                  <p className="text-gray-500 text-sm mb-6">{t("contact.form.success.body")}</p>
                   <button onClick={() => setSubmitted(false)} className="bg-orange-500 text-white px-6 py-3 font-display font-bold uppercase tracking-wider text-sm hover:bg-orange-600 transition-colors" data-testid="send-another-btn">
-                    Send Another Message
+                    {t("contact.form.success.another")}
                   </button>
                 </div>
               ) : (
                 <Form {...form}>
                   <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5" data-testid="contact-form">
-                    {[
-                      { name: "name"  as const, label: "Full Name *",       placeholder: "Your full name",          type: "text" },
-                      { name: "phone" as const, label: "Phone Number *",    placeholder: "010 XXXX XXXX",            type: "tel" },
-                      { name: "email" as const, label: "Email Address",     placeholder: "your@email.com (optional)", type: "email" },
-                    ].map(({ name, label, placeholder, type }) => (
+                    {formFields.map(({ name, label, placeholder, type }) => (
                       <FormField key={name} control={form.control} name={name} render={({ field }) => (
                         <FormItem>
                           <FormLabel className="text-xs font-bold uppercase tracking-wider text-gray-600">{label}</FormLabel>
@@ -113,15 +119,15 @@ export default function Contact() {
                     ))}
                     <FormField control={form.control} name="message" render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-xs font-bold uppercase tracking-wider text-gray-600">Message *</FormLabel>
+                        <FormLabel className="text-xs font-bold uppercase tracking-wider text-gray-600">{t("contact.form.message")}</FormLabel>
                         <FormControl>
-                          <Textarea placeholder="Describe your project, required products, quantities, and any specific requirements..." rows={5} {...field} className="border-gray-200 focus:border-orange-500 rounded-none resize-none" data-testid="input-message" />
+                          <Textarea placeholder={t("contact.form.messagePlaceholder")} rows={5} {...field} className="border-gray-200 focus:border-orange-500 rounded-none resize-none" data-testid="input-message" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
                     )} />
-                    <button type="submit" className="w-full flex items-center justify-center gap-3 bg-orange-500 hover:bg-orange-600 text-white py-4 font-display font-black uppercase tracking-wider text-base transition-colors" data-testid="btn-submit">
-                      <Send size={18} /> Send Message
+                    <button type="submit" className="w-full flex items-center justify-center gap-3 bg-orange-500 hover:bg-orange-600 text-white py-4 font-display font-black uppercase tracking-wider text-base transition-colors rtl:flex-row-reverse" data-testid="btn-submit">
+                      <Send size={18} /> {t("contact.form.submit")}
                     </button>
                   </form>
                 </Form>
@@ -130,14 +136,14 @@ export default function Contact() {
 
             {/* CONTACT INFO */}
             <div>
-              <SectionIntro tag="Contact Info" title="Reach Us Directly" centered={false} className="mb-8" />
+              <SectionIntro tag={t("contact.info.tag")} title={t("contact.info.title")} centered={false} className="mb-8" />
 
               <div className="bg-gray-50 border border-gray-100 p-6 mb-5" data-testid="phone-list">
-                <div className="flex items-center gap-3 mb-4">
+                <div className="flex items-center gap-3 mb-4 rtl:flex-row-reverse">
                   <div className="w-9 h-9 bg-orange-500 flex items-center justify-center">
                     <Phone size={16} className="text-white" />
                   </div>
-                  <h3 className="font-display font-bold text-gray-900 uppercase">Phone Numbers</h3>
+                  <h3 className="font-display font-bold text-gray-900 uppercase">{t("contact.info.phones")}</h3>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   {phones.map((phone, i) => (
@@ -149,11 +155,11 @@ export default function Contact() {
               </div>
 
               <div className="bg-gray-50 border border-gray-100 p-6 mb-5" data-testid="email-info">
-                <div className="flex items-center gap-3 mb-3">
+                <div className="flex items-center gap-3 mb-3 rtl:flex-row-reverse">
                   <div className="w-9 h-9 bg-orange-500 flex items-center justify-center">
                     <Mail size={16} className="text-white" />
                   </div>
-                  <h3 className="font-display font-bold text-gray-900 uppercase">Email</h3>
+                  <h3 className="font-display font-bold text-gray-900 uppercase">{t("contact.info.email")}</h3>
                 </div>
                 <a href="mailto:info@egblock.com" className="text-gray-600 hover:text-orange-500 font-semibold transition-colors" data-testid="contact-email-link">
                   info@egblock.com
@@ -161,18 +167,18 @@ export default function Contact() {
               </div>
 
               <div className="bg-orange-500 p-6" data-testid="working-hours">
-                <div className="flex items-center gap-3 mb-3">
+                <div className="flex items-center gap-3 mb-3 rtl:flex-row-reverse">
                   <Clock size={18} className="text-white" />
-                  <h3 className="font-display font-bold text-white uppercase">Working Hours</h3>
+                  <h3 className="font-display font-bold text-white uppercase">{t("contact.info.hours")}</h3>
                 </div>
                 <div className="space-y-1">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-orange-100">Saturday – Thursday</span>
-                    <span className="text-white font-bold">8:00 AM – 6:00 PM</span>
+                  <div className="flex justify-between text-sm rtl:flex-row-reverse">
+                    <span className="text-orange-100">{t("contact.info.satToThu")}</span>
+                    <span className="text-white font-bold">{t("contact.info.satHours")}</span>
                   </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-orange-100">Friday</span>
-                    <span className="text-white font-bold">Closed</span>
+                  <div className="flex justify-between text-sm rtl:flex-row-reverse">
+                    <span className="text-orange-100">{t("contact.info.friday")}</span>
+                    <span className="text-white font-bold">{t("contact.info.fridayStatus")}</span>
                   </div>
                 </div>
               </div>
@@ -184,29 +190,34 @@ export default function Contact() {
       {/* LOCATIONS */}
       <section className="bg-gray-50 py-16 border-t border-gray-200" data-testid="locations-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionIntro tag="Locations" title="Our Offices & Factories" />
+          <SectionIntro tag={t("contact.locations.tag")} title={t("contact.locations.title")} />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {locations.map((loc) => (
-              <div key={loc.id} className="bg-white border border-gray-200 overflow-hidden group hover:border-orange-500/40 hover:shadow-lg transition-all duration-300" data-testid={`location-card-${loc.id}`}>
-                <div className={`px-5 py-4 ${loc.type === "Head Office" ? "bg-orange-500" : "bg-gray-900"}`}>
-                  <div className="flex items-center justify-between mb-1">
-                    <span className={`text-xs font-bold uppercase tracking-wider ${loc.type === "Head Office" ? "text-orange-100" : "text-gray-500"}`}>
-                      {loc.type}
-                    </span>
-                    <span className={`text-xs font-bold border px-1.5 py-0.5 ${loc.type === "Head Office" ? "border-orange-300 text-orange-100" : "border-gray-700 text-gray-500"}`}>
-                      {loc.badge}
-                    </span>
+            {locationIds.map((locId) => {
+              const locType = locationTypes[locId];
+              const badge = locationBadges[locId];
+              const isHQ = locType === "headOffice";
+              return (
+                <div key={locId} className="bg-white border border-gray-200 overflow-hidden group hover:border-orange-500/40 hover:shadow-lg transition-all duration-300" data-testid={`location-card-${locId}`}>
+                  <div className={`px-5 py-4 ${isHQ ? "bg-orange-500" : "bg-gray-900"}`}>
+                    <div className="flex items-center justify-between mb-1 rtl:flex-row-reverse">
+                      <span className={`text-xs font-bold uppercase tracking-wider ${isHQ ? "text-orange-100" : "text-gray-500"}`}>
+                        {t(`contact.locations.${locType}`)}
+                      </span>
+                      <span className={`text-xs font-bold border px-1.5 py-0.5 ${isHQ ? "border-orange-300 text-orange-100" : "border-gray-700 text-gray-500"}`}>
+                        {badge}
+                      </span>
+                    </div>
+                    <h3 className="font-display font-bold text-white text-lg uppercase">{t(`contact.locations.${locId}.name`)}</h3>
                   </div>
-                  <h3 className="font-display font-bold text-white text-lg uppercase">{loc.name}</h3>
-                </div>
-                <div className="p-5">
-                  <div className="flex items-start gap-3">
-                    <MapPin size={15} className="text-orange-500 mt-0.5 shrink-0" />
-                    <p className="text-sm text-gray-500 leading-relaxed whitespace-pre-line">{loc.address}</p>
+                  <div className="p-5">
+                    <div className="flex items-start gap-3 rtl:flex-row-reverse">
+                      <MapPin size={15} className="text-orange-500 mt-0.5 shrink-0" />
+                      <p className="text-sm text-gray-500 leading-relaxed whitespace-pre-line">{t(`contact.locations.${locId}.address`)}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
