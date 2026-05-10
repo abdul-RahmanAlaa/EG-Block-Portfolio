@@ -275,3 +275,17 @@ export const categories = [
 ];
 
 export const featuredProducts = products.filter(p => p.featured);
+
+export const categoryVisual: Record<string, string> = {
+  "hollow-blocks": "from-slate-800 to-slate-900",
+  "solid-bricks": "from-stone-700 to-stone-900",
+  "interlock": "from-zinc-700 to-zinc-900",
+  "curbstones": "from-neutral-700 to-neutral-900",
+};
+
+export const categorySymbol: Record<string, string> = {
+  "hollow-blocks": "◻◻",
+  "solid-bricks": "▪▪▪",
+  "interlock": "⬡⬡",
+  "curbstones": "▬▬",
+};
