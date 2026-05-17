@@ -29,8 +29,8 @@ export default function PageHeader({
         }}
       />
       <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-3 mb-4 rtl:flex-row-reverse">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 rtl:text-right">
+        <div className="flex items-center gap-3 mb-4    ">
           <div className="h-px w-8 bg-primary" />
           <span className="text-primary font-display font-bold uppercase tracking-widest text-sm">
             {tag}
@@ -43,7 +43,7 @@ export default function PageHeader({
           {title}
         </h1>
         {subtitle && (
-          <p className="text-gray-400 text-lg max-w-2xl leading-relaxed">
+          <p className="text-gray-400 text-lg max-w-2xl leading-relaxed rtl:me-auto">
             {subtitle}
           </p>
         )}

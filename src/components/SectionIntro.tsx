@@ -31,7 +31,7 @@ export default function SectionIntro({
         className={cn(
           "flex items-center gap-3 mb-4",
           centered && "justify-center",
-          !centered && "rtl:flex-row-reverse rtl:justify-end",
+          !centered && "   ",
         )}
       >
         <div className="h-px w-8 bg-primary" />
@@ -53,6 +53,7 @@ export default function SectionIntro({
           className={cn(
             "mt-4 max-w-2xl leading-relaxed",
             centered && "mx-auto",
+            !centered && "rtl:me-auto rtl:text-right",
             dark ? "text-gray-400" : "text-gray-500",
           )}
         >

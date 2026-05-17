@@ -114,7 +114,7 @@ export default function Products() {
               <p className="text-gray-500 text-sm">{t("products.materials.text")}</p>
             </div>
             <Link href="/contact">
-              <button className="shrink-0 bg-primary hover:bg-primary/90 text-white px-7 py-3 font-display font-bold uppercase tracking-wider text-sm transition-colors flex items-center gap-2 rtl:flex-row-reverse" data-testid="request-quote-btn">
+              <button className="shrink-0 bg-primary hover:bg-primary/90 text-white px-7 py-3 font-display font-bold uppercase tracking-wider text-sm transition-colors flex items-center gap-2  " data-testid="request-quote-btn">
                 {t("products.materials.cta")} <ArrowRight size={15} className="rtl:rotate-180" />
               </button>
             </Link>

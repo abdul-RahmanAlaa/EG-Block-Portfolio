@@ -364,21 +364,17 @@
       "title": "Our Offices & Factories",
       "headOffice": "Head Office",
       "factory": "Factory",
-      "nasr": {
-        "name": "Nasr City HQ",
-        "address": "13 Abd Elhamid Lotfy St, Last Makram Ebeid\nIn front of Hours School\nNasr City, Cairo"
+      "hq": {
+        "name": "Badr City HQ",
+        "address": "Industrial Area\n800 Acres — Plot 3 & Plot 4\nBadr City"
       },
       "badr": {
         "name": "Badr City Factory",
         "address": "Industrial Area\n800 Acres — Plot 3 & Plot 4\nBadr City"
       },
-      "ramadan": {
-        "name": "10th of Ramadan",
-        "address": "Industrial Zone\n710 Acres — Plot 50 & Plot 51\n10th of Ramadan City"
-      },
-      "october": {
-        "name": "6th of October",
-        "address": "Mariouteya Axis\nWhite Road\n6th of October City"
+      "giza": {
+        "name": "Giza Factory",
+        "address": "Desert Road, Kilometer 28, Abu Rawash Industrial Area"
       }
     }
   },

@@ -66,7 +66,7 @@ export default function About() {
 
             {/* Timeline */}
             <div>
-              <div className="flex items-center gap-3 mb-8 rtl:flex-row-reverse rtl:justify-end">
+              <div className="flex items-center gap-3 mb-8    ">
                 <div className="h-px w-8 bg-primary" />
                 <span className="text-primary font-display font-bold uppercase tracking-widest text-sm">{t("about.journey.tag")}</span>
               </div>
@@ -74,7 +74,7 @@ export default function About() {
                 <div className="absolute start-6 top-0 bottom-0 w-px bg-gray-200" />
                 <div className="space-y-8">
                   {milestones.map((m, idx) => (
-                    <div key={m.year} className="flex gap-6 relative rtl:flex-row-reverse" data-testid={`milestone-${idx}`}>
+                    <div key={m.year} className="flex gap-6 relative  " data-testid={`milestone-${idx}`}>
                       <div className="w-12 h-12 bg-primary flex items-center justify-center shrink-0 relative z-10">
                         <span className="text-white font-display font-black text-xs">{m.year.slice(2)}</span>
                       </div>
@@ -146,7 +146,7 @@ export default function About() {
           </div>
           <div className="mt-14 text-center">
             <Link href="/contact">
-              <button className="flex items-center gap-3 mx-auto bg-primary hover:bg-primary/90 text-white px-10 py-4 font-display font-black uppercase tracking-wider text-base transition-colors rtl:flex-row-reverse" data-testid="about-cta-btn">
+              <button className="flex items-center gap-3 mx-auto bg-primary hover:bg-primary/90 text-white px-10 py-4 font-display font-black uppercase tracking-wider text-base transition-colors  " data-testid="about-cta-btn">
                 {t("about.ctaBtn")} <ArrowRight size={18} className="rtl:rotate-180" />
               </button>
             </Link>

@@ -68,7 +68,7 @@ export default function Certificates() {
               const tests: string[] = t(`certificates.certData.${id}.tests`, { returnObjects: true }) as string[];
               return (
                 <div key={id} className="border border-gray-200 overflow-hidden group hover:border-primary/40 hover:shadow-lg transition-all duration-300" data-testid={`cert-card-${id}`}>
-                  <div className="bg-gray-900 px-6 py-5 flex items-start gap-4 rtl:flex-row-reverse">
+                  <div className="bg-gray-900 px-6 py-5 flex items-start gap-4  ">
                     <div className="w-11 h-11 bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 group-hover:bg-primary transition-colors duration-300">
                       <Icon size={20} className="text-primary group-hover:text-white transition-colors duration-300" />
                     </div>
@@ -83,7 +83,7 @@ export default function Certificates() {
                     <div className="text-xs font-bold uppercase text-gray-400 tracking-wider mb-3">{t("certificates.cards.testsCovered")}</div>
                     <div className="grid grid-cols-2 gap-2">
                       {tests.map((test) => (
-                        <div key={test} className="flex items-center gap-2 rtl:flex-row-reverse" data-testid="cert-test">
+                        <div key={test} className="flex items-center gap-2  " data-testid="cert-test">
                           <CheckCircle2 size={14} className="text-primary shrink-0" />
                           <span className="text-sm text-gray-600">{test}</span>
                         </div>
@@ -154,7 +154,7 @@ export default function Certificates() {
             <p className="text-primary/20 mt-1">{t("certificates.cta.subtitle")}</p>
           </div>
           <Link href="/contact">
-            <button className="shrink-0 bg-white text-primary hover:bg-gray-100 px-8 py-4 font-display font-black uppercase tracking-wider text-base transition-colors flex items-center gap-2 rtl:flex-row-reverse" data-testid="request-docs-btn">
+            <button className="shrink-0 bg-white text-primary hover:bg-gray-100 px-8 py-4 font-display font-black uppercase tracking-wider text-base transition-colors flex items-center gap-2  " data-testid="request-docs-btn">
               {t("certificates.cta.btn")} <ArrowRight size={16} className="rtl:rotate-180" />
             </button>
           </Link>

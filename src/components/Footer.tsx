@@ -34,7 +34,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <Link href="/" data-testid="nav-logo">
+            <Link href="/" data-testid="nav-logo" className="mb-4 block">
               <img className="h-16" src="/logo.png" alt="logo" />
             </Link>
 
@@ -106,46 +106,53 @@ export default function Footer() {
               <li>
                 <a
                   href="mailto:info@egblock.com"
-                  className="flex items-start gap-3 text-sm hover:text-primary transition-colors rtl:flex-row-reverse"
+                  className="flex items-start gap-3 text-sm hover:text-primary transition-colors"
                   data-testid="footer-email"
                 >
                   <Mail size={15} className="mt-0.5 shrink-0 text-primary" />
                   info@egblock.com
                 </a>
               </li>
+
               <li>
                 <a
-                  href="tel:01009787330"
-                  className="flex items-start gap-3 text-sm hover:text-primary transition-colors rtl:flex-row-reverse"
+                  href="tel:01116477771"
+                  className="flex items-start gap-3 text-sm hover:text-primary transition-colors"
                   data-testid="footer-phone"
                 >
-                  <Phone
-                    size={15}
-                    className="mt-0.5 shrink-0 text-primary"
-                  />
-                  <span dir="ltr">
-                    010 0978 7330
-                    <br />
-                    011 1647 7771
-                    <br />
-                    011 8555 420
-                  </span>
+                  <Phone size={15} className="mt-0.5 shrink-0 text-primary" />
+                  <span dir="ltr">011 1647 7771</span>
+                </a>
+              </li>
+
+              <li>
+                <a
+                  href="tel:01271029010"
+                  className="flex items-start gap-3 text-sm hover:text-primary transition-colors"
+                  data-testid="footer-phone"
+                >
+                  <Phone size={15} className="mt-0.5 shrink-0 text-primary" />
+                  <span dir="ltr">012 7102 9010</span>
                 </a>
               </li>
               <li>
+                <a
+                  href="tel:01011115787"
+                  className="flex items-start gap-3 text-sm hover:text-primary transition-colors"
+                  data-testid="footer-phone"
+                >
+                  <Phone size={15} className="mt-0.5 shrink-0 text-primary" />
+                  <span dir="ltr">010 1111 5787</span>
+                </a>
+              </li>
+
+              <li>
                 <div
-                  className="flex items-start gap-3 text-sm rtl:flex-row-reverse"
+                  className="flex items-start gap-3 text-sm"
                   data-testid="footer-address"
                 >
-                  <MapPin
-                    size={15}
-                    className="mt-0.5 shrink-0 text-primary"
-                  />
-                  <span>
-                    13 Abd Elhamid Lotfy St,
-                    <br />
-                    Nasr City, Cairo
-                  </span>
+                  <MapPin size={15} className="mt-0.5 shrink-0 text-primary" />
+                  <span>{t("contact.locations.hq.address")}</span>
                 </div>
               </li>
             </ul>

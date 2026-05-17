@@ -16,15 +16,44 @@ export default function ProductCard({
 }: ProductCardProps) {
   const { t } = useTranslation();
   const imgSrc = productImages[product.id];
+  const productName = t(`productData.${product.id}.name`, {
+    defaultValue: product.name,
+  });
+  const dimensions = t(`productData.${product.id}.dimensions`, {
+    defaultValue: product.dimensions,
+  });
+  const colors = product.colors
+    ? (t(`productData.${product.id}.colors`, {
+        defaultValue: product.colors,
+        returnObjects: true,
+      }) as string[])
+    : undefined;
 
   const specs = [
-    { label: t("products.card.weight"), value: product.weight },
-    { label: t("products.card.density"), value: product.density },
+    {
+      label: t("products.card.weight"),
+      value: t(`productData.${product.id}.weight`, {
+        defaultValue: product.weight,
+      }),
+    },
+    {
+      label: t("products.card.density"),
+      value: t(`productData.${product.id}.density`, {
+        defaultValue: product.density,
+      }),
+    },
     {
       label: t("products.card.compressive"),
-      value: product.compressiveStrength.split("/")[0].split("(")[0].trim(),
+      value: t(`productData.${product.id}.quickCompressive`, {
+        defaultValue: product.compressiveStrength.split("/")[0].split("(")[0].trim(),
+      }),
     },
-    { label: t("products.card.waterAbs"), value: product.waterAbsorption },
+    {
+      label: t("products.card.waterAbs"),
+      value: t(`productData.${product.id}.waterAbsorption`, {
+        defaultValue: product.waterAbsorption,
+      }),
+    },
   ];
 
   return (
@@ -40,7 +69,7 @@ export default function ProductCard({
           {imgSrc && (
             <img
               src={imgSrc}
-              alt={product.name}
+              alt={productName}
               loading="lazy"
               className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-70 group-hover:scale-105 transition-all duration-500"
               onError={(e) => {
@@ -92,9 +121,9 @@ export default function ProductCard({
               {t(`categories.${product.category}.label`)}
             </span>
             <h3 className="font-display font-bold text-lg text-gray-900 uppercase leading-tight">
-              {product.name}
+              {productName}
             </h3>
-            <p className="text-xs text-gray-400 mt-0.5">{product.dimensions}</p>
+            <p className="text-xs text-gray-400 mt-0.5">{dimensions}</p>
           </div>
 
           <div className="grid grid-cols-2 gap-1.5 mb-4">
@@ -113,9 +142,9 @@ export default function ProductCard({
             ))}
           </div>
 
-          {product.colors && (
+          {colors && (
             <div className="flex flex-wrap gap-1 mb-3">
-              {product.colors.map((color) => (
+              {colors.map((color) => (
                 <span
                   key={color}
                   className="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 font-semibold uppercase tracking-wide"
