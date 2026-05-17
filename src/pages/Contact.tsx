@@ -62,24 +62,24 @@ export default function Contact() {
     <main className="pt-16 overflow-x-hidden">
       <PageHeader
         tag={t("contact.header.tag")}
-        title={<>{t("contact.header.title1")}<br /><span className="text-orange-500">{t("contact.header.title2")}</span></>}
+        title={<>{t("contact.header.title1")}<br /><span className="text-primary">{t("contact.header.title2")}</span></>}
         subtitle={t("contact.header.subtitle")}
         testId="contact-header"
         headingTestId="contact-heading"
       />
 
       {/* QUICK CONTACT BAR */}
-      <section className="bg-orange-500 py-5" data-testid="quick-contact-bar">
+      <section className="bg-primary py-5" data-testid="quick-contact-bar">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-10">
-            <a href="mailto:info@egblock.com" className="flex items-center gap-3 text-white hover:text-orange-100 transition-colors rtl:flex-row-reverse" data-testid="quick-contact-email">
+            <a href="mailto:info@egblock.com" className="flex items-center gap-3 text-white hover:text-primary/80 transition-colors rtl:flex-row-reverse" data-testid="quick-contact-email">
               <Mail size={18} /><span className="font-bold">info@egblock.com</span>
             </a>
-            <div className="hidden sm:block w-px h-6 bg-orange-400" />
-            <a href="tel:01009787330" className="flex items-center gap-3 text-white hover:text-orange-100 transition-colors rtl:flex-row-reverse" data-testid="quick-contact-phone">
-              <Phone size={18} /><span className="font-bold">010 0978 7330</span>
+            <div className="hidden sm:block w-px h-6 bg-primary/60" />
+            <a href="tel:01009787330" className="flex items-center gap-3 text-white hover:text-primary/80 transition-colors rtl:flex-row-reverse" data-testid="quick-contact-phone">
+              <Phone size={18} /><span className="font-bold" dir="ltr">010 0978 7330</span>
             </a>
-            <div className="hidden sm:block w-px h-6 bg-orange-400" />
+            <div className="hidden sm:block w-px h-6 bg-primary/60" />
             <div className="flex items-center gap-3 text-white rtl:flex-row-reverse">
               <Clock size={18} /><span className="font-bold">{t("contact.quickBar.hours")}</span>
             </div>
@@ -99,7 +99,7 @@ export default function Contact() {
                   <CheckCircle2 size={40} className="text-green-500 mx-auto mb-4" />
                   <h3 className="font-display font-bold text-xl text-gray-900 uppercase mb-2">{t("contact.form.success.title")}</h3>
                   <p className="text-gray-500 text-sm mb-6">{t("contact.form.success.body")}</p>
-                  <button onClick={() => setSubmitted(false)} className="bg-orange-500 text-white px-6 py-3 font-display font-bold uppercase tracking-wider text-sm hover:bg-orange-600 transition-colors" data-testid="send-another-btn">
+                  <button onClick={() => setSubmitted(false)} className="bg-primary text-white px-6 py-3 font-display font-bold uppercase tracking-wider text-sm hover:bg-primary/90 transition-colors" data-testid="send-another-btn">
                     {t("contact.form.success.another")}
                   </button>
                 </div>
@@ -111,7 +111,7 @@ export default function Contact() {
                         <FormItem>
                           <FormLabel className="text-xs font-bold uppercase tracking-wider text-gray-600">{label}</FormLabel>
                           <FormControl>
-                            <Input placeholder={placeholder} type={type} {...field} className="border-gray-200 focus:border-orange-500 rounded-none h-11" data-testid={`input-${name}`} />
+                            <Input placeholder={placeholder} type={type} {...field} className="border-gray-200 focus:border-primary rounded-none h-11" data-testid={`input-${name}`} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -121,12 +121,12 @@ export default function Contact() {
                       <FormItem>
                         <FormLabel className="text-xs font-bold uppercase tracking-wider text-gray-600">{t("contact.form.message")}</FormLabel>
                         <FormControl>
-                          <Textarea placeholder={t("contact.form.messagePlaceholder")} rows={5} {...field} className="border-gray-200 focus:border-orange-500 rounded-none resize-none" data-testid="input-message" />
+                          <Textarea placeholder={t("contact.form.messagePlaceholder")} rows={5} {...field} className="border-gray-200 focus:border-primary rounded-none resize-none" data-testid="input-message" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
                     )} />
-                    <button type="submit" className="w-full flex items-center justify-center gap-3 bg-orange-500 hover:bg-orange-600 text-white py-4 font-display font-black uppercase tracking-wider text-base transition-colors rtl:flex-row-reverse" data-testid="btn-submit">
+                    <button type="submit" className="w-full flex items-center justify-center gap-3 bg-primary hover:bg-primary/90 text-white py-4 font-display font-black uppercase tracking-wider text-base transition-colors rtl:flex-row-reverse" data-testid="btn-submit">
                       <Send size={18} /> {t("contact.form.submit")}
                     </button>
                   </form>
@@ -140,14 +140,14 @@ export default function Contact() {
 
               <div className="bg-gray-50 border border-gray-100 p-6 mb-5" data-testid="phone-list">
                 <div className="flex items-center gap-3 mb-4 rtl:flex-row-reverse">
-                  <div className="w-9 h-9 bg-orange-500 flex items-center justify-center">
+                  <div className="w-9 h-9 bg-primary flex items-center justify-center">
                     <Phone size={16} className="text-white" />
                   </div>
                   <h3 className="font-display font-bold text-gray-900 uppercase">{t("contact.info.phones")}</h3>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   {phones.map((phone, i) => (
-                    <a key={i} href={`tel:${phone.replace(/\s/g, "")}`} className="text-gray-600 hover:text-orange-500 font-semibold text-sm transition-colors" data-testid={`phone-${i}`}>
+                    <a key={i} href={`tel:${phone.replace(/\s/g, "")}`} className="text-gray-600 hover:text-primary font-semibold text-sm transition-colors" data-testid={`phone-${i}`} dir="ltr">
                       {phone}
                     </a>
                   ))}
@@ -156,28 +156,28 @@ export default function Contact() {
 
               <div className="bg-gray-50 border border-gray-100 p-6 mb-5" data-testid="email-info">
                 <div className="flex items-center gap-3 mb-3 rtl:flex-row-reverse">
-                  <div className="w-9 h-9 bg-orange-500 flex items-center justify-center">
+                  <div className="w-9 h-9 bg-primary flex items-center justify-center">
                     <Mail size={16} className="text-white" />
                   </div>
                   <h3 className="font-display font-bold text-gray-900 uppercase">{t("contact.info.email")}</h3>
                 </div>
-                <a href="mailto:info@egblock.com" className="text-gray-600 hover:text-orange-500 font-semibold transition-colors" data-testid="contact-email-link">
+                <a href="mailto:info@egblock.com" className="text-gray-600 hover:text-primary font-semibold transition-colors" data-testid="contact-email-link">
                   info@egblock.com
                 </a>
               </div>
 
-              <div className="bg-orange-500 p-6" data-testid="working-hours">
+              <div className="bg-primary p-6" data-testid="working-hours">
                 <div className="flex items-center gap-3 mb-3 rtl:flex-row-reverse">
                   <Clock size={18} className="text-white" />
                   <h3 className="font-display font-bold text-white uppercase">{t("contact.info.hours")}</h3>
                 </div>
                 <div className="space-y-1">
                   <div className="flex justify-between text-sm rtl:flex-row-reverse">
-                    <span className="text-orange-100">{t("contact.info.satToThu")}</span>
+                    <span className="text-primary/20">{t("contact.info.satToThu")}</span>
                     <span className="text-white font-bold">{t("contact.info.satHours")}</span>
                   </div>
                   <div className="flex justify-between text-sm rtl:flex-row-reverse">
-                    <span className="text-orange-100">{t("contact.info.friday")}</span>
+                    <span className="text-primary/20">{t("contact.info.friday")}</span>
                     <span className="text-white font-bold">{t("contact.info.fridayStatus")}</span>
                   </div>
                 </div>
@@ -197,13 +197,13 @@ export default function Contact() {
               const badge = locationBadges[locId];
               const isHQ = locType === "headOffice";
               return (
-                <div key={locId} className="bg-white border border-gray-200 overflow-hidden group hover:border-orange-500/40 hover:shadow-lg transition-all duration-300" data-testid={`location-card-${locId}`}>
-                  <div className={`px-5 py-4 ${isHQ ? "bg-orange-500" : "bg-gray-900"}`}>
+                <div key={locId} className="bg-white border border-gray-200 overflow-hidden group hover:border-primary/40 hover:shadow-lg transition-all duration-300" data-testid={`location-card-${locId}`}>
+                  <div className={`px-5 py-4 ${isHQ ? "bg-primary" : "bg-gray-900"}`}>
                     <div className="flex items-center justify-between mb-1 rtl:flex-row-reverse">
-                      <span className={`text-xs font-bold uppercase tracking-wider ${isHQ ? "text-orange-100" : "text-gray-500"}`}>
+                      <span className={`text-xs font-bold uppercase tracking-wider ${isHQ ? "text-primary/20" : "text-gray-500"}`}>
                         {t(`contact.locations.${locType}`)}
                       </span>
-                      <span className={`text-xs font-bold border px-1.5 py-0.5 ${isHQ ? "border-orange-300 text-orange-100" : "border-gray-700 text-gray-500"}`}>
+                      <span className={`text-xs font-bold border px-1.5 py-0.5 ${isHQ ? "border-primary/30 text-primary/20" : "border-gray-700 text-gray-500"}`}>
                         {badge}
                       </span>
                     </div>
@@ -211,7 +211,7 @@ export default function Contact() {
                   </div>
                   <div className="p-5">
                     <div className="flex items-start gap-3 rtl:flex-row-reverse">
-                      <MapPin size={15} className="text-orange-500 mt-0.5 shrink-0" />
+                      <MapPin size={15} className="text-primary mt-0.5 shrink-0" />
                       <p className="text-sm text-gray-500 leading-relaxed whitespace-pre-line">{t(`contact.locations.${locId}.address`)}</p>
                     </div>
                   </div>

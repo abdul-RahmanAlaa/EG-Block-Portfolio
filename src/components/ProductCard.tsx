@@ -30,7 +30,7 @@ export default function ProductCard({
   return (
     <Link href={`/products/${product.id}`}>
       <div
-        className="bg-white border border-gray-200 group hover:border-orange-500/40 hover:shadow-xl transition-all duration-300 cursor-pointer overflow-hidden h-full flex flex-col"
+        className="bg-white border border-gray-200 group hover:border-primary/40 hover:shadow-xl transition-all duration-300 cursor-pointer overflow-hidden h-full flex flex-col"
         data-testid={`product-card-${product.id}`}
       >
         {/* Visual / Image */}
@@ -53,7 +53,7 @@ export default function ProductCard({
             {[...Array(5)].map((_, i) => (
               <div
                 key={i}
-                className="absolute border border-orange-500/40"
+                className="absolute border border-primary/40"
                 style={{
                   width: `${(i + 1) * 30}px`,
                   height: `${(i + 1) * 30}px`,
@@ -64,21 +64,21 @@ export default function ProductCard({
             ))}
           </div>
           <div className="relative text-center px-4 z-10">
-            <div className="font-display font-black text-3xl text-white/50 group-hover:text-orange-400/70 transition-colors duration-300">
+            <div className="font-display font-black text-3xl text-white/50 group-hover:text-primary/70 transition-colors duration-300">
               {categorySymbol[product.category]}
             </div>
           </div>
 
           {showFeaturedBadge && product.featured && (
             <div className="absolute top-3 inset-e-3 z-10">
-              <span className="bg-orange-500 text-white text-[10px] font-bold uppercase px-2 py-1 flex items-center gap-1">
+              <span className="bg-primary text-white text-[10px] font-bold uppercase px-2 py-1 flex items-center gap-1">
                 <Star size={10} fill="white" /> {t("products.card.featured")}
               </span>
             </div>
           )}
           {!showFeaturedBadge && product.featured && (
             <div className="absolute top-3 inset-s-3 z-10">
-              <span className="bg-orange-500 text-white text-[10px] font-bold uppercase px-2 py-1 tracking-wider">
+              <span className="bg-primary text-white text-[10px] font-bold uppercase px-2 py-1 tracking-wider">
                 {t("products.card.featured")}
               </span>
             </div>
@@ -88,7 +88,7 @@ export default function ProductCard({
         {/* Content */}
         <div className="p-5 flex flex-col flex-1">
           <div className="mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-orange-500 mb-1 block">
+            <span className="text-xs font-bold uppercase tracking-wider text-primary mb-1 block">
               {t(`categories.${product.category}.label`)}
             </span>
             <h3 className="font-display font-bold text-lg text-gray-900 uppercase leading-tight">
@@ -130,7 +130,7 @@ export default function ProductCard({
             <span className="text-[10px] font-bold uppercase text-gray-400 tracking-wider">
               {t("products.card.standard")}
             </span>
-            <div className="flex items-center gap-1.5 text-orange-500 font-display font-bold uppercase text-xs tracking-wider group-hover:gap-2.5 transition-all duration-200">
+            <div className="flex items-center gap-1.5 text-primary font-display font-bold uppercase text-xs tracking-wider group-hover:gap-2.5 transition-all duration-200">
               {t("products.card.details")}{" "}
               <ArrowRight size={12} className="rtl:rotate-180" />
             </div>

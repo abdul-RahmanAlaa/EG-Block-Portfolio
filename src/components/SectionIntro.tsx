@@ -34,11 +34,11 @@ export default function SectionIntro({
           !centered && "rtl:flex-row-reverse rtl:justify-end",
         )}
       >
-        <div className="h-px w-8 bg-orange-500" />
-        <span className="text-orange-500 font-display font-bold uppercase tracking-widest text-sm">
+        <div className="h-px w-8 bg-primary" />
+        <span className="text-primary font-display font-bold uppercase tracking-widest text-sm">
           {tag}
         </span>
-        {centered && <div className="h-px w-8 bg-orange-500" />}
+        {centered && <div className="h-px w-8 bg-primary" />}
       </div>
       <h2
         className={cn(

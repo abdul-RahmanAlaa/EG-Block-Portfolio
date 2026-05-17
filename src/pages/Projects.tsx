@@ -21,7 +21,7 @@ export default function Projects() {
     commercial:     "bg-purple-50 text-purple-600 border-purple-100",
     hospitality:    "bg-amber-50 text-amber-600 border-amber-100",
     infrastructure: "bg-green-50 text-green-600 border-green-100",
-    "mixed-use":    "bg-orange-50 text-orange-600 border-orange-100",
+    "mixed-use":    "bg-primary/5 text-primary border-primary/10",
   };
 
   const grouped = contractors
@@ -32,7 +32,7 @@ export default function Projects() {
     <main className="pt-16 overflow-x-hidden">
       <PageHeader
         tag={t("projects.header.tag")}
-        title={<>{t("projects.header.title1")}<br /><span className="text-orange-500">{t("projects.header.title2")}</span></>}
+        title={<>{t("projects.header.title1")}<br /><span className="text-primary">{t("projects.header.title2")}</span></>}
         subtitle={t("projects.header.subtitle")}
         testId="projects-header"
         headingTestId="projects-heading"
@@ -46,10 +46,10 @@ export default function Projects() {
           <SectionIntro tag={t("projects.byContractor.tag")} title={t("projects.byContractor.title")} />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {grouped.map(({ contractor, projects: cps }) => (
-              <div key={contractor} className="border border-gray-200 overflow-hidden group hover:border-orange-500/40 hover:shadow-lg transition-all duration-300" data-testid={`contractor-card-${contractor.toLowerCase().replace(/\s+/g, "-")}`}>
+              <div key={contractor} className="border border-gray-200 overflow-hidden group hover:border-primary/40 hover:shadow-lg transition-all duration-300" data-testid={`contractor-card-${contractor.toLowerCase().replace(/\s+/g, "-")}`}>
                 <div className="bg-gray-900 px-5 py-4 flex items-center gap-3 rtl:flex-row-reverse">
-                  <div className="w-9 h-9 bg-orange-500/10 border border-orange-500/20 flex items-center justify-center group-hover:bg-orange-500 transition-colors duration-300">
-                    <Building2 size={16} className="text-orange-500 group-hover:text-white transition-colors duration-300" />
+                  <div className="w-9 h-9 bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
+                    <Building2 size={16} className="text-primary group-hover:text-white transition-colors duration-300" />
                   </div>
                   <div>
                     <h3 className="font-display font-bold text-white text-base uppercase leading-tight">{contractor}</h3>
@@ -62,7 +62,7 @@ export default function Projects() {
                   {cps.map((project) => (
                     <div key={project.id} className="flex items-center justify-between gap-3 py-2 border-b border-gray-50 last:border-0 rtl:flex-row-reverse" data-testid={`project-item-${project.id}`}>
                       <div className="flex items-center gap-2 min-w-0 rtl:flex-row-reverse">
-                        <div className="w-1.5 h-1.5 bg-orange-500 rounded-full shrink-0" />
+                        <div className="w-1.5 h-1.5 bg-primary rounded-full shrink-0" />
                         <span className="text-sm font-semibold text-gray-700 truncate">{project.projectName}</span>
                       </div>
                       <span className={`shrink-0 text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 border ${sectorColors[project.sector]}`}>
@@ -110,7 +110,7 @@ export default function Projects() {
           <h2 className="font-display font-black text-4xl text-white uppercase mb-4">{t("projects.cta.title")}</h2>
           <p className="text-gray-400 max-w-xl mx-auto mb-8">{t("projects.cta.subtitle")}</p>
           <Link href="/contact">
-            <button className="flex items-center gap-3 mx-auto bg-orange-500 hover:bg-orange-600 text-white px-10 py-4 font-display font-black uppercase tracking-wider text-base transition-colors rtl:flex-row-reverse" data-testid="projects-contact-btn">
+            <button className="flex items-center gap-3 mx-auto bg-primary hover:bg-primary/90 text-white px-10 py-4 font-display font-black uppercase tracking-wider text-base transition-colors rtl:flex-row-reverse" data-testid="projects-contact-btn">
               {t("projects.cta.btn")} <ArrowRight size={18} className="rtl:rotate-180" />
             </button>
           </Link>

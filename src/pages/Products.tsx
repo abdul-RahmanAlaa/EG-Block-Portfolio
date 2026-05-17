@@ -39,14 +39,14 @@ export default function Products() {
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
                 className={`p-5 text-start border transition-all duration-300 ${
-                  activeCategory === cat.id ? "border-orange-500 bg-orange-500/10" : "border-gray-700 hover:border-gray-500"
+                  activeCategory === cat.id ? "border-primary bg-primary/10" : "border-gray-700 hover:border-gray-500"
                 }`}
                 data-testid={`category-overview-${cat.id}`}
               >
-                <div className={`text-2xl mb-2 transition-colors ${activeCategory === cat.id ? "text-orange-500" : "text-gray-600"}`}>
+                <div className={`text-2xl mb-2 transition-colors ${activeCategory === cat.id ? "text-primary" : "text-gray-600"}`}>
                   {categorySymbol[cat.id]}
                 </div>
-                <div className={`font-display font-bold text-sm uppercase tracking-wide ${activeCategory === cat.id ? "text-orange-500" : "text-gray-400"}`}>
+                <div className={`font-display font-bold text-sm uppercase tracking-wide ${activeCategory === cat.id ? "text-primary" : "text-gray-400"}`}>
                   {t(`categories.${cat.id}.label`)}
                 </div>
                 <div className="text-xs text-gray-600 mt-1">
@@ -72,8 +72,8 @@ export default function Products() {
                 onClick={() => setActiveCategory(cat as "all" | ProductCategory)}
                 className={`px-4 py-2 font-display font-bold uppercase tracking-wider text-xs whitespace-nowrap transition-all duration-200 ${
                   activeCategory === cat
-                    ? "bg-orange-500 text-white"
-                    : "bg-white border border-gray-200 text-gray-600 hover:border-orange-500/40 hover:text-orange-500"
+                    ? "bg-primary text-white"
+                    : "bg-white border border-gray-200 text-gray-600 hover:border-primary/40 hover:text-primary"
                 }`}
                 data-testid={`filter-btn-${cat}`}
               >
@@ -114,7 +114,7 @@ export default function Products() {
               <p className="text-gray-500 text-sm">{t("products.materials.text")}</p>
             </div>
             <Link href="/contact">
-              <button className="shrink-0 bg-orange-500 hover:bg-orange-600 text-white px-7 py-3 font-display font-bold uppercase tracking-wider text-sm transition-colors flex items-center gap-2 rtl:flex-row-reverse" data-testid="request-quote-btn">
+              <button className="shrink-0 bg-primary hover:bg-primary/90 text-white px-7 py-3 font-display font-bold uppercase tracking-wider text-sm transition-colors flex items-center gap-2 rtl:flex-row-reverse" data-testid="request-quote-btn">
                 {t("products.materials.cta")} <ArrowRight size={15} className="rtl:rotate-180" />
               </button>
             </Link>

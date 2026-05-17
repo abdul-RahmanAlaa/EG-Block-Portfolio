@@ -34,16 +34,10 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-orange-500 flex items-center justify-center rotate-12">
-                <span className="text-white font-display font-black text-sm -rotate-12">
-                  EG
-                </span>
-              </div>
-              <span className="font-display font-black text-2xl text-white tracking-tight">
-                EG <span className="text-orange-500">BLOCK</span>
-              </span>
-            </div>
+            <Link href="/" data-testid="nav-logo">
+              <img className="h-16" src="/logo.png" alt="logo" />
+            </Link>
+
             <p className="text-sm leading-relaxed mb-6">
               {t("footer.tagline")}
             </p>
@@ -51,7 +45,7 @@ export default function Footer() {
               <Globe size={14} />
               <a
                 href="http://www.egblock.co"
-                className="hover:text-orange-500 transition-colors"
+                className="hover:text-primary transition-colors"
                 data-testid="footer-website"
               >
                 www.egblock.co
@@ -69,10 +63,10 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link href={link.href}>
                     <span
-                      className="text-sm hover:text-orange-500 transition-colors cursor-pointer flex items-center gap-2 group"
+                      className="text-sm hover:text-primary transition-colors cursor-pointer flex items-center gap-2 group"
                       data-testid={`footer-product-${link.href}`}
                     >
-                      <span className="w-1 h-1 bg-orange-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <span className="w-1 h-1 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                       {t(link.key)}
                     </span>
                   </Link>
@@ -91,10 +85,10 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link href={link.href}>
                     <span
-                      className="text-sm hover:text-orange-500 transition-colors cursor-pointer flex items-center gap-2 group"
+                      className="text-sm hover:text-primary transition-colors cursor-pointer flex items-center gap-2 group"
                       data-testid={`footer-link-${link.href.replace("/", "")}`}
                     >
-                      <span className="w-1 h-1 bg-orange-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <span className="w-1 h-1 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                       {t(link.key)}
                     </span>
                   </Link>
@@ -112,24 +106,24 @@ export default function Footer() {
               <li>
                 <a
                   href="mailto:info@egblock.com"
-                  className="flex items-start gap-3 text-sm hover:text-orange-500 transition-colors"
+                  className="flex items-start gap-3 text-sm hover:text-primary transition-colors rtl:flex-row-reverse"
                   data-testid="footer-email"
                 >
-                  <Mail size={15} className="mt-0.5 shrink-0 text-orange-500" />
+                  <Mail size={15} className="mt-0.5 shrink-0 text-primary" />
                   info@egblock.com
                 </a>
               </li>
               <li>
                 <a
                   href="tel:01009787330"
-                  className="flex items-start gap-3 text-sm hover:text-orange-500 transition-colors"
+                  className="flex items-start gap-3 text-sm hover:text-primary transition-colors rtl:flex-row-reverse"
                   data-testid="footer-phone"
                 >
                   <Phone
                     size={15}
-                    className="mt-0.5 shrink-0 text-orange-500"
+                    className="mt-0.5 shrink-0 text-primary"
                   />
-                  <span>
+                  <span dir="ltr">
                     010 0978 7330
                     <br />
                     011 1647 7771
@@ -140,12 +134,12 @@ export default function Footer() {
               </li>
               <li>
                 <div
-                  className="flex items-start gap-3 text-sm"
+                  className="flex items-start gap-3 text-sm rtl:flex-row-reverse"
                   data-testid="footer-address"
                 >
                   <MapPin
                     size={15}
-                    className="mt-0.5 shrink-0 text-orange-500"
+                    className="mt-0.5 shrink-0 text-primary"
                   />
                   <span>
                     13 Abd Elhamid Lotfy St,

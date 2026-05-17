@@ -13,9 +13,9 @@ interface StatsBarProps {
 
 export default function StatsBar({ stats, testId }: StatsBarProps) {
   return (
-    <section className="bg-orange-500" data-testid={testId}>
+    <section className="bg-primary" data-testid={testId}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x lg:divide-orange-400">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x lg:divide-primary">
           {stats.map(({ value, label, icon: Icon }) => (
             <div
               key={label}
@@ -24,13 +24,13 @@ export default function StatsBar({ stats, testId }: StatsBarProps) {
             >
               {Icon && (
                 <div className="flex justify-center mb-1">
-                  <Icon size={18} className="text-orange-100" />
+                  <Icon size={18} className="text-primary-foreground/80" />
                 </div>
               )}
               <div className="font-display font-black text-4xl lg:text-5xl text-white">
                 {value}
               </div>
-              <div className="text-orange-100 text-sm font-semibold uppercase tracking-wider">
+              <div className="text-primary-foreground/80 text-sm font-semibold uppercase tracking-wider">
                 {label}
               </div>
             </div>

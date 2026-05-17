@@ -61,7 +61,7 @@ export default function Navbar() {
                 <span
                   className={`px-4 py-2 text-sm font-semibold uppercase tracking-wider transition-colors duration-200 cursor-pointer ${
                     location === link.href
-                      ? "text-orange-500"
+                      ? "text-primary"
                       : "text-gray-300 hover:text-white"
                   }`}
                   data-testid={`nav-link-${link.href.replace("/", "") || "home"}`}
@@ -77,7 +77,7 @@ export default function Navbar() {
             {/* Language toggle */}
             <button
               onClick={toggleLang}
-              className="flex items-center gap-1.5 px-3 py-1.5 border border-gray-600 hover:border-orange-500 text-gray-300 hover:text-orange-500 transition-all duration-200 text-xs font-bold uppercase tracking-wider"
+              className="flex items-center gap-1.5 px-3 py-1.5 border border-gray-600 hover:border-primary text-gray-300 hover:text-primary transition-all duration-200 text-xs font-bold uppercase tracking-wider"
               data-testid="lang-toggle"
               aria-label="Switch language"
             >
@@ -86,7 +86,7 @@ export default function Navbar() {
             </button>
             <Link href="/contact">
               <button
-                className="flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 font-display font-bold uppercase tracking-wider text-sm transition-all duration-200 hover:gap-3 group"
+                className="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-5 py-2.5 font-display font-bold uppercase tracking-wider text-sm transition-all duration-200 hover:gap-3 group"
                 data-testid="nav-cta-button"
               >
                 {t("nav.getQuote")}
@@ -102,14 +102,14 @@ export default function Navbar() {
           <div className="lg:hidden flex items-center gap-2">
             <button
               onClick={toggleLang}
-              className="text-gray-300 hover:text-orange-500 transition-colors text-xs font-bold uppercase border border-gray-600 hover:border-orange-500 px-2 py-1"
+              className="text-gray-300 hover:text-primary transition-colors text-xs font-bold uppercase border border-gray-600 hover:border-primary px-2 py-1"
               data-testid="lang-toggle-mobile"
             >
               {isAr ? "EN" : "AR"}
             </button>
             <button
               onClick={() => setMenuOpen(!menuOpen)}
-              className="text-white p-2 hover:text-orange-500 transition-colors"
+              className="text-white p-2 hover:text-primary transition-colors"
               data-testid="nav-hamburger"
               aria-label="Toggle menu"
             >
@@ -130,10 +130,10 @@ export default function Navbar() {
           {navLinks.map((link) => (
             <Link key={link.href} href={link.href}>
               <span
-                className={`block px-4 py-3 font-display font-bold uppercase tracking-wider text-sm border-s-2 transition-all duration-200 cursor-pointer ${
+                className={`block px-4 py-3 font-display font-bold uppercase tracking-wider text-sm border-s-2 rtl:border-s-0 rtl:border-e-2 transition-all duration-200 cursor-pointer ${
                   location === link.href
-                    ? "text-orange-500 border-orange-500 bg-orange-500/5 ps-6"
-                    : "text-gray-300 border-transparent hover:text-white hover:border-gray-500 hover:ps-6"
+                    ? "text-primary border-primary bg-primary/5 ps-6 rtl:ps-4 rtl:pe-6"
+                    : "text-gray-300 border-transparent hover:text-white hover:border-gray-500 hover:ps-6 rtl:hover:ps-4 rtl:hover:pe-6"
                 }`}
                 data-testid={`mobile-nav-link-${link.href.replace("/", "") || "home"}`}
               >
@@ -143,7 +143,7 @@ export default function Navbar() {
           ))}
           <Link href="/contact">
             <button
-              className="mt-4 w-full bg-orange-500 hover:bg-orange-600 text-white px-5 py-3 font-display font-bold uppercase tracking-wider text-sm transition-colors duration-200"
+              className="mt-4 w-full bg-primary hover:bg-primary/90 text-white px-5 py-3 font-display font-bold uppercase tracking-wider text-sm transition-colors duration-200"
               data-testid="mobile-nav-cta"
             >
               {t("nav.getQuote")}
