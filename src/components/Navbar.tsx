@@ -36,6 +36,14 @@ export default function Navbar() {
     i18n.changeLanguage(isAr ? "en" : "ar");
   };
 
+  const scrollToQuoteForm = () => {
+    const quoteForm = document.getElementById("quote-form");
+
+    if (quoteForm) {
+      quoteForm.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+  };
+
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
@@ -84,8 +92,9 @@ export default function Navbar() {
               <Languages size={13} />
               {isAr ? "EN" : "AR"}
             </button>
-            <Link href="/contact">
+            <Link href="/contact#quote-form">
               <button
+                onClick={scrollToQuoteForm}
                 className="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-5 py-2.5 font-display font-bold uppercase tracking-wider text-sm transition-all duration-200 hover:gap-3 group"
                 data-testid="nav-cta-button"
               >
@@ -141,8 +150,9 @@ export default function Navbar() {
               </span>
             </Link>
           ))}
-          <Link href="/contact">
+          <Link href="/contact#quote-form">
             <button
+              onClick={scrollToQuoteForm}
               className="mt-4 w-full bg-primary hover:bg-primary/90 text-white px-5 py-3 font-display font-bold uppercase tracking-wider text-sm transition-colors duration-200"
               data-testid="mobile-nav-cta"
             >

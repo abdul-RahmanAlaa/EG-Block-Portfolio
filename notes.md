@@ -1,3 +1,0 @@
-- [ ] phone number
-- [ ] Email
-- [ ] auto scroll up

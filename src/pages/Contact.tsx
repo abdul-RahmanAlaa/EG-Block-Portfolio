@@ -92,7 +92,7 @@ export default function Contact() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16">
             {/* FORM */}
-            <div>
+            <div id="quote-form" className="scroll-mt-24">
               <SectionIntro tag={t("contact.form.tag")} title={t("contact.form.title")} centered={false} className="mb-8" />
               {submitted ? (
                 <div className="bg-green-50 border border-green-200 p-8 text-center" data-testid="success-message">
