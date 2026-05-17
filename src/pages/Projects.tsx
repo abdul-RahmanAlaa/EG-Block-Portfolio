@@ -1,7 +1,12 @@
 import { Link } from "wouter";
 import { Building2, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { projects, contractors } from "@/data/projects";
+import {
+  contractors,
+  projects,
+  projectStats,
+  sectorColors,
+} from "@/data/projects";
 import PageHeader from "@/components/PageHeader";
 import SectionIntro from "@/components/SectionIntro";
 import StatsBar from "@/components/StatsBar";
@@ -9,20 +14,10 @@ import StatsBar from "@/components/StatsBar";
 export default function Projects() {
   const { t } = useTranslation();
 
-  const projectStats = [
-    { value: "30+", label: t("projects.stats.projects") },
-    { value: "16",  label: t("projects.stats.contractors") },
-    { value: "4",   label: t("projects.stats.governorates") },
-    { value: "10+", label: t("projects.stats.partnership") },
-  ];
-
-  const sectorColors: Record<string, string> = {
-    residential:    "bg-blue-50 text-blue-600 border-blue-100",
-    commercial:     "bg-purple-50 text-purple-600 border-purple-100",
-    hospitality:    "bg-amber-50 text-amber-600 border-amber-100",
-    infrastructure: "bg-green-50 text-green-600 border-green-100",
-    "mixed-use":    "bg-primary/5 text-primary border-primary/10",
-  };
+  const stats = projectStats.map(({ labelKey, ...stat }) => ({
+    ...stat,
+    label: t(labelKey),
+  }));
 
   const grouped = contractors
     .map((contractor) => ({ contractor, projects: projects.filter((p) => p.contractor === contractor) }))
@@ -44,7 +39,7 @@ export default function Projects() {
         headingTestId="projects-heading"
       />
 
-      <StatsBar stats={projectStats} testId="projects-stats" />
+      <StatsBar stats={stats} testId="projects-stats" />
 
       {/* BY CONTRACTOR */}
       <section className="bg-white py-16 lg:py-24" data-testid="projects-grid">

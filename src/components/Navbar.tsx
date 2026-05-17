@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, ChevronRight, Languages } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { navLinks, quoteFormHref } from "@/data/navigation";
 
 export default function Navbar() {
   const { t, i18n } = useTranslation();
@@ -10,15 +11,6 @@ export default function Navbar() {
   const [location] = useLocation();
 
   const isAr = i18n.language === "ar";
-
-  const navLinks = [
-    { key: "nav.home", href: "/" },
-    { key: "nav.about", href: "/about" },
-    { key: "nav.products", href: "/products" },
-    { key: "nav.projects", href: "/projects" },
-    { key: "nav.certificates", href: "/certificates" },
-    { key: "nav.contact", href: "/contact" },
-  ];
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -92,7 +84,7 @@ export default function Navbar() {
               <Languages size={13} />
               {isAr ? "EN" : "AR"}
             </button>
-            <Link href="/contact#quote-form">
+            <Link href={quoteFormHref}>
               <button
                 onClick={scrollToQuoteForm}
                 className="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-5 py-2.5 font-display font-bold uppercase tracking-wider text-sm transition-all duration-200 hover:gap-3 group"
@@ -150,7 +142,7 @@ export default function Navbar() {
               </span>
             </Link>
           ))}
-          <Link href="/contact#quote-form">
+          <Link href={quoteFormHref}>
             <button
               onClick={scrollToQuoteForm}
               className="mt-4 w-full bg-primary hover:bg-primary/90 text-white px-5 py-3 font-display font-bold uppercase tracking-wider text-sm transition-colors duration-200"

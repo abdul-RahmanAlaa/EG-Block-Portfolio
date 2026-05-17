@@ -1,8 +1,41 @@
-const phonesNumbers = [
+export const contactEmail = "info@egblock.com";
+export const websiteUrl = "http://www.egblock.co";
+export const websiteLabel = "www.egblock.co";
+
+export const phonesNumbers = [
   "011 1647 7771",
   "010 5555 1088",
   "010 5555 1077",
   "010 4054 7777",
 ];
+
+export const quickContactPhone = "010 0978 7330";
+
+export const contactFormFields = [
+  {
+    name: "name",
+    labelKey: "contact.form.name",
+    placeholderKey: "contact.form.namePlaceholder",
+    type: "text",
+  },
+  {
+    name: "phone",
+    labelKey: "contact.form.phone",
+    placeholderKey: "contact.form.phonePlaceholder",
+    type: "tel",
+  },
+  {
+    name: "email",
+    labelKey: "contact.form.email",
+    placeholderKey: "contact.form.emailPlaceholder",
+    type: "email",
+  },
+] as const;
+
+export const contactLocations = [
+  { id: "hq", type: "headOffice", badge: "HQ" },
+  { id: "badr", type: "factory", badge: "FAC" },
+  { id: "giza", type: "factory", badge: "FAC" },
+] as const;
 
 export default phonesNumbers;

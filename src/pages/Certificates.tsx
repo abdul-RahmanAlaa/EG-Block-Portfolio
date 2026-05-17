@@ -1,33 +1,17 @@
 import { Link } from "wouter";
-import { Shield, CheckCircle2, FlaskConical, FileCheck, Award, Microscope, ArrowRight } from "lucide-react";
+import { Shield, CheckCircle2, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { LucideIcon } from "lucide-react";
+import {
+  certMeta,
+  promiseItems,
+  qualityBadges,
+  testingMatrixColumns,
+} from "@/data/certificates";
 import PageHeader from "@/components/PageHeader";
 import SectionIntro from "@/components/SectionIntro";
 
-const certMeta: { id: string; icon: LucideIcon }[] = [
-  { id: "cert-1", icon: FileCheck },
-  { id: "cert-2", icon: Microscope },
-  { id: "cert-3", icon: FlaskConical },
-  { id: "cert-4", icon: Award },
-];
-
-const qualityBadges = [
-  { labelKey: "badges.egyptianStandards", codeKey: "badges.perBatch", code: "ES 1292-2015" },
-  { labelKey: "badges.qualityTested",     codeKey: "badges.perBatch" },
-  { labelKey: "badges.certifiedMaterials", codeKey: "badges.portlandCement" },
-  { labelKey: "badges.productionCertified", codeKey: "badges.turkishMachinery" },
-];
-
 export default function Certificates() {
   const { t } = useTranslation();
-
-  const promiseItems = [
-    { icon: Shield,       label: "100%",     desc: t("certificates.promise.batchCoverage") },
-    { icon: CheckCircle2, label: "ES",       desc: t("certificates.promise.certifiedLabel") },
-    { icon: FlaskConical, label: t("certificates.cards.tag").slice(0, 3), desc: t("certificates.promise.labFacility") },
-    { icon: Award,        label: "28",       desc: t("certificates.promise.cureTime") },
-  ];
 
   const testingMatrix: { parameter: string; method: string; frequency: string; min: string }[] =
     t("certificates.testingMatrix", { returnObjects: true }) as typeof testingMatrix;
@@ -103,9 +87,12 @@ export default function Certificates() {
           <SectionIntro tag={t("certificates.matrix.tag")} title={t("certificates.matrix.title")} centered={false} className="mb-10" />
           <div className="bg-white border border-gray-200 overflow-hidden">
             <div className="grid grid-cols-4 bg-gray-900 px-5 py-3 gap-4">
-              {[t("certificates.matrix.parameter"), t("certificates.matrix.method"), t("certificates.matrix.frequency"), t("certificates.matrix.requirement")].map((h) => (
+              {testingMatrixColumns.map((column) => {
+                const h = t(`certificates.matrix.${column}`);
+                return (
                 <div key={h} className="text-xs font-bold uppercase text-gray-400 tracking-wider">{h}</div>
-              ))}
+                );
+              })}
             </div>
             <div className="divide-y divide-gray-100">
               {testingMatrix.map((row, idx) => (
@@ -134,11 +121,11 @@ export default function Certificates() {
               className="mb-0"
             />
             <div className="grid grid-cols-2 gap-4">
-              {promiseItems.map(({ icon: Icon, label, desc }) => (
+              {promiseItems.map(({ icon: Icon, label, descKey }) => (
                 <div key={label} className="bg-white/5 border border-white/10 p-6 text-center" data-testid="promise-item">
                   <Icon size={24} className="text-primary mx-auto mb-3" />
                   <div className="font-display font-black text-3xl text-white mb-1">{label}</div>
-                  <div className="text-gray-400 text-sm">{desc}</div>
+                  <div className="text-gray-400 text-sm">{t(`certificates.promise.${descKey}`)}</div>
                 </div>
               ))}
             </div>

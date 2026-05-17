@@ -1,7 +1,14 @@
 import { Link, useParams } from "wouter";
 import { ArrowLeft, ArrowRight, Package, Wrench, FileText, CheckCircle2, Palette } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { products, categoryVisual, categorySymbol } from "@/data/products";
+import {
+  products,
+  categoryVisual,
+  categorySymbol,
+  productDetailSpecFields,
+  productQuickSpecFields,
+  type Product,
+} from "@/data/products";
 import { productImages } from "@/data/images";
 
 export default function ProductDetail() {
@@ -32,33 +39,29 @@ export default function ProductDetail() {
   });
   const productText = (field: string, fallback: string) =>
     t(`productData.${product.id}.${field}`, { defaultValue: fallback });
+  const fallbackValue = (field: string) =>
+    field === "quickCompressive"
+      ? product.compressiveStrength.split("/")[0].split("(")[0].trim()
+      : String(product[field as keyof Product] ?? "");
   const productList = (field: string, fallback: string[]) =>
     t(`productData.${product.id}.${field}`, {
       defaultValue: fallback,
       returnObjects: true,
     }) as string[];
 
-  const specs = [
-    { label: t("productDetail.specs.dimensions"),         value: productText("dimensions", product.dimensions) },
-    { label: t("productDetail.specs.weight"),             value: productText("weight", product.weight) },
-    { label: t("productDetail.specs.density"),            value: productText("density", product.density) },
-    { label: t("productDetail.specs.compressiveStrength"), value: productText("compressiveStrength", product.compressiveStrength) },
-    { label: t("productDetail.specs.fireResistance"),     value: productText("fireResistance", product.fireResistance) },
-    { label: t("productDetail.specs.waterAbsorption"),    value: productText("waterAbsorption", product.waterAbsorption) },
-    ...(product.loadedSurfaceArea ? [{ label: t("productDetail.specs.loadedSurfaceArea"), value: productText("loadedSurfaceArea", product.loadedSurfaceArea) }] : []),
-    ...(product.thickness ? [{ label: t("productDetail.specs.thickness"), value: productText("thickness", product.thickness) }] : []),
-    ...(product.blocksPerM2 ? [{ label: t("productDetail.specs.blocksPerM2"), value: productText("blocksPerM2", product.blocksPerM2) }] : []),
-    ...(product.weightPerM2 ? [{ label: t("productDetail.specs.weightPerM2"), value: productText("weightPerM2", product.weightPerM2) }] : []),
-  ];
+  const specs = productDetailSpecFields
+    .filter(({ field, optional }) => !optional || product[field as keyof Product])
+    .map(({ labelKey, field }) => ({
+      label: t(labelKey),
+      value: productText(field, fallbackValue(field)),
+    }));
 
-  const quickSpecs = [
-    { label: t("productDetail.quickSpec.weight"),      value: productText("weight", product.weight) },
-    { label: t("productDetail.quickSpec.density"),     value: productText("density", product.density) },
-    { label: t("productDetail.quickSpec.compressive"), value: productText("quickCompressive", product.compressiveStrength.split("/")[0].split("(")[0].trim()) },
-    { label: t("productDetail.quickSpec.fireResist"),  value: productText("fireResistance", product.fireResistance) },
-    { label: t("productDetail.quickSpec.waterAbs"),    value: productText("waterAbsorption", product.waterAbsorption) },
-    ...(product.loadedSurfaceArea ? [{ label: t("productDetail.quickSpec.surfaceArea"), value: productText("loadedSurfaceArea", product.loadedSurfaceArea) }] : []),
-  ];
+  const quickSpecs = productQuickSpecFields
+    .filter(({ field, optional }) => !optional || product[field as keyof Product])
+    .map(({ labelKey, field }) => ({
+      label: t(labelKey),
+      value: productText(field, fallbackValue(field)),
+    }));
   const colors = product.colors ? productList("colors", product.colors) : undefined;
   const materials = productList("materials", product.materials);
   const packaging = productList("packaging", product.packaging);

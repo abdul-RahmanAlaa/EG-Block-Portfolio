@@ -1,32 +1,16 @@
 import { Link } from "wouter";
 import { Mail, Phone, MapPin, Globe } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import {
+  contactEmail,
+  phonesNumbers,
+  websiteLabel,
+  websiteUrl,
+} from "@/data/contacts";
+import { footerCompanyLinks, footerProductLinks } from "@/data/navigation";
 
 export default function Footer() {
   const { t } = useTranslation();
-
-  const productLinks = [
-    {
-      key: "categories.hollow-blocks.label",
-      href: "/products?category=hollow-blocks",
-    },
-    {
-      key: "categories.solid-bricks.label",
-      href: "/products?category=solid-bricks",
-    },
-    { key: "categories.interlock.label", href: "/products?category=interlock" },
-    {
-      key: "categories.curbstones.label",
-      href: "/products?category=curbstones",
-    },
-  ];
-
-  const companyLinks = [
-    { key: "nav.about", href: "/about" },
-    { key: "nav.projects", href: "/projects" },
-    { key: "nav.certificates", href: "/certificates" },
-    { key: "nav.contact", href: "/contact" },
-  ];
 
   return (
     <footer className="bg-brand-dark text-gray-400 border-t border-gray-800">
@@ -44,11 +28,11 @@ export default function Footer() {
             <div className="flex items-center gap-2 text-sm text-gray-500">
               <Globe size={14} />
               <a
-                href="http://www.egblock.co"
+                href={websiteUrl}
                 className="hover:text-primary transition-colors"
                 data-testid="footer-website"
               >
-                www.egblock.co
+                {websiteLabel}
               </a>
             </div>
           </div>
@@ -59,7 +43,7 @@ export default function Footer() {
               {t("footer.products")}
             </h3>
             <ul className="space-y-3">
-              {productLinks.map((link) => (
+              {footerProductLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href}>
                     <span
@@ -81,7 +65,7 @@ export default function Footer() {
               {t("footer.company")}
             </h3>
             <ul className="space-y-3">
-              {companyLinks.map((link) => (
+              {footerCompanyLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href}>
                     <span
@@ -105,46 +89,27 @@ export default function Footer() {
             <ul className="space-y-4">
               <li>
                 <a
-                  href="mailto:info@egblock.com"
+                  href={`mailto:${contactEmail}`}
                   className="flex items-start gap-3 text-sm hover:text-primary transition-colors"
                   data-testid="footer-email"
                 >
                   <Mail size={15} className="mt-0.5 shrink-0 text-primary" />
-                  info@egblock.com
+                  {contactEmail}
                 </a>
               </li>
 
-              <li>
-                <a
-                  href="tel:01116477771"
-                  className="flex items-start gap-3 text-sm hover:text-primary transition-colors"
-                  data-testid="footer-phone"
-                >
-                  <Phone size={15} className="mt-0.5 shrink-0 text-primary" />
-                  <span dir="ltr">011 1647 7771</span>
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="tel:01271029010"
-                  className="flex items-start gap-3 text-sm hover:text-primary transition-colors"
-                  data-testid="footer-phone"
-                >
-                  <Phone size={15} className="mt-0.5 shrink-0 text-primary" />
-                  <span dir="ltr">012 7102 9010</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="tel:01011115787"
-                  className="flex items-start gap-3 text-sm hover:text-primary transition-colors"
-                  data-testid="footer-phone"
-                >
-                  <Phone size={15} className="mt-0.5 shrink-0 text-primary" />
-                  <span dir="ltr">010 1111 5787</span>
-                </a>
-              </li>
+              {phonesNumbers.map((phone) => (
+                <li key={phone}>
+                  <a
+                    href={`tel:${phone.replace(/\s/g, "")}`}
+                    className="flex items-start gap-3 text-sm hover:text-primary transition-colors"
+                    data-testid="footer-phone"
+                  >
+                    <Phone size={15} className="mt-0.5 shrink-0 text-primary" />
+                    <span dir="ltr">{phone}</span>
+                  </a>
+                </li>
+              ))}
 
               <li>
                 <div

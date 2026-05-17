@@ -1,6 +1,11 @@
 import { Link } from "wouter";
-import { Shield, Truck, Award, Factory, Target, Eye, CheckCircle2, ArrowRight, Globe, Users, Clock, Wrench } from "lucide-react";
+import { Target, Eye, CheckCircle2, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import {
+  aboutStats as aboutStatsData,
+  milestones,
+  whyChooseUs,
+} from "@/data/about";
 import PageHeader from "@/components/PageHeader";
 import SectionIntro from "@/components/SectionIntro";
 import StatsBar from "@/components/StatsBar";
@@ -8,31 +13,12 @@ import StatsBar from "@/components/StatsBar";
 export default function About() {
   const { t } = useTranslation();
 
-  const aboutStats = [
-    { value: "10+", label: t("about.stats.years"),       icon: Clock },
-    { value: "3",   label: t("about.stats.companies"),   icon: Factory },
-    { value: "4",   label: t("about.stats.categories"),  icon: Wrench },
-    { value: "30+", label: t("about.stats.contractors"), icon: Users },
-  ];
-
-  const milestones = [
-    { year: "2014", event: t("about.milestones.2014") },
-    { year: "2016", event: t("about.milestones.2016") },
-    { year: "2018", event: t("about.milestones.2018") },
-    { year: "2020", event: t("about.milestones.2020") },
-    { year: "2023", event: t("about.milestones.2023") },
-  ];
+  const aboutStats = aboutStatsData.map(({ labelKey, ...stat }) => ({
+    ...stat,
+    label: t(labelKey),
+  }));
 
   const coreValues: string[] = t("about.values", { returnObjects: true }) as string[];
-
-  const whyChooseUs = [
-    { icon: Factory, key: "turkishMachinery" },
-    { icon: Shield,  key: "certifiedStandards" },
-    { icon: Truck,   key: "nationwideFleet" },
-    { icon: Award,   key: "provenTrack" },
-    { icon: Globe,   key: "internationalStandards" },
-    { icon: Users,   key: "expertTeam" },
-  ];
 
   return (
     <main className="pt-16 overflow-x-hidden">
@@ -73,14 +59,14 @@ export default function About() {
               <div className="relative">
                 <div className="absolute start-6 top-0 bottom-0 w-px bg-gray-200" />
                 <div className="space-y-8">
-                  {milestones.map((m, idx) => (
-                    <div key={m.year} className="flex gap-6 relative  " data-testid={`milestone-${idx}`}>
+                  {milestones.map((year, idx) => (
+                    <div key={year} className="flex gap-6 relative  " data-testid={`milestone-${idx}`}>
                       <div className="w-12 h-12 bg-primary flex items-center justify-center shrink-0 relative z-10">
-                        <span className="text-white font-display font-black text-xs">{m.year.slice(2)}</span>
+                        <span className="text-white font-display font-black text-xs">{year.slice(2)}</span>
                       </div>
                       <div className="pt-1">
-                        <div className="font-display font-bold text-primary text-sm uppercase tracking-wider mb-1">{m.year}</div>
-                        <p className="text-gray-600 text-sm leading-relaxed">{m.event}</p>
+                        <div className="font-display font-bold text-primary text-sm uppercase tracking-wider mb-1">{year}</div>
+                        <p className="text-gray-600 text-sm leading-relaxed">{t(`about.milestones.${year}`)}</p>
                       </div>
                     </div>
                   ))}

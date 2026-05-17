@@ -27,6 +27,46 @@ export interface Product {
   thickness?: string;
 }
 
+export const productCardSpecFields = [
+  { labelKey: "products.card.weight", field: "weight" },
+  { labelKey: "products.card.density", field: "density" },
+  { labelKey: "products.card.compressive", field: "quickCompressive" },
+  { labelKey: "products.card.waterAbs", field: "waterAbsorption" },
+] as const;
+
+export const productDetailSpecFields = [
+  { labelKey: "productDetail.specs.dimensions", field: "dimensions" },
+  { labelKey: "productDetail.specs.weight", field: "weight" },
+  { labelKey: "productDetail.specs.density", field: "density" },
+  {
+    labelKey: "productDetail.specs.compressiveStrength",
+    field: "compressiveStrength",
+  },
+  { labelKey: "productDetail.specs.fireResistance", field: "fireResistance" },
+  { labelKey: "productDetail.specs.waterAbsorption", field: "waterAbsorption" },
+  {
+    labelKey: "productDetail.specs.loadedSurfaceArea",
+    field: "loadedSurfaceArea",
+    optional: true,
+  },
+  { labelKey: "productDetail.specs.thickness", field: "thickness", optional: true },
+  { labelKey: "productDetail.specs.blocksPerM2", field: "blocksPerM2", optional: true },
+  { labelKey: "productDetail.specs.weightPerM2", field: "weightPerM2", optional: true },
+] as const;
+
+export const productQuickSpecFields = [
+  { labelKey: "productDetail.quickSpec.weight", field: "weight" },
+  { labelKey: "productDetail.quickSpec.density", field: "density" },
+  { labelKey: "productDetail.quickSpec.compressive", field: "quickCompressive" },
+  { labelKey: "productDetail.quickSpec.fireResist", field: "fireResistance" },
+  { labelKey: "productDetail.quickSpec.waterAbs", field: "waterAbsorption" },
+  {
+    labelKey: "productDetail.quickSpec.surfaceArea",
+    field: "loadedSurfaceArea",
+    optional: true,
+  },
+] as const;
+
 export const products: Product[] = [
   {
     id: "sb-6x10x20",

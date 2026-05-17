@@ -2,7 +2,11 @@ import { Link } from "wouter";
 import { ArrowRight, Star } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { Product } from "@/data/products";
-import { categoryVisual, categorySymbol } from "@/data/products";
+import {
+  categoryVisual,
+  categorySymbol,
+  productCardSpecFields,
+} from "@/data/products";
 import { productImages } from "@/data/images";
 
 interface ProductCardProps {
@@ -29,32 +33,16 @@ export default function ProductCard({
       }) as string[])
     : undefined;
 
-  const specs = [
-    {
-      label: t("products.card.weight"),
-      value: t(`productData.${product.id}.weight`, {
-        defaultValue: product.weight,
-      }),
-    },
-    {
-      label: t("products.card.density"),
-      value: t(`productData.${product.id}.density`, {
-        defaultValue: product.density,
-      }),
-    },
-    {
-      label: t("products.card.compressive"),
-      value: t(`productData.${product.id}.quickCompressive`, {
-        defaultValue: product.compressiveStrength.split("/")[0].split("(")[0].trim(),
-      }),
-    },
-    {
-      label: t("products.card.waterAbs"),
-      value: t(`productData.${product.id}.waterAbsorption`, {
-        defaultValue: product.waterAbsorption,
-      }),
-    },
-  ];
+  const productText = (field: string, fallback: string) =>
+    t(`productData.${product.id}.${field}`, { defaultValue: fallback });
+  const fallbackValue = (field: string) =>
+    field === "quickCompressive"
+      ? product.compressiveStrength.split("/")[0].split("(")[0].trim()
+      : String(product[field as keyof Product] ?? "");
+  const specs = productCardSpecFields.map(({ labelKey, field }) => ({
+    label: t(labelKey),
+    value: productText(field, fallbackValue(field)),
+  }));
 
   return (
     <Link href={`/products/${product.id}`}>

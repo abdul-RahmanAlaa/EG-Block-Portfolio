@@ -6,6 +6,21 @@ export interface Project {
   location?: string;
 }
 
+export const projectStats = [
+  { value: "30+", labelKey: "projects.stats.projects" },
+  { value: "16", labelKey: "projects.stats.contractors" },
+  { value: "4", labelKey: "projects.stats.governorates" },
+  { value: "10+", labelKey: "projects.stats.partnership" },
+];
+
+export const sectorColors: Record<Project["sector"], string> = {
+  residential: "bg-blue-50 text-blue-600 border-blue-100",
+  commercial: "bg-purple-50 text-purple-600 border-purple-100",
+  hospitality: "bg-amber-50 text-amber-600 border-amber-100",
+  infrastructure: "bg-green-50 text-green-600 border-green-100",
+  "mixed-use": "bg-primary/5 text-primary border-primary/10",
+};
+
 export const projects: Project[] = [
   { id: 'p1', contractor: 'Solid Constructions', projectName: 'Palm Hills', sector: 'residential' },
   { id: 'p2', contractor: 'Solid Constructions', projectName: 'Seashell Hotel', sector: 'hospitality' },

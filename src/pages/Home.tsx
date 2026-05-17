@@ -1,80 +1,25 @@
 import { Link } from "wouter";
-import {
-  ArrowRight,
-  ChevronRight,
-  Shield,
-  Truck,
-  Award,
-  Factory,
-} from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { categories, featuredProducts, categorySymbol } from "@/data/products";
 import { categoryImages } from "@/data/images";
+import {
+  categoryGradient,
+  featuredClientNames,
+  homeStatKeys,
+  homeWhyUs,
+} from "@/data/home";
 import SectionIntro from "@/components/SectionIntro";
 import StatsBar from "@/components/StatsBar";
 import ProductCard from "@/components/ProductCard";
 
-const categoryGradient: Record<string, string> = {
-  "hollow-blocks": "from-slate-700 to-slate-900",
-  "solid-bricks": "from-stone-600 to-stone-800",
-  interlock: "from-zinc-600 to-zinc-900",
-  curbstones: "from-neutral-600 to-neutral-900",
-};
-
 export default function Home() {
   const { t } = useTranslation();
 
-  const heroStats = [
-    { value: t("home.stats.years.value"), label: t("home.stats.years.label") },
-    {
-      value: t("home.stats.companies.value"),
-      label: t("home.stats.companies.label"),
-    },
-    {
-      value: t("home.stats.contractors.value"),
-      label: t("home.stats.contractors.label"),
-    },
-    {
-      value: t("home.stats.standards.value"),
-      label: t("home.stats.standards.label"),
-    },
-  ];
-
-  const whyUs = [
-    {
-      icon: Shield,
-      title: t("home.whyUs.certifiedQuality.title"),
-      desc: t("home.whyUs.certifiedQuality.desc"),
-    },
-    {
-      icon: Factory,
-      title: t("home.whyUs.turkishMachinery.title"),
-      desc: t("home.whyUs.turkishMachinery.desc"),
-    },
-    {
-      icon: Truck,
-      title: t("home.whyUs.nationwideDelivery.title"),
-      desc: t("home.whyUs.nationwideDelivery.desc"),
-    },
-    {
-      icon: Award,
-      title: t("home.whyUs.trustedByLeaders.title"),
-      desc: t("home.whyUs.trustedByLeaders.desc"),
-    },
-  ];
-
-  const clientNames = [
-    "Hassan Allam Sons",
-    "Arab Contractors",
-    "Solid Constructions",
-    "Concrete Plus",
-    "Redcon",
-    "Dorra",
-    "Mabany Real Estate",
-    "UECC",
-    "Rowad",
-    "Global",
-  ];
+  const heroStats = homeStatKeys.map((key) => ({
+    value: t(`home.stats.${key}.value`),
+    label: t(`home.stats.${key}.label`),
+  }));
 
   return (
     <main className="overflow-x-hidden">
@@ -213,9 +158,9 @@ export default function Home() {
               </Link>
             </div>
             <div className="grid grid-cols-2 gap-4">
-              {whyUs.map(({ icon: Icon, title, desc }) => (
+              {homeWhyUs.map(({ icon: Icon, key }) => (
                 <div
-                  key={title}
+                  key={key}
                   className="bg-gray-50 border border-gray-100 p-6 group hover:border-primary/30 hover:bg-primary/5 transition-all duration-300"
                   data-testid={`why-us-card`}
                 >
@@ -226,10 +171,10 @@ export default function Home() {
                     />
                   </div>
                   <h3 className="font-display font-bold text-gray-900 text-lg uppercase mb-2">
-                    {title}
+                    {t(`home.whyUs.${key}.title`)}
                   </h3>
                   <p className="text-gray-500 text-sm leading-relaxed">
-                    {desc}
+                    {t(`home.whyUs.${key}.desc`)}
                   </p>
                 </div>
               ))}
@@ -383,7 +328,7 @@ export default function Home() {
             description={t("home.clients.description")}
           />
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-10">
-            {clientNames.map((name) => (
+            {featuredClientNames.map((name) => (
               <div
                 key={name}
                 className="border border-gray-200 p-4 flex items-center justify-center text-center hover:border-primary/30 hover:bg-primary/5 transition-all duration-300 group"

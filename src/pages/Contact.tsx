@@ -16,20 +16,13 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import PageHeader from "@/components/PageHeader";
 import SectionIntro from "@/components/SectionIntro";
-import phonesNumbers from "@/data/contacts";
-
-const locationIds = ["hq", "badr", "giza"] as const;
-type LocationId = (typeof locationIds)[number];
-const locationTypes: Record<LocationId, "headOffice" | "factory"> = {
-  hq: "headOffice",
-  badr: "factory",
-  giza: "factory",
-};
-const locationBadges: Record<LocationId, string> = {
-  hq: "HQ",
-  badr: "FAC",
-  giza: "FAC",
-};
+import {
+  contactEmail,
+  contactFormFields,
+  contactLocations,
+  phonesNumbers,
+  quickContactPhone,
+} from "@/data/contacts";
 
 export default function Contact() {
   const { t } = useTranslation();
@@ -54,27 +47,6 @@ export default function Contact() {
     form.reset();
   }
 
-  const formFields = [
-    {
-      name: "name" as const,
-      label: t("contact.form.name"),
-      placeholder: t("contact.form.namePlaceholder"),
-      type: "text",
-    },
-    {
-      name: "phone" as const,
-      label: t("contact.form.phone"),
-      placeholder: t("contact.form.phonePlaceholder"),
-      type: "tel",
-    },
-    {
-      name: "email" as const,
-      label: t("contact.form.email"),
-      placeholder: t("contact.form.emailPlaceholder"),
-      type: "email",
-    },
-  ];
-
   return (
     <main className="pt-16 overflow-x-hidden">
       <PageHeader
@@ -96,22 +68,22 @@ export default function Contact() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-10">
             <a
-              href="mailto:info@egblock.com"
+              href={`mailto:${contactEmail}`}
               className="flex items-center gap-3 text-white hover:text-primary/80 transition-colors"
               data-testid="quick-contact-email"
             >
               <Mail size={18} />
-              <span className="font-bold">info@egblock.com</span>
+              <span className="font-bold">{contactEmail}</span>
             </a>
             <div className="hidden sm:block w-px h-6 bg-primary/60" />
             <a
-              href="tel:01009787330"
+              href={`tel:${quickContactPhone.replace(/\s/g, "")}`}
               className="flex items-center gap-3 text-white hover:text-primary/80 transition-colors"
               data-testid="quick-contact-phone"
             >
               <Phone size={18} />
               <span className="font-bold" dir="ltr">
-                010 0978 7330
+                {quickContactPhone}
               </span>
             </a>
             <div className="hidden sm:block w-px h-6 bg-primary/60" />
@@ -165,7 +137,7 @@ export default function Contact() {
                     className="space-y-5"
                     data-testid="contact-form"
                   >
-                    {formFields.map(({ name, label, placeholder, type }) => (
+                    {contactFormFields.map(({ name, labelKey, placeholderKey, type }) => (
                       <FormField
                         key={name}
                         control={form.control}
@@ -173,11 +145,11 @@ export default function Contact() {
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel className="block text-xs font-bold uppercase tracking-wider text-gray-600 rtl:text-right">
-                              {label}
+                              {t(labelKey)}
                             </FormLabel>
                             <FormControl>
                               <Input
-                                placeholder={placeholder}
+                                placeholder={t(placeholderKey)}
                                 type={type}
                                 {...field}
                                 className="border-gray-200 focus:border-primary rounded-none h-11"
@@ -271,11 +243,11 @@ export default function Contact() {
                   </h3>
                 </div>
                 <a
-                  href="mailto:info@egblock.com"
+                  href={`mailto:${contactEmail}`}
                   className="text-gray-600 hover:text-primary font-semibold transition-colors"
                   data-testid="contact-email-link"
                 >
-                  info@egblock.com
+                  {contactEmail}
                 </a>
               </div>
 
@@ -321,9 +293,7 @@ export default function Contact() {
             title={t("contact.locations.title")}
           />
           <div className="grid sm:grid-cols-3 gap-4">
-            {locationIds.map((locId) => {
-              const locType = locationTypes[locId];
-              const badge = locationBadges[locId];
+            {contactLocations.map(({ id: locId, type: locType, badge }) => {
               const isHQ = locType === "headOffice";
               return (
                 <div
