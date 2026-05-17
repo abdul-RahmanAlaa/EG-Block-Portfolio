@@ -39,8 +39,8 @@ export default function Home() {
       <section className="relative min-h-screen flex items-center pt-16" data-testid="hero-section">
         <div className="absolute inset-0 bg-brand-dark" />
         <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "linear-gradient(rgba(249,115,22,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(249,115,22,0.5) 1px, transparent 1px)", backgroundSize: "60px 60px" }} />
-        <div className="absolute top-0 end-0 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 start-0 w-64 h-64 bg-orange-500/5 rounded-full blur-3xl" />
+        <div className="absolute top-0 inset-e-0 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 inset-s-0 w-64 h-64 bg-orange-500/5 rounded-full blur-3xl" />
         <div className="absolute inset-0 overflow-hidden opacity-5">
           {[...Array(12)].map((_, i) => (
             <div key={i} className="absolute bg-orange-500" style={{ width: "2px", height: "200%", left: `${i * 10}%`, top: "-50%", transform: "rotate(-20deg)" }} />
@@ -77,7 +77,7 @@ export default function Home() {
         </div>
 
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-600">
-          <div className="w-px h-12 bg-gradient-to-b from-transparent to-orange-500/50" />
+          <div className="w-px h-12 bg-linear-to-b from-transparent to-orange-500/50" />
           <span className="text-xs uppercase tracking-widest">{t("home.hero.scroll")}</span>
         </div>
       </section>
@@ -127,7 +127,7 @@ export default function Home() {
             {categories.map((cat) => (
               <Link key={cat.id} href={`/products?category=${cat.id}`}>
                 <div
-                  className={`relative overflow-hidden bg-gradient-to-b ${categoryGradient[cat.id]} p-8 cursor-pointer group hover:-translate-y-1 transition-all duration-300 hover:border-orange-500/50 border border-white/10 min-h-60 flex flex-col justify-between`}
+                  className={`relative overflow-hidden bg-linear-to-b ${categoryGradient[cat.id]} p-8 cursor-pointer group hover:-translate-y-1 transition-all duration-300 hover:border-orange-500/50 border border-white/10 min-h-60 flex flex-col justify-between`}
                   data-testid={`category-card-${cat.id}`}
                 >
                   {categoryImages[cat.id] && (
@@ -143,7 +143,7 @@ export default function Home() {
                   <div className="relative z-10 mt-6 flex items-center gap-2 text-orange-500 font-display font-bold uppercase text-xs tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300 rtl:flex-row-reverse">
                     {t("home.categories.viewProducts")} <ArrowRight size={12} className="rtl:rotate-180" />
                   </div>
-                  <div className="absolute bottom-0 start-0 w-full h-0.5 bg-orange-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+                  <div className="absolute bottom-0 inset-s-0 w-full h-0.5 bg-orange-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
                 </div>
               </Link>
             ))}
