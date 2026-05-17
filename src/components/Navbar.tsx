@@ -48,16 +48,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16 lg:h-18">
           {/* Logo */}
           <Link href="/" data-testid="nav-logo">
-            <div className="flex items-center gap-2 cursor-pointer group">
-              <div className="w-8 h-8 bg-orange-500 flex items-center justify-center rotate-12 group-hover:rotate-0 transition-transform duration-300">
-                <span className="text-white font-display font-black text-sm -rotate-12 group-hover:rotate-0 transition-transform duration-300">
-                  EG
-                </span>
-              </div>
-              <span className="font-display font-black text-2xl text-white tracking-tight">
-                EG <span className="text-orange-500">BLOCK</span>
-              </span>
-            </div>
+            <img className="h-16" src="/logo.png" alt="logo" />
           </Link>
 
           {/* Desktop Nav */}
