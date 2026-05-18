@@ -335,7 +335,9 @@ export default function Home() {
                 data-testid={`contractor-badge`}
               >
                 <span className="font-display font-bold text-sm text-gray-600 group-hover:text-gray-900 uppercase">
-                  {name}
+                  {t(`projectData.contractors.${name}`, {
+                    defaultValue: name,
+                  })}
                 </span>
               </div>
             ))}

@@ -30,15 +30,20 @@ export default function Certificates() {
       <section className="bg-primary py-8" data-testid="quality-badges">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-center gap-6 lg:gap-12">
-            {qualityBadges.map(({ labelKey, codeKey, code }) => (
-              <div key={labelKey} className="flex items-center gap-3 text-white" data-testid="quality-badge">
-                <Shield size={20} className="text-primary/20" />
-                <div>
-                  <div className="font-display font-bold text-sm uppercase tracking-wider">{t(`certificates.${labelKey}`)}</div>
-                  <div className="text-primary/20 text-xs">{code || t(`certificates.${codeKey}`)}</div>
+            {qualityBadges.map((badge) => {
+              const { labelKey, codeKey } = badge;
+              const code = "code" in badge ? badge.code : undefined;
+
+              return (
+                <div key={labelKey} className="flex items-center gap-3 text-white" data-testid="quality-badge">
+                  <Shield size={20} className="text-primary/20" />
+                  <div>
+                    <div className="font-display font-bold text-sm uppercase tracking-wider">{t(`certificates.${labelKey}`)}</div>
+                    <div className="text-xs">{code || t(`certificates.${codeKey}`)}</div>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
