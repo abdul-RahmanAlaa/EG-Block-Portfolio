@@ -1,29 +1,30 @@
-const BASE = "https://images.unsplash.com";
+const BASE = "/images/products";
+const UNSPLASH = "https://images.unsplash.com";
 
 function u(id: string, w = 800, h = 600) {
-  return `${BASE}/photo-${id}?w=${w}&h=${h}&auto=format&fit=crop&q=80`;
+  return `${UNSPLASH}/photo-${id}?w=${w}&h=${h}&auto=format&fit=crop&q=80`;
 }
 
 export const categoryImages: Record<string, string> = {
-  "hollow-blocks": u("1504307651254-35680f356dfd"),
-  "solid-bricks": u("1518531933037-91b2f5f229cc"),
-  interlock: u("1558618666-fcd25c85cd64"),
-  curbstones: u("1590649800891-f40b2c33c3cd"),
+  "hollow-blocks": `${BASE}/hb-10x20x40.png`,
+  "solid-bricks": `${BASE}/sb-6x10x20.png`,
+  interlock: `${BASE}/il-rect-6.png`,
+  curbstones: `${BASE}/cs-medium-50.png`,
 };
 
 export const productImages: Record<string, string> = {
-  "hb-10x20x40": u("1504307651254-35680f356dfd"),
-  "hb-12x20x40": u("1504307651254-35680f356dfd"),
-  "hb-20x20x40": u("1504307651254-35680f356dfd"),
-  "hb-25x20x40": u("1504307651254-35680f356dfd"),
-  "sb-6x10x20": u("1518531933037-91b2f5f229cc"),
-  "sb-6x12x25": u("1518531933037-91b2f5f229cc"),
-  "il-rect-6": u("1558618666-fcd25c85cd64"),
-  "il-hex-6": u("1558618666-fcd25c85cd64"),
-  "il-ishape-6": u("1558618666-fcd25c85cd64"),
-  "cs-medium-50": u("1590649800891-f40b2c33c3cd"),
-  "cs-medium-100": u("1590649800891-f40b2c33c3cd"),
-  "cs-garden-8": u("1590649800891-f40b2c33c3cd"),
+  "hb-10x20x40": `${BASE}/hb-10x20x40.png`,
+  "hb-12x20x40": `${BASE}/hb-12x20x40.png`,
+  "hb-20x20x40": `${BASE}/hb-20x20x40.png`,
+  "hb-25x20x40": `${BASE}/hb-25x20x40.png`,
+  "sb-6x10x20": `${BASE}/sb-6x10x20.png`,
+  "sb-6x12x25": `${BASE}/sb-6x12x25.png`,
+  "il-rect-6": `${BASE}/il-rect-6.png`,
+  "il-hex-6": `${BASE}/il-hex-6.png`,
+  "il-ishape-6": `${BASE}/il-ishape-6.png`,
+  "cs-medium-50": `${BASE}/cs-medium-50.png`,
+  "cs-medium-100": `${BASE}/cs-medium-100.png`,
+  "cs-garden-8": `${BASE}/cs-garden-8.png`,
 };
 
 export const heroImage = u("1581094794329-c8112a89af12", 1920, 1080);
