@@ -59,7 +59,7 @@ export default function ProductCard({
               src={imgSrc}
               alt={productName}
               loading="lazy"
-              className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-70 group-hover:scale-105 transition-all duration-500"
+              className="absolute inset-0 w-full h-full object-cover object-top opacity-60 group-hover:opacity-70 group-hover:scale-105 transition-all duration-500"
               onError={(e) => {
                 (e.currentTarget as HTMLImageElement).style.display = "none";
               }}
