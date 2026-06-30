@@ -9,10 +9,11 @@ i18n
   .use(initReactI18next)
   .init({
     resources: {
-      en: { translation: en },
       ar: { translation: ar },
+      en: { translation: en },
     },
-    fallbackLng: "en",
+    lng: "ar",
+    fallbackLng: "ar",
     supportedLngs: ["en", "ar"],
     interpolation: { escapeValue: false },
     detection: {
