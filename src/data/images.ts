@@ -6,22 +6,22 @@ function u(id: string, w = 800, h = 600) {
 }
 
 export const categoryImages: Record<string, string> = {
-  "hollow-blocks": `${BASE}/hb-10x20x40.png`,
-  "solid-bricks": `${BASE}/sb-6x10x20.png`,
-  interlock: `${BASE}/il-rect-6.png`,
+  "hollow-blocks": `${BASE}/block-10x20x40.jpg`,
+  "solid-bricks": `${BASE}/solid-6x10x20.jpg`,
+  interlock: `${BASE}/interlock-rectangular-6x10x20-8x10x20.jpg`,
   curbstones: `${BASE}/cs-medium-50.png`,
 };
 
 export const productImages: Record<string, string> = {
-  "hb-10x20x40": `${BASE}/hb-10x20x40.png`,
-  "hb-12x20x40": `${BASE}/hb-12x20x40.png`,
-  "hb-20x20x40": `${BASE}/hb-20x20x40.png`,
-  "hb-25x20x40": `${BASE}/hb-25x20x40.png`,
-  "sb-6x10x20": `${BASE}/sb-6x10x20.png`,
-  "sb-6x12x25": `${BASE}/sb-6x12x25.png`,
-  "il-rect-6": `${BASE}/il-rect-6.png`,
-  "il-hex-6": `${BASE}/il-hex-6.png`,
-  "il-ishape-6": `${BASE}/il-ishape-6.png`,
+  "hb-10x20x40": `${BASE}/block-10x20x40.jpg`,
+  "hb-12x20x40": `${BASE}/block-12x20x40.jpg`,
+  "hb-20x20x40": `${BASE}/block-20x20x40.jpg`,
+  "hb-25x20x40": `${BASE}/block-25x20x40.jpg`,
+  "sb-6x10x20": `${BASE}/solid-6x10x20.jpg`,
+  "sb-6x12x25": `${BASE}/solid-6x12x25.jpg`,
+  "il-rect-6": `${BASE}/interlock-rectangular-6x10x20-8x10x20.jpg`,
+  "il-hex-6": `${BASE}/interlock-hexagonal-6x20x23-8x20x23.jpg`,
+  "il-ishape-6": `${BASE}/interlock-i-shape-6x16-5x20-8x16-5x20.jpg`,
   "cs-medium-50": `${BASE}/cs-medium-50.png`,
   "cs-medium-100": `${BASE}/cs-medium-100.png`,
   "cs-garden-8": `${BASE}/cs-garden-8.png`,
