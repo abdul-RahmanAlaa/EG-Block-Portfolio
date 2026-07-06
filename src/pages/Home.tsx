@@ -3,6 +3,7 @@ import { ArrowRight, ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { categories, featuredProducts, categorySymbol } from "@/data/products";
 import { categoryImages } from "@/data/images";
+import { contractorLogos } from "@/data/contractor-images";
 import {
   categoryGradient,
   featuredClientNames,
@@ -25,7 +26,7 @@ export default function Home() {
     <main className="overflow-x-hidden">
       {/* HERO */}
       <section
-        className="relative min-h-screen flex items-center pt-16"
+        className="relative min-h-screen flex items-center pt-8"
         data-testid="hero-section"
       >
         <div className="absolute inset-0 bg-brand-dark" />
@@ -331,14 +332,26 @@ export default function Home() {
             {featuredClientNames.map((name) => (
               <div
                 key={name}
-                className="border border-gray-200 p-4 flex items-center justify-center text-center hover:border-primary/30 hover:bg-primary/5 transition-all duration-300 group"
+                className={`border border-gray-200 p-4 flex items-center justify-center text-center transition-all duration-300 group ${contractorLogos[name]?.bg === "white" ? "bg-white" : "bg-black"}`}
                 data-testid={`contractor-badge`}
               >
-                <span className="font-display font-bold text-sm text-gray-600 group-hover:text-gray-900 uppercase">
-                  {t(`projectData.contractors.${name}`, {
-                    defaultValue: name,
-                  })}
-                </span>
+                {contractorLogos[name] ? (
+                  <img
+                    src={contractorLogos[name].src}
+                    alt={t(`projectData.contractors.${name}`, { defaultValue: name })}
+                    className="max-h-12 max-w-full object-contain"
+                    loading="lazy"
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).style.display = "none";
+                    }}
+                  />
+                ) : (
+                  <span className="font-display font-bold text-sm text-gray-600 group-hover:text-gray-900 uppercase">
+                    {t(`projectData.contractors.${name}`, {
+                      defaultValue: name,
+                    })}
+                  </span>
+                )}
               </div>
             ))}
           </div>

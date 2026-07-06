@@ -7,6 +7,7 @@ import {
   projectStats,
   sectorColors,
 } from "@/data/projects";
+import { contractorLogos } from "@/data/contractor-images";
 import PageHeader from "@/components/PageHeader";
 import SectionIntro from "@/components/SectionIntro";
 import StatsBar from "@/components/StatsBar";
@@ -49,8 +50,17 @@ export default function Projects() {
             {grouped.map(({ contractor, projects: cps }) => (
               <div key={contractor} className="border border-gray-200 overflow-hidden group hover:border-primary/40 hover:shadow-lg transition-all duration-300" data-testid={`contractor-card-${contractor.toLowerCase().replace(/\s+/g, "-")}`}>
                 <div className="bg-gray-900 px-5 py-4 flex items-center gap-3  ">
-                  <div className="w-9 h-9 bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
-                    <Building2 size={16} className="text-primary group-hover:text-white transition-colors duration-300" />
+                  <div className={`size-16 border rounded-xl overflow-hidden flex items-center justify-center transition-colors duration-300 ${contractorLogos[contractor]?.bg === "white" ? "bg-white" : "bg-black"}`}>
+                    {contractorLogos[contractor] ? (
+                      <img
+                        src={contractorLogos[contractor].src}
+                        alt={contractorName(contractor)}
+                        className="size-14 object-contain"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <Building2 size={20} className="text-primary transition-colors duration-300" />
+                    )}
                   </div>
                   <div>
                     <h3 className="font-display font-bold text-white text-base uppercase leading-tight">{contractorName(contractor)}</h3>
