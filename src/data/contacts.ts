@@ -1,4 +1,4 @@
-export const contactEmail = "info@egblock.com";
+export const contactEmail = "info@egblock.co";
 export const websiteUrl = "http://www.egblock.co";
 export const websiteLabel = "www.egblock.co";
 
