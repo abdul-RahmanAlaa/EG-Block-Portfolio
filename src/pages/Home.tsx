@@ -332,7 +332,7 @@ export default function Home() {
             {featuredClientNames.map((name) => (
               <div
                 key={name}
-                className={`border border-gray-200 w-full h-24 p-4 flex items-center justify-center text-center transition-all duration-300 group ${contractorLogos[name]?.bg === "white" ? "bg-white" : "bg-black"}`}
+                className={`border border-gray-200 w-full h-28 p-4 flex items-center justify-center text-center transition-all duration-300 group ${contractorLogos[name]?.bg === "white" ? "bg-white" : "bg-black"}`}
                 data-testid={`contractor-badge`}
               >
                 {contractorLogos[name] ? (
