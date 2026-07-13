@@ -1,7 +1,20 @@
 import { Link } from "wouter";
-import { Mail, Phone, MapPin, Globe, Linkedin, Facebook, Instagram } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Globe,
+  Linkedin,
+  Facebook,
+  Instagram,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { contactEmail, phonesNumbers, websiteLabel, websiteUrl } from "@/data/contacts";
+import {
+  contactEmail,
+  phonesNumbers,
+  websiteLabel,
+  websiteUrl,
+} from "@/data/contacts";
 import { footerCompanyLinks, footerProductLinks } from "@/data/navigation";
 
 export default function Footer() {
@@ -17,10 +30,16 @@ export default function Footer() {
               <img className="h-16" src="/logo.png" alt="logo" />
             </Link>
 
-            <p className="text-sm leading-relaxed mb-6">{t("footer.tagline")}</p>
+            <p className="text-sm leading-relaxed mb-6">
+              {t("footer.tagline")}
+            </p>
             <div className="flex items-center gap-2 text-sm text-gray-500">
               <Globe size={14} />
-              <a href={websiteUrl} className="hover:text-primary transition-colors" data-testid="footer-website">
+              <a
+                href={websiteUrl}
+                className="hover:text-primary transition-colors"
+                data-testid="footer-website"
+              >
                 {websiteLabel}
               </a>
             </div>
@@ -28,12 +47,17 @@ export default function Footer() {
 
           {/* Products */}
           <div>
-            <h3 className="font-display font-bold text-white text-lg uppercase tracking-wider mb-5">{t("footer.products")}</h3>
+            <h3 className="font-display font-bold text-white text-lg uppercase tracking-wider mb-5">
+              {t("footer.products")}
+            </h3>
             <ul className="space-y-3">
               {footerProductLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href}>
-                    <span className="text-sm hover:text-primary transition-colors cursor-pointer flex items-center gap-2 group" data-testid={`footer-product-${link.href}`}>
+                    <span
+                      className="text-sm hover:text-primary transition-colors cursor-pointer flex items-center gap-2 group"
+                      data-testid={`footer-product-${link.href}`}
+                    >
                       <span className="w-1 h-1 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                       {t(link.key)}
                     </span>
@@ -45,12 +69,17 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h3 className="font-display font-bold text-white text-lg uppercase tracking-wider mb-5">{t("footer.company")}</h3>
+            <h3 className="font-display font-bold text-white text-lg uppercase tracking-wider mb-5">
+              {t("footer.company")}
+            </h3>
             <ul className="space-y-3">
               {footerCompanyLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href}>
-                    <span className="text-sm hover:text-primary transition-colors cursor-pointer flex items-center gap-2 group" data-testid={`footer-link-${link.href.replace("/", "")}`}>
+                    <span
+                      className="text-sm hover:text-primary transition-colors cursor-pointer flex items-center gap-2 group"
+                      data-testid={`footer-link-${link.href.replace("/", "")}`}
+                    >
                       <span className="w-1 h-1 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                       {t(link.key)}
                     </span>
@@ -62,53 +91,65 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="font-display font-bold text-white text-lg uppercase tracking-wider mb-5">{t("footer.contact")}</h3>
-            <ul className="grid gap-4">
+            <h3 className="font-display font-bold text-white text-lg uppercase tracking-wider mb-5">
+              {t("footer.contact")}
+            </h3>
+            <ul className="space-y-4">
               <li>
-                <a href={`mailto:${contactEmail}`} className="flex items-start gap-3 text-sm hover:text-primary transition-colors" data-testid="footer-email">
+                <a
+                  href={`mailto:${contactEmail}`}
+                  className="flex items-start gap-3 text-sm hover:text-primary transition-colors"
+                  data-testid="footer-email"
+                >
                   <Mail size={15} className="mt-0.5 shrink-0 text-primary" />
                   {contactEmail}
                 </a>
               </li>
               {phonesNumbers.map((phone) => (
                 <li key={phone}>
-                  <a href={`tel:${phone.replace(/\s/g, "")}`} className="flex items-start gap-3 text-sm hover:text-primary transition-colors" data-testid="footer-phone">
+                  <a
+                    href={`tel:${phone.replace(/\s/g, "")}`}
+                    className="flex items-start gap-3 text-sm hover:text-primary transition-colors"
+                    data-testid="footer-phone"
+                  >
                     <Phone size={15} className="mt-0.5 shrink-0 text-primary" />
                     <span dir="ltr">{phone}</span>
                   </a>
                 </li>
               ))}
 
-              <a
-                target="_blank"
-                href="https://www.google.com/maps/place/33R5%2B3RM,+Kerdasa,+Giza+Governorate+3651632/@30.090387,31.0594905,225m/data=!3m1!1e3!4m5!3m4!1s0x14585ca4ace58833:0xe518373c68b67b7a!8m2!3d30.0902125!4d31.0595469?hl=en&entry=ttu&g_ep=EgoyMDI2MDcwOC4wIKXMDSoASAFQAw%3D%3D">
-                <li>
-                  <div className="hover:text-primary flex items-start gap-3 text-sm" data-testid="footer-address">
-                    <MapPin size={15} className="mt-0.5 shrink-0 text-primary" />
-                    <span>{t("contact.locations.giza.address")}</span>
-                  </div>
-                </li>
-              </a>
-
-              <a href="">
-                <li>
-                  <div className="hover:text-primary flex items-start gap-3 text-sm" data-testid="footer-address">
-                    <MapPin size={15} className="mt-0.5 shrink-0 text-primary" />
-                    <span>{t("contact.locations.badr.address")}</span>
-                  </div>
-                </li>
-              </a>
+              <li>
+                <div
+                  className="flex items-start gap-3 text-sm"
+                  data-testid="footer-address"
+                >
+                  <MapPin size={15} className="mt-0.5 shrink-0 text-primary" />
+                  <span>{t("contact.locations.hq.address")}</span>
+                </div>
+              </li>
             </ul>
           </div>
         </div>
         <div className="flex items-center gap-4 mb-8">
-          <a href="https://www.linkedin.com/company/egblock/" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://www.linkedin.com/company/egblock/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <Linkedin className="w-6 h-6 hover:text-[#0A66C2] cursor-pointer " />
           </a>
-          <a href="https://www.facebook.com/egblock/" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://www.facebook.com/egblock/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <Facebook className="w-6 h-6 hover:text-[#0A66C2] cursor-pointer " />
           </a>
-          <a href="https://www.instagram.com/egblock/" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://www.instagram.com/egblock/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <Instagram className="w-6 h-6 hover:text-[#0A66C2] cursor-pointer " />
           </a>
         </div>
