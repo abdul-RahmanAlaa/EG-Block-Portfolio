@@ -105,7 +105,6 @@ export default function Footer() {
                   {contactEmail}
                 </a>
               </li>
-
               {phonesNumbers.map((phone) => (
                 <li key={phone}>
                   <a

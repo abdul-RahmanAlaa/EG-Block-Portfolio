@@ -23,13 +23,14 @@ export const homeWhyUs: { key: string; icon: LucideIcon }[] = [
 
 export const featuredClientNames = [
   "Hassan Allam Sons",
+  "Emaar",
   "Arab Contractors",
-  "Solid Constructions",
+  "Sodic",
   "Concrete Plus",
   "Redcon",
   "Dorra",
   "Mabany Real Estate",
   "UECC",
   "Rowad",
-  "Global",
+
 ];
