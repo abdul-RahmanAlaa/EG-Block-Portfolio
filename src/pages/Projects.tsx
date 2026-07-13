@@ -44,7 +44,7 @@ export default function Projects() {
 
       {/* BY CONTRACTOR */}
       <section className="bg-white py-16 lg:py-24" data-testid="projects-grid">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className=" max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionIntro tag={t("projects.byContractor.tag")} title={t("projects.byContractor.title")} />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {grouped.map(({ contractor, projects: cps }) => (
@@ -55,7 +55,7 @@ export default function Projects() {
                       <img
                         src={contractorLogos[contractor].src}
                         alt={contractorName(contractor)}
-                        className="size-14 object-contain"
+                        className="size-19 object-contain"
                         loading="lazy"
                       />
                     ) : (

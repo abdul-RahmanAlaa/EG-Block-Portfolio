@@ -63,14 +63,13 @@ export default function Footer() {
           {/* Contact */}
           <div>
             <h3 className="font-display font-bold text-white text-lg uppercase tracking-wider mb-5">{t("footer.contact")}</h3>
-            <ul className="space-y-4">
+            <ul className="grid gap-4">
               <li>
                 <a href={`mailto:${contactEmail}`} className="flex items-start gap-3 text-sm hover:text-primary transition-colors" data-testid="footer-email">
                   <Mail size={15} className="mt-0.5 shrink-0 text-primary" />
                   {contactEmail}
                 </a>
               </li>
-
               {phonesNumbers.map((phone) => (
                 <li key={phone}>
                   <a href={`tel:${phone.replace(/\s/g, "")}`} className="flex items-start gap-3 text-sm hover:text-primary transition-colors" data-testid="footer-phone">
@@ -80,12 +79,25 @@ export default function Footer() {
                 </li>
               ))}
 
-              <li>
-                <div className="flex items-start gap-3 text-sm" data-testid="footer-address">
-                  <MapPin size={15} className="mt-0.5 shrink-0 text-primary" />
-                  <span>{t("contact.locations.hq.address")}</span>
-                </div>
-              </li>
+              <a
+                target="_blank"
+                href="https://www.google.com/maps/place/33R5%2B3RM,+Kerdasa,+Giza+Governorate+3651632/@30.090387,31.0594905,225m/data=!3m1!1e3!4m5!3m4!1s0x14585ca4ace58833:0xe518373c68b67b7a!8m2!3d30.0902125!4d31.0595469?hl=en&entry=ttu&g_ep=EgoyMDI2MDcwOC4wIKXMDSoASAFQAw%3D%3D">
+                <li>
+                  <div className="hover:text-primary flex items-start gap-3 text-sm" data-testid="footer-address">
+                    <MapPin size={15} className="mt-0.5 shrink-0 text-primary" />
+                    <span>{t("contact.locations.giza.address")}</span>
+                  </div>
+                </li>
+              </a>
+
+              <a href="">
+                <li>
+                  <div className="hover:text-primary flex items-start gap-3 text-sm" data-testid="footer-address">
+                    <MapPin size={15} className="mt-0.5 shrink-0 text-primary" />
+                    <span>{t("contact.locations.badr.address")}</span>
+                  </div>
+                </li>
+              </a>
             </ul>
           </div>
         </div>

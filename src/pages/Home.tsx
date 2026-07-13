@@ -328,18 +328,18 @@ export default function Home() {
             }
             description={t("home.clients.description")}
           />
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-10">
+          <div className=" grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-10">
             {featuredClientNames.map((name) => (
               <div
                 key={name}
-                className={`border border-gray-200 p-4 flex items-center justify-center text-center transition-all duration-300 group ${contractorLogos[name]?.bg === "white" ? "bg-white" : "bg-black"}`}
+                className={`border border-gray-200 w-full h-24 p-4 flex items-center justify-center text-center transition-all duration-300 group ${contractorLogos[name]?.bg === "white" ? "bg-white" : "bg-black"}`}
                 data-testid={`contractor-badge`}
               >
                 {contractorLogos[name] ? (
                   <img
                     src={contractorLogos[name].src}
                     alt={t(`projectData.contractors.${name}`, { defaultValue: name })}
-                    className="max-h-12 max-w-full object-contain"
+                    className=" mx-2  max-w-full object-contain"
                     loading="lazy"
                     onError={(e) => {
                       (e.currentTarget as HTMLImageElement).style.display = "none";
