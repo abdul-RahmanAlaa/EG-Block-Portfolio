@@ -25,6 +25,7 @@ export interface Product {
   blocksPerM2?: string;
   weightPerM2?: string;
   thickness?: string;
+  blocksPerPallet?: string;
 }
 
 export const productCardSpecFields = [
@@ -52,6 +53,7 @@ export const productDetailSpecFields = [
   { labelKey: "productDetail.specs.thickness", field: "thickness", optional: true },
   { labelKey: "productDetail.specs.blocksPerM2", field: "blocksPerM2", optional: true },
   { labelKey: "productDetail.specs.weightPerM2", field: "weightPerM2", optional: true },
+  { labelKey: "productDetail.specs.blocksPerPallet", field: "blocksPerPallet", optional: true },
 ] as const;
 
 export const productQuickSpecFields = [
@@ -79,6 +81,7 @@ export const products: Product[] = [
     fireResistance: "2 hours (min)",
     waterAbsorption: "5%",
     loadedSurfaceArea: "200 cm²",
+    blocksPerPallet: "1040 قطعة",
     featured: true,
     description:
       "Heavy density concrete solid brick suitable for load-bearing and partition walls. Manufactured to Egyptian standards with high-grade Portland cement.",
@@ -107,6 +110,7 @@ export const products: Product[] = [
     fireResistance: "2 hours (min)",
     waterAbsorption: "5%",
     loadedSurfaceArea: "300 cm²",
+    blocksPerPallet: "640 قطعة",
     featured: false,
     description:
       "Larger format solid brick with enhanced structural capacity. Ideal for projects requiring wider wall construction.",
@@ -135,6 +139,7 @@ export const products: Product[] = [
     fireResistance: "1 hour (min)",
     waterAbsorption: "5%",
     loadedSurfaceArea: "280 cm²",
+    blocksPerPallet: "210 قطعة",
     featured: true,
     description:
       "Standard hollow concrete block for non-bearing and bearing wall applications. Lightweight design reduces structural load while maintaining strength.",
@@ -163,6 +168,7 @@ export const products: Product[] = [
     fireResistance: "1 hour (min)",
     waterAbsorption: "5%",
     loadedSurfaceArea: "224 cm²",
+    blocksPerPallet: "186 قطعة",
     featured: false,
     description:
       "Medium-width hollow block providing enhanced structural performance. Suitable for both residential and commercial applications.",
@@ -191,6 +197,7 @@ export const products: Product[] = [
     fireResistance: "2 hours (min)",
     waterAbsorption: "5%",
     loadedSurfaceArea: "416 cm²",
+    blocksPerPallet: "105 قطعة",
     featured: true,
     description:
       "Wide-format hollow block offering superior thermal and acoustic insulation. Preferred for high-rise and large commercial structures.",
@@ -219,6 +226,7 @@ export const products: Product[] = [
     fireResistance: "2 – 3 hours",
     waterAbsorption: "5%",
     loadedSurfaceArea: "422 cm²",
+    blocksPerPallet: "84 قطعة",
     featured: false,
     description:
       "Extra-wide hollow block for maximum insulation and structural integrity. Engineered for demanding construction environments.",
@@ -247,8 +255,8 @@ export const products: Product[] = [
     fireResistance: "N/A",
     waterAbsorption: "5%",
     thickness: "6 cm & 8 cm",
-    blocksPerM2: "50 blocks",
     weightPerM2: "135 – 175 kg/m²",
+    blocksPerM2: "50 بلاطة / م2",
     colors: ["Red", "Yellow", "Dark Gray", "Black"],
     featured: true,
     description:
@@ -279,7 +287,7 @@ export const products: Product[] = [
     fireResistance: "N/A",
     waterAbsorption: "5%",
     thickness: "6 cm & 8 cm",
-    blocksPerM2: "29 blocks",
+    blocksPerM2: "29 بلاطة / م2",
     weightPerM2: "135 – 175 kg/m²",
     colors: ["Red", "Yellow", "Dark Gray", "Black"],
     featured: true,
@@ -311,6 +319,7 @@ export const products: Product[] = [
     waterAbsorption: "5%",
     thickness: "6 cm & 8 cm",
     weightPerM2: "135 – 175 kg/m²",
+    blocksPerM2: "50 بلاطة / م2",
     colors: ["Red", "Yellow", "Dark Gray", "Black"],
     featured: false,
     description:
