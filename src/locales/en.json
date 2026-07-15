@@ -141,7 +141,10 @@
       "title": "Our Products",
       "subtitle": "Heavy density concrete products manufactured to Egyptian Standards (1292-2015). Every product certified, every delivery on time."
     },
-    "categoryOverview": { "count": "{{count}} products" },
+    "categoryOverview": {
+      "count_one": "{{count}} product",
+      "count_other": "{{count}} products"
+    },
     "filter": {
       "label": "Filter:",
       "all": "All Products",

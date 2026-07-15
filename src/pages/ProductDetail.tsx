@@ -92,24 +92,20 @@ export default function ProductDetail() {
         <div className="grid lg:grid-cols-2 gap-12 items-start mb-12">
           {/* Visual */}
           <div
-            className={`bg-gradient-to-br ${categoryVisual[product.category]} aspect-square max-h-[480px] flex items-center justify-center relative overflow-hidden`}
+            className={`bg-linear-to-br ${categoryVisual[product.category]} aspect-square max-h-120 flex items-center justify-center relative overflow-hidden`}
             data-testid="product-visual"
           >
             {imgSrc && (
               <img src={imgSrc} alt={productName} loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-50" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
             <div className="absolute inset-0 opacity-5">
               {[...Array(8)].map((_, i) => (
                 <div key={i} className="absolute border border-primary" style={{ width: `${(i + 1) * 60}px`, height: `${(i + 1) * 60}px`, left: `${50 - (i + 1) * 7}%`, top: `${50 - (i + 1) * 7}%` }} />
               ))}
             </div>
-            <div className="relative text-center z-10">
-              <div className="font-display font-black text-8xl text-white/20">{categorySymbol[product.category]}</div>
-              <div className="font-display font-bold text-sm text-white/30 uppercase tracking-[0.3em] mt-4">{productName}</div>
-            </div>
             {product.featured && (
-              <div className="absolute top-4 start-4 z-10">
+              <div className="absolute top-4 inset-s-4 z-10">
                 <span className="bg-primary text-white text-xs font-bold uppercase px-3 py-1.5 tracking-wider">{t("productDetail.featuredProduct")}</span>
               </div>
             )}

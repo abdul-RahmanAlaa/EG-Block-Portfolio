@@ -80,11 +80,11 @@ export default function ProductCard({
               />
             ))}
           </div>
-          <div className="relative text-center px-4 z-10">
+          {/* <div className="relative text-center px-4 z-10">
             <div className="font-display font-black text-3xl text-white/50 group-hover:text-primary/70 transition-colors duration-300">
               {categorySymbol[product.category]}
             </div>
-          </div>
+          </div> */}
 
           {showFeaturedBadge && product.featured && (
             <div className="absolute top-3 inset-e-3 z-10">

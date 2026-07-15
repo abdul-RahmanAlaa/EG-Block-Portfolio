@@ -171,11 +171,22 @@
       "title": "منتجاتنا",
       "subtitle": "منتجات خرسانة ثقيلة مصنوعة وفق المواصفات المصرية (1292-2015). جميع المنتجات معتمدة،  والتوصيل في الوقت المحدد."
     },
-    "categoryOverview": { "count": "{{count}} منتجات" },
+    "categoryOverview": {
+      "count_zero": "{{count}} منتجات",
+      "count_one": "{{count}} منتج",
+      "count_two": "{{count}} منتجان",
+      "count_few": "{{count}} منتجات",
+      "count_many": "{{count}} منتج",
+      "count_other": "{{count}} منتجات"
+    },
     "filter": {
       "label": "تصفية:",
       "all": "جميع المنتجات",
+      "count_zero": "{{count}} منتجات",
       "count_one": "{{count}} منتج",
+      "count_two": "{{count}} منتجان",
+      "count_few": "{{count}} منتجات",
+      "count_many": "{{count}} منتج",
       "count_other": "{{count}} منتجات"
     },
     "materials": {
@@ -445,7 +456,11 @@
     "byContractor": {
       "tag": "حسب المقاول",
       "title": "الشركات الشريكة",
+      "projectCount_zero": "{{count}} مشاريع",
       "projectCount_one": "{{count}} مشروع",
+      "projectCount_two": "{{count}} مشروعان",
+      "projectCount_few": "{{count}} مشاريع",
+      "projectCount_many": "{{count}} مشروع",
       "projectCount_other": "{{count}} مشاريع"
     },
     "fullList": {
