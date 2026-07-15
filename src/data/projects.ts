@@ -55,19 +55,19 @@ export const projects: Project[] = [
 ];
 
 export const contractors = [
-  'Solid Constructions',
+  'Redcon',
+  'Rowad',
+  'Concrete Plus',
   'Hassan Allam Sons',
   'Constructions & Design',
   'Arab Contractors',
   'Mabany Real Estate',
-  'Concrete Plus',
   'AlSheafar',
   'Detac',
-  'Rowad',
   'Genza',
-  'Redcon',
   'UECC',
   'AlShams',
+  'Solid Constructions',
   'Sama for Construction',
   'Dorra',
   'Global',

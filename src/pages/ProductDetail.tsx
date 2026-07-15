@@ -265,7 +265,7 @@ export default function ProductDetail() {
                 return (
                   <Link key={p.id} href={`/products/${p.id}`}>
                     <div className="bg-white border border-gray-200 p-5 flex items-center gap-4 group hover:border-primary/40 hover:shadow-md transition-all duration-300 cursor-pointer  " data-testid={`related-product-${p.id}`}>
-                      <div className={`w-12 h-12 bg-gradient-to-br ${categoryVisual[p.category]} flex items-center justify-center shrink-0 overflow-hidden`}>
+                      <div className={`w-12 h-12 bg-linear-to-br ${categoryVisual[p.category]} flex items-center justify-center shrink-0 overflow-hidden`}>
                         {productImages[p.id] ? (
                           <img src={productImages[p.id]} alt={relatedName} loading="lazy" className="w-full h-full object-cover opacity-60" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
                         ) : (
