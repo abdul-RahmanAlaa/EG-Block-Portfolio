@@ -79,6 +79,16 @@ export default function Footer() {
                 </li>
               ))}
 
+              <a 
+                target="_blank" 
+                href="https://www.google.com/maps/place/EG+Block+For+Cement+Products/@30.1417274,31.7518475,717m/data=!3m2!1e3!4b1!4m6!3m5!1s0xa0635830890232bd:0xc8f2980dfc87deef!8m2!3d30.1417228!4d31.7544224!16s%2Fg%2F11tsr2dm2h!5m1!1e1!18m1!1e1?entry=ttu&g_ep=EgoyMDI2MDcxMi4wIKXMDSoASAFQAw%3D%3D">
+                <li>
+                  <div className="hover:text-primary flex items-start gap-3 text-sm" data-testid="footer-address">
+                    <MapPin size={15} className="mt-0.5 shrink-0 text-primary" />
+                    <span>{t("contact.locations.badr.address")}</span>
+                  </div>
+                </li>
+              </a>
               <a
                 target="_blank"
                 href="https://www.google.com/maps/place/33R5%2B3RM,+Kerdasa,+Giza+Governorate+3651632/@30.090387,31.0594905,225m/data=!3m1!1e3!4m5!3m4!1s0x14585ca4ace58833:0xe518373c68b67b7a!8m2!3d30.0902125!4d31.0595469?hl=en&entry=ttu&g_ep=EgoyMDI2MDcwOC4wIKXMDSoASAFQAw%3D%3D">
@@ -86,15 +96,6 @@ export default function Footer() {
                   <div className="hover:text-primary flex items-start gap-3 text-sm" data-testid="footer-address">
                     <MapPin size={15} className="mt-0.5 shrink-0 text-primary" />
                     <span>{t("contact.locations.giza.address")}</span>
-                  </div>
-                </li>
-              </a>
-
-              <a href="">
-                <li>
-                  <div className="hover:text-primary flex items-start gap-3 text-sm" data-testid="footer-address">
-                    <MapPin size={15} className="mt-0.5 shrink-0 text-primary" />
-                    <span>{t("contact.locations.badr.address")}</span>
                   </div>
                 </li>
               </a>

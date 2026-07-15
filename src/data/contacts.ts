@@ -7,6 +7,8 @@ export const phonesNumbers = [
   // "010 5555 1088",
   // "010 5555 1077",
   "010 4054 7777",
+  "010 5555 1022",
+  "010 5555 1033",
 ];
 
 export const quickContactPhone = "010 0978 7330";
