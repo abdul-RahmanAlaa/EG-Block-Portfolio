@@ -57,7 +57,7 @@ export default function Projects() {
                     )}
                   </div>
                   <div>
-                    <h3 className="font-display font-bold text-white text-base uppercase leading-tight">{contractorName(contractor)}</h3>
+                    <h3 className="font-heading font-semibold text-white text-base uppercase leading-[1.25]">{contractorName(contractor)}</h3>
                     <p className="text-gray-500 text-xs">{t(cps.length === 1 ? "projects.byContractor.projectCount_one" : "projects.byContractor.projectCount_other", { count: cps.length })}</p>
                   </div>
                 </div>
@@ -116,10 +116,10 @@ export default function Projects() {
       {/* CTA */}
       <section className="bg-gray-900 py-16" data-testid="projects-cta">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-display font-black text-4xl text-white uppercase mb-4">{t("projects.cta.title")}</h2>
+          <h2 className="font-heading font-black text-4xl text-white uppercase mb-4 leading-[1.25]">{t("projects.cta.title")}</h2>
           <p className="text-gray-400 max-w-xl mx-auto mb-8">{t("projects.cta.subtitle")}</p>
           <Link href="/contact">
-            <button className="flex items-center gap-3 mx-auto bg-primary hover:bg-primary/90 text-white px-10 py-4 font-display font-black uppercase tracking-wider text-base transition-colors  " data-testid="projects-contact-btn">
+            <button className="flex items-center gap-3 mx-auto bg-primary hover:bg-primary/90 text-white px-10 py-4 font-body font-bold uppercase tracking-wider text-base leading-none transition-colors  " data-testid="projects-contact-btn">
               {t("projects.cta.btn")} <ArrowRight size={18} className="rtl:rotate-180" />
             </button>
           </Link>

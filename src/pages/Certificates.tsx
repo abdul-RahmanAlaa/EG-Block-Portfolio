@@ -38,8 +38,8 @@ export default function Certificates() {
                 <div key={labelKey} className="flex items-center gap-3 text-white" data-testid="quality-badge">
                   <Shield size={20} className="text-primary/20" />
                   <div>
-                    <div className="font-display font-bold text-sm uppercase tracking-wider">{t(`certificates.${labelKey}`)}</div>
-                    <div className="text-xs">{code || t(`certificates.${codeKey}`)}</div>
+                    <div className="font-heading font-semibold text-sm uppercase tracking-wider">{t(`certificates.${labelKey}`)}</div>
+                    <div className="text-xs font-body">{code || t(`certificates.${codeKey}`)}</div>
                   </div>
                 </div>
               );
@@ -62,13 +62,13 @@ export default function Certificates() {
                       <Icon size={20} className="text-primary group-hover:text-white transition-colors duration-300" />
                     </div>
                     <div>
-                      <div className="text-primary text-xs font-bold uppercase tracking-wider mb-1">{t(`certificates.certData.${id}.code`)}</div>
-                      <h3 className="font-display font-bold text-white text-xl uppercase leading-tight">{t(`certificates.certData.${id}.title`)}</h3>
-                      <div className="text-gray-500 text-xs mt-1">{t(`certificates.certData.${id}.issuer`)}</div>
+                      <div className="text-primary text-xs font-body font-semibold uppercase tracking-wider mb-1">{t(`certificates.certData.${id}.code`)}</div>
+                      <h3 className="font-heading font-semibold text-white text-xl uppercase leading-tight">{t(`certificates.certData.${id}.title`)}</h3>
+                      <div className="text-gray-500 text-xs mt-1 font-body">{t(`certificates.certData.${id}.issuer`)}</div>
                     </div>
                   </div>
                   <div className="p-6">
-                    <p className="text-gray-500 text-sm leading-relaxed mb-5">{t(`certificates.certData.${id}.description`)}</p>
+                    <p className="text-gray-500 text-sm leading-[1.8] mb-5 font-body">{t(`certificates.certData.${id}.description`)}</p>
                     <div className="text-xs font-bold uppercase text-gray-400 tracking-wider mb-3">{t("certificates.cards.testsCovered")}</div>
                     <div className="grid grid-cols-2 gap-2">
                       {tests.map((test) => (
@@ -129,8 +129,8 @@ export default function Certificates() {
               {promiseItems.map(({ icon: Icon, label, descKey }) => (
                 <div key={label} className="bg-white/5 border border-white/10 p-6 text-center" data-testid="promise-item">
                   <Icon size={24} className="text-primary mx-auto mb-3" />
-                  <div className="font-display font-black text-3xl text-white mb-1">{label}</div>
-                  <div className="text-gray-400 text-sm">{t(`certificates.promise.${descKey}`)}</div>
+                  <div className="font-heading font-black text-3xl text-white mb-1">{label}</div>
+                  <div className="text-gray-400 text-sm font-body">{t(`certificates.promise.${descKey}`)}</div>
                 </div>
               ))}
             </div>
@@ -142,11 +142,11 @@ export default function Certificates() {
       <section className="bg-primary py-12" data-testid="certificates-cta">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h3 className="font-display font-black text-3xl text-white uppercase">{t("certificates.cta.title")}</h3>
-            <p className="text-primary/20 mt-1">{t("certificates.cta.subtitle")}</p>
+            <h3 className="font-heading font-black text-3xl text-white uppercase">{t("certificates.cta.title")}</h3>
+            <p className="text-primary/20 mt-1 font-body">{t("certificates.cta.subtitle")}</p>
           </div>
           <Link href="/contact">
-            <button className="shrink-0 bg-white text-primary hover:bg-gray-100 px-8 py-4 font-display font-black uppercase tracking-wider text-base transition-colors flex items-center gap-2  " data-testid="request-docs-btn">
+            <button className="shrink-0 bg-white text-primary hover:bg-gray-100 px-8 py-4 font-body font-bold uppercase tracking-wider text-base leading-none transition-colors flex items-center gap-2  " data-testid="request-docs-btn">
               {t("certificates.cta.btn")} <ArrowRight size={16} className="rtl:rotate-180" />
             </button>
           </Link>

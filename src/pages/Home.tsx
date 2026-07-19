@@ -52,27 +52,27 @@ export default function Home() {
           <div className="max-w-5xl">
             <div className="flex items-center gap-3 mb-6    ">
               <div className="h-px w-12 bg-primary" />
-              <span className="text-primary font-display font-bold uppercase tracking-[0.3em] text-sm">{t("home.hero.tag")}</span>
+              <span className="text-primary font-heading font-semibold uppercase tracking-[0.3em] text-sm">{t("home.hero.tag")}</span>
             </div>
-            <h1 className="font-display font-black text-5xl sm:text-7xl lg:text-8xl text-white leading-none uppercase tracking-tight mb-6" data-testid="hero-heading">
+            <h1 className="font-heading font-black text-3xl sm:text-5xl lg:text-7xl text-white leading-[1.1] tracking-[-0.02em] uppercase mb-6" data-testid="hero-heading">
               <span className="block">{t("home.hero.line1")}</span>
               <span className="text-primary block">{t("home.hero.line2")}</span>
               <span className="mt-4 block">{t("home.hero.line3")}</span>
             </h1>
-            <p className="text-gray-400 text-lg lg:text-xl max-w-2xl mb-10 leading-relaxed" data-testid="hero-description">
+            <p className="text-gray-400 text-lg lg:text-xl max-w-2xl mb-10 leading-[1.8] font-body" data-testid="hero-description">
               {t("home.hero.description")}
             </p>
             <div className="flex flex-col sm:flex-row gap-4" data-testid="hero-cta">
               <Link href="/products">
                 <button
-                  className="flex items-center justify-center gap-3 bg-primary hover:bg-primary/90 text-white px-8 py-4 font-display font-bold uppercase tracking-wider text-base transition-all duration-200 group"
+                  className="flex items-center justify-center gap-3 bg-primary hover:bg-primary/90 text-white px-8 py-4 font-body font-bold uppercase tracking-wider text-base leading-none transition-all duration-200 group"
                   data-testid="hero-btn-products">
                   {t("home.hero.btnProducts")} <ArrowRight size={18} className="group-hover:translate-x-1 rtl:rotate-180 transition-transform" />
                 </button>
               </Link>
               <Link href="/contact">
                 <button
-                  className="flex items-center justify-center gap-3 border-2 border-gray-600 hover:border-primary text-white px-8 py-4 font-display font-bold uppercase tracking-wider text-base transition-all duration-200 group"
+                  className="flex items-center justify-center gap-3 border-2 border-gray-600 hover:border-primary text-white px-8 py-4 font-body font-bold uppercase tracking-wider text-base leading-none transition-all duration-200 group"
                   data-testid="hero-btn-contact">
                   {t("home.hero.btnContact")} <ChevronRight size={18} className="group-hover:translate-x-1 rtl:rotate-180 transition-transform" />
                 </button>
@@ -103,12 +103,12 @@ export default function Home() {
                   </>
                 }
                 centered={false}
-                className="mb-6"
+                className="mb-6 "
               />
-              <p className="text-gray-600 text-base leading-relaxed mb-4">{t("home.intro.body1")}</p>
-              <p className="text-gray-600 text-base leading-relaxed mb-8">{t("home.intro.body2")}</p>
+              <p className="text-gray-600 text-base leading-[1.8] mb-4 font-body">{t("home.intro.body1")}</p>
+              <p className="text-gray-600 text-base leading-[1.8] mb-8 font-body">{t("home.intro.body2")}</p>
               <Link href="/about">
-                <button className="flex items-center gap-3 text-primary font-display font-bold uppercase tracking-wider text-sm hover:gap-5 transition-all duration-200 group  " data-testid="intro-learn-more">
+                <button className="flex items-center gap-3 text-primary font-body font-bold uppercase tracking-wider text-sm leading-none hover:gap-5 transition-all duration-200 group  " data-testid="intro-learn-more">
                   {t("home.intro.cta")} <ArrowRight size={16} className="group-hover:translate-x-1 rtl:rotate-180 transition-transform" />
                 </button>
               </Link>
@@ -119,8 +119,8 @@ export default function Home() {
                   <div className="w-10 h-10 bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary transition-colors duration-300">
                     <Icon size={20} className="text-primary group-hover:text-white transition-colors duration-300" />
                   </div>
-                  <h3 className="font-display font-bold text-gray-900 text-lg uppercase mb-2">{t(`home.whyUs.${key}.title`)}</h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">{t(`home.whyUs.${key}.desc`)}</p>
+                  <h3 className="font-heading font-semibold text-gray-900 text-lg uppercase mb-2">{t(`home.whyUs.${key}.title`)}</h3>
+                  <p className="text-gray-500 text-sm leading-[1.8] font-body">{t(`home.whyUs.${key}.desc`)}</p>
                 </div>
               ))}
             </div>
@@ -136,7 +136,7 @@ export default function Home() {
             {categories.map((cat) => (
               <Link key={cat.id} href={`/products?category=${cat.id}`}>
                 <div
-                  className={`relative overflow-hidden bg-linear-to-b ${categoryGradient[cat.id]} p-8 cursor-pointer group hover:-translate-y-1 transition-all duration-300 hover:border-primary/50 border border-white/10 min-h-60 flex flex-col justify-between`}
+                  className={`relative overflow-hidden bg-linear-to-b ${categoryGradient[cat.id]} p-8 cursor-pointer group hover:-translate-y-1 transition-all duration-300 hover:border-primary/50 border border-white/10 min-h-[340px] flex flex-col justify-between`}
                   data-testid={`category-card-${cat.id}`}>
                   {categoryImages[cat.id] && (
                     <img
@@ -151,10 +151,10 @@ export default function Home() {
                   )}
                   <div className="relative z-10">
                     <div className="text-4xl mb-4 text-primary/60 group-hover:text-primary transition-colors">{categorySymbol[cat.id]}</div>
-                    <h3 className="font-display font-black text-2xl text-white uppercase mb-3">{t(`categories.${cat.id}.label`)}</h3>
-                    <p className="text-gray-400 text-sm leading-relaxed">{t(`categories.${cat.id}.description`)}</p>
+                    <h3 className="font-heading font-black text-2xl text-white uppercase mb-3">{t(`categories.${cat.id}.label`)}</h3>
+                    <p className="text-gray-400 text-sm leading-[1.8] font-body">{t(`categories.${cat.id}.description`)}</p>
                   </div>
-                  <div className="relative z-10 mt-6 flex items-center gap-2 text-primary font-display font-bold uppercase text-xs tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300  ">
+                  <div className="relative z-10 mt-6 flex items-center gap-2 text-primary font-body font-semibold uppercase text-xs tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300  ">
                     {t("home.categories.viewProducts")} <ArrowRight size={12} className="rtl:rotate-180" />
                   </div>
                   <div className="absolute bottom-0 inset-s-0 w-full h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
@@ -171,7 +171,7 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-6">
             <SectionIntro tag={t("home.featured.tag")} title={t("home.featured.title")} centered={false} className="mb-0" />
             <Link href="/products">
-              <button className="flex items-center gap-2 text-sm font-display font-bold uppercase tracking-wider text-gray-500 hover:text-primary transition-colors group  " data-testid="view-all-products-btn">
+              <button className="flex items-center gap-2 text-sm font-body font-semibold uppercase tracking-wider text-gray-500 hover:text-primary transition-colors group  " data-testid="view-all-products-btn">
                 {t("home.featured.viewAll")} <ArrowRight size={14} className="group-hover:translate-x-1 rtl:rotate-180 transition-transform" />
               </button>
             </Link>
@@ -189,7 +189,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
             <div>
-              <h2 className="font-display font-black text-4xl lg:text-5xl text-white uppercase leading-tight">
+              <h2 className="font-heading font-black text-4xl lg:text-5xl text-white uppercase leading-[1.25] tracking-[-0.02em]">
                 {t("home.cta.title1")}
                 <br />
                 {t("home.cta.title2")}
@@ -198,12 +198,12 @@ export default function Home() {
             </div>
             <div className="flex flex-col sm:flex-row gap-4 shrink-0">
               <Link href="/contact">
-                <button className="bg-white text-primary hover:bg-gray-100 px-8 py-4 font-display font-black uppercase tracking-wider text-base transition-colors" data-testid="cta-contact-btn">
+                <button className="bg-white text-primary hover:bg-gray-100 px-8 py-4 font-body font-bold uppercase tracking-wider text-base leading-none transition-colors" data-testid="cta-contact-btn">
                   {t("home.cta.contact")}
                 </button>
               </Link>
               <Link href="/products">
-                <button className="border-2 border-white text-white hover:bg-white/10 px-8 py-4 font-display font-black uppercase tracking-wider text-base transition-colors" data-testid="cta-products-btn">
+                <button className="border-2 border-white text-white hover:bg-white/10 px-8 py-4 font-body font-bold uppercase tracking-wider text-base leading-none transition-colors" data-testid="cta-products-btn">
                   {t("home.cta.browse")}
                 </button>
               </Link>
@@ -243,7 +243,7 @@ export default function Home() {
                     }}
                   />
                 ) : (
-                  <span className="font-display font-bold text-sm text-gray-600 group-hover:text-gray-900 uppercase">
+                  <span className="font-body font-semibold text-sm text-gray-600 group-hover:text-gray-900 uppercase">
                     {t(`projectData.contractors.${name}`, {
                       defaultValue: name,
                     })}
@@ -254,7 +254,7 @@ export default function Home() {
           </div>
           <div className="text-center">
             <Link href="/projects">
-              <button className="flex items-center gap-3 mx-auto bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 font-display font-bold uppercase tracking-wider text-sm transition-colors " data-testid="view-projects-btn">
+              <button className="flex items-center gap-3 mx-auto bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 font-body font-bold uppercase tracking-wider text-sm leading-none transition-colors " data-testid="view-projects-btn">
                 {t("home.clients.viewAll")}
                 <ArrowRight size={16} className="rtl:rotate-180" />
               </button>

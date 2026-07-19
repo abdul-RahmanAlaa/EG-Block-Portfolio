@@ -116,7 +116,7 @@ export default function Contact() {
                     size={40}
                     className="text-green-500 mx-auto mb-4"
                   />
-                  <h3 className="font-display font-bold text-xl text-gray-900 uppercase mb-2">
+                  <h3 className="font-heading font-semibold text-xl text-gray-900 uppercase mb-2">
                     {t("contact.form.success.title")}
                   </h3>
                   <p className="text-gray-500 text-sm mb-6">
@@ -124,7 +124,7 @@ export default function Contact() {
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
-                    className="bg-primary text-white px-6 py-3 font-display font-bold uppercase tracking-wider text-sm hover:bg-primary/90 transition-colors"
+                    className="bg-primary text-white px-6 py-3 font-body font-bold uppercase tracking-wider text-sm leading-none hover:bg-primary/90 transition-colors"
                     data-testid="send-another-btn"
                   >
                     {t("contact.form.success.another")}
@@ -184,7 +184,7 @@ export default function Contact() {
                     />
                     <button
                       type="submit"
-                      className="w-full flex items-center justify-center gap-3 bg-primary hover:bg-primary/90 text-white py-4 font-display font-black uppercase tracking-wider text-base transition-colors"
+                      className="w-full flex items-center justify-center gap-3 bg-primary hover:bg-primary/90 text-white py-4 font-body font-bold uppercase tracking-wider text-base leading-none transition-colors"
                       data-testid="btn-submit"
                     >
                       <Send size={18} /> {t("contact.form.submit")}
@@ -211,11 +211,11 @@ export default function Contact() {
                   <div className="w-9 h-9 bg-primary flex items-center justify-center">
                     <Phone size={16} className="text-white" />
                   </div>
-                  <h3 className="font-display font-bold text-gray-900 uppercase">
+                  <h3 className="font-heading font-semibold text-gray-900 uppercase">
                     {t("contact.info.phones")}
                   </h3>
                 </div>
-                <div className="flex flex-wrap justify-between gap-2">
+                <div className=" flex flex-wrap justify-between gap-2">
                   {phonesNumbers.map((phone, i) => (
                     <a
                       key={i}
@@ -238,7 +238,7 @@ export default function Contact() {
                   <div className="w-9 h-9 bg-primary flex items-center justify-center">
                     <Mail size={16} className="text-white" />
                   </div>
-                  <h3 className="font-display font-bold text-gray-900 uppercase">
+                  <h3 className="font-heading font-semibold text-gray-900 uppercase">
                     {t("contact.info.email")}
                   </h3>
                 </div>
@@ -254,7 +254,7 @@ export default function Contact() {
               <div className="bg-primary p-6" data-testid="working-hours">
                 <div className="flex items-center gap-3 mb-3">
                   <Clock size={18} className="text-white" />
-                  <h3 className="font-display font-bold text-white uppercase">
+                  <h3 className="font-heading font-semibold text-white uppercase">
                     {t("contact.info.hours")}
                   </h3>
                 </div>
@@ -316,7 +316,7 @@ export default function Contact() {
                         {badge}
                       </span>
                     </div>
-                    <h3 className="font-display font-bold text-white text-lg uppercase">
+                    <h3 className="font-heading font-semibold text-white text-lg uppercase">
                       {t(`contact.locations.${locId}.name`)}
                     </h3>
                   </div>
@@ -326,7 +326,7 @@ export default function Contact() {
                         size={15}
                         className="text-primary mt-0.5 shrink-0"
                       />
-                      <p className="text-sm text-gray-500 leading-relaxed whitespace-pre-line">
+                      <p className="text-sm text-gray-500 leading-[1.8] whitespace-pre-line font-body">
                         {t(`contact.locations.${locId}.address`)}
                       </p>
                     </div>

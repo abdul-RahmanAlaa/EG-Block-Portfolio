@@ -35,14 +35,14 @@ export default function SectionIntro({
         )}
       >
         <div className="h-px w-8 bg-primary" />
-        <span className="text-primary font-display font-bold uppercase tracking-widest text-sm">
+        <span className="text-primary font-heading font-semibold uppercase tracking-widest text-sm">
           {tag}
         </span>
         {centered && <div className="h-px w-8 bg-primary" />}
       </div>
       <h2
         className={cn(
-          "font-display font-black text-4xl lg:text-5xl uppercase leading-tight",
+          "font-heading font-black text-3xl lg:text-4xl uppercase leading-tight tracking-[-0.02em]",
           dark ? "text-white" : "text-gray-900",
         )}
       >

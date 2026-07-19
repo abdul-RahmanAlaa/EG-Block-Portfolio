@@ -54,7 +54,7 @@ export default function About() {
             <div>
               <div className="flex items-center gap-3 mb-8    ">
                 <div className="h-px w-8 bg-primary" />
-                <span className="text-primary font-display font-bold uppercase tracking-widest text-sm">{t("about.journey.tag")}</span>
+                <span className="text-primary font-heading font-semibold uppercase tracking-widest text-sm">{t("about.journey.tag")}</span>
               </div>
               <div className="relative">
                 <div className="absolute start-6 top-0 bottom-0 w-px bg-gray-200" />
@@ -62,11 +62,11 @@ export default function About() {
                   {milestones.map((year, idx) => (
                     <div key={year} className="flex gap-6 relative  " data-testid={`milestone-${idx}`}>
                       <div className="w-12 h-12 bg-primary flex items-center justify-center shrink-0 relative z-10">
-                        <span className="text-white font-display font-black text-xs">{year.slice(2)}</span>
+                        <span className="text-white font-heading font-black text-xs">{year.slice(2)}</span>
                       </div>
                       <div className="pt-1">
-                        <div className="font-display font-bold text-primary text-sm uppercase tracking-wider mb-1">{year}</div>
-                        <p className="text-gray-600 text-sm leading-relaxed">{t(`about.milestones.${year}`)}</p>
+                        <div className="font-heading font-semibold text-primary text-sm uppercase tracking-wider mb-1">{year}</div>
+                        <p className="text-gray-600 text-sm leading-[1.8] font-body">{t(`about.milestones.${year}`)}</p>
                       </div>
                     </div>
                   ))}
@@ -88,8 +88,8 @@ export default function About() {
                 <div className="w-12 h-12 bg-primary/10 border border-primary/20 flex items-center justify-center mb-6 group-hover:bg-primary transition-colors duration-300">
                   <Eye size={22} className="text-primary group-hover:text-white transition-colors duration-300" />
                 </div>
-                <h3 className="font-display font-black text-3xl text-white uppercase mb-4">{t("about.vision.title")}</h3>
-                <p className="text-gray-400 leading-relaxed text-base">{t("about.vision.text")}</p>
+                <h3 className="font-heading font-black text-3xl text-white uppercase mb-4">{t("about.vision.title")}</h3>
+                <p className="text-gray-400 leading-[1.8] text-base font-body">{t("about.vision.text")}</p>
               </div>
             </div>
             <div className="bg-primary p-10 lg:p-12 relative overflow-hidden group" data-testid="mission-card">
@@ -98,8 +98,8 @@ export default function About() {
                 <div className="w-12 h-12 bg-white/10 border border-white/20 flex items-center justify-center mb-6 group-hover:bg-white transition-colors duration-300">
                   <Target size={22} className="text-white group-hover:text-primary transition-colors duration-300" />
                 </div>
-                <h3 className="font-display font-black text-3xl text-white uppercase mb-4">{t("about.mission.title")}</h3>
-                <p className="text-primary-foreground/80 leading-relaxed text-base">{t("about.mission.text")}</p>
+                <h3 className="font-heading font-black text-3xl text-white uppercase mb-4">{t("about.mission.title")}</h3>
+                <p className="text-primary-foreground/80 leading-[1.8] text-base font-body">{t("about.mission.text")}</p>
               </div>
             </div>
           </div>
@@ -108,7 +108,7 @@ export default function About() {
             {coreValues.map((value, i) => (
               <div key={i} className="flex items-start gap-3 bg-white border border-gray-100 p-4" data-testid={`value-item-${i}`}>
                 <CheckCircle2 size={18} className="text-primary mt-0.5 shrink-0" />
-                <span className="text-sm text-gray-600 leading-relaxed">{value}</span>
+                <span className="text-sm text-gray-600 leading-[1.8] font-body">{value}</span>
               </div>
             ))}
           </div>
@@ -125,14 +125,14 @@ export default function About() {
                 <div className="w-12 h-12 bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary transition-colors duration-300">
                   <Icon size={22} className="text-primary group-hover:text-white transition-colors duration-300" />
                 </div>
-                <h3 className="font-display font-bold text-xl text-gray-900 uppercase mb-3">{t(`about.why.${key}.title`)}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{t(`about.why.${key}.desc`)}</p>
+                <h3 className="font-heading font-semibold text-xl text-gray-900 uppercase mb-3">{t(`about.why.${key}.title`)}</h3>
+                <p className="text-gray-500 text-sm leading-[1.8] font-body">{t(`about.why.${key}.desc`)}</p>
               </div>
             ))}
           </div>
           <div className="mt-14 text-center">
             <Link href="/contact">
-              <button className="flex items-center gap-3 mx-auto bg-primary hover:bg-primary/90 text-white px-10 py-4 font-display font-black uppercase tracking-wider text-base transition-colors  " data-testid="about-cta-btn">
+              <button className="flex items-center gap-3 mx-auto bg-primary hover:bg-primary/90 text-white px-10 py-4 font-body font-bold uppercase tracking-wider text-base leading-none transition-colors  " data-testid="about-cta-btn">
                 {t("about.ctaBtn")} <ArrowRight size={18} className="rtl:rotate-180" />
               </button>
             </Link>

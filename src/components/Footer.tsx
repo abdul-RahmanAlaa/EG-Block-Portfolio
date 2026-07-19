@@ -17,7 +17,7 @@ export default function Footer() {
               <img className="h-16" src="/logo.png" alt="logo" />
             </Link>
 
-            <p className="text-sm leading-relaxed mb-6">{t("footer.tagline")}</p>
+            <p className="text-sm leading-[1.8] mb-6 font-body">{t("footer.tagline")}</p>
             <div className="flex items-center gap-2 text-sm text-gray-500">
               <Globe size={14} />
               <a href={websiteUrl} className="hover:text-primary transition-colors" data-testid="footer-website">
@@ -28,7 +28,7 @@ export default function Footer() {
 
           {/* Products */}
           <div>
-            <h3 className="font-display font-bold text-white text-lg uppercase tracking-wider mb-5">{t("footer.products")}</h3>
+            <h3 className="font-heading font-semibold text-white text-lg uppercase tracking-wider mb-5">{t("footer.products")}</h3>
             <ul className="space-y-3">
               {footerProductLinks.map((link) => (
                 <li key={link.href}>
@@ -45,7 +45,7 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h3 className="font-display font-bold text-white text-lg uppercase tracking-wider mb-5">{t("footer.company")}</h3>
+            <h3 className="font-heading font-semibold text-white text-lg uppercase tracking-wider mb-5">{t("footer.company")}</h3>
             <ul className="space-y-3">
               {footerCompanyLinks.map((link) => (
                 <li key={link.href}>
@@ -62,7 +62,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="font-display font-bold text-white text-lg uppercase tracking-wider mb-5">{t("footer.contact")}</h3>
+            <h3 className="font-heading font-semibold text-white text-lg uppercase tracking-wider mb-5">{t("footer.contact")}</h3>
             <ul className="grid gap-4">
               <li>
                 <a href={`mailto:${contactEmail}`} className="flex items-start gap-3 text-sm hover:text-primary transition-colors" data-testid="footer-email">

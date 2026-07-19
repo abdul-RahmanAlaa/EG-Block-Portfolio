@@ -81,7 +81,7 @@ export default function ProductCard({
             ))}
           </div>
           {/* <div className="relative text-center px-4 z-10">
-            <div className="font-display font-black text-3xl text-white/50 group-hover:text-primary/70 transition-colors duration-300">
+            <div className="font-heading font-black text-3xl text-white/50 group-hover:text-primary/70 transition-colors duration-300">
               {categorySymbol[product.category]}
             </div>
           </div> */}
@@ -108,7 +108,7 @@ export default function ProductCard({
             <span className="text-xs font-bold uppercase tracking-wider text-primary mb-1 block">
               {t(`categories.${product.category}.label`)}
             </span>
-            <h3 className="font-display font-bold text-lg text-gray-900 uppercase leading-tight">
+            <h3 className="font-heading font-semibold text-lg text-gray-900 uppercase leading-[1.25]">
               {productName}
             </h3>
             <p className="text-xs text-gray-400 mt-0.5">{dimensions}</p>
@@ -147,7 +147,7 @@ export default function ProductCard({
             <span className="text-[10px] font-bold uppercase text-gray-400 tracking-wider">
               {t("products.card.standard")}
             </span>
-            <div className="flex items-center gap-1.5 text-primary font-display font-bold uppercase text-xs tracking-wider group-hover:gap-2.5 transition-all duration-200">
+            <div className="flex items-center gap-1.5 text-primary font-body font-semibold uppercase text-xs tracking-wider group-hover:gap-2.5 transition-all duration-200">
               {t("products.card.details")}{" "}
               <ArrowRight size={12} className="rtl:rotate-180" />
             </div>
