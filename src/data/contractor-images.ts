@@ -6,6 +6,7 @@ type ContractorLogo = {
 };
 
 export const contractorLogos: Record<string, ContractorLogo> = {
+  "Palm hills": { src: `${BASE}/palmhills.png`, bg: "white" },
   "Solid Constructions": { src: `${BASE}/solid-constructions.png`, bg: "white" },
   "Hassan Allam Sons": { src: `${BASE}/hassan-allam.png`, bg: "black" },
   "Emaar": { src: `${BASE}/emaar.png`, bg: "white" },
@@ -24,4 +25,6 @@ export const contractorLogos: Record<string, ContractorLogo> = {
   "Sama for Construction": { src: `${BASE}/sama-for-construction.png`, bg: "white" },
   "Dorra": { src: `${BASE}/dorra.png`, bg: "black" },
   "Global": { src: `${BASE}/global.png`, bg: "black" },
+  "NEWGIZA": { src: `${BASE}/newgiza.png`, bg: "black" },
+  "CCC": { src: `${BASE}/ccc.png`, bg: "white" },
 };

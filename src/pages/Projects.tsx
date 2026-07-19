@@ -1,12 +1,7 @@
 import { Link } from "wouter";
 import { Building2, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import {
-  contractors,
-  projects,
-  projectStats,
-  sectorColors,
-} from "@/data/projects";
+import { contractors, projects, projectStats, sectorColors } from "@/data/projects";
 import { contractorLogos } from "@/data/contractor-images";
 import PageHeader from "@/components/PageHeader";
 import SectionIntro from "@/components/SectionIntro";
@@ -20,21 +15,22 @@ export default function Projects() {
     label: t(labelKey),
   }));
 
-  const grouped = contractors
-    .map((contractor) => ({ contractor, projects: projects.filter((p) => p.contractor === contractor) }))
-    .filter((g) => g.projects.length > 0);
-  const contractorName = (contractor: string) =>
-    t(`projectData.contractors.${contractor}`, { defaultValue: contractor });
-  const projectName = (id: string, fallback: string) =>
-    t(`projectData.projects.${id}.name`, { defaultValue: fallback });
-  const projectLocation = (id: string) =>
-    t(`projectData.projects.${id}.location`, { defaultValue: "" });
+  const grouped = contractors.map((contractor) => ({ contractor, projects: projects.filter((p) => p.contractor === contractor) })).filter((g) => g.projects.length > 0);
+  const contractorName = (contractor: string) => t(`projectData.contractors.${contractor}`, { defaultValue: contractor });
+  const projectName = (id: string, fallback: string) => t(`projectData.projects.${id}.name`, { defaultValue: fallback });
+  const projectLocation = (id: string) => t(`projectData.projects.${id}.location`, { defaultValue: "" });
 
   return (
     <main className="pt-16 overflow-x-hidden">
       <PageHeader
         tag={t("projects.header.tag")}
-        title={<>{t("projects.header.title1")}<br /><span className="text-primary">{t("projects.header.title2")}</span></>}
+        title={
+          <>
+            {t("projects.header.title1")}
+            <br />
+            <span className="text-primary">{t("projects.header.title2")}</span>
+          </>
+        }
         subtitle={t("projects.header.subtitle")}
         testId="projects-header"
         headingTestId="projects-heading"
@@ -48,25 +44,21 @@ export default function Projects() {
           <SectionIntro tag={t("projects.byContractor.tag")} title={t("projects.byContractor.title")} />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {grouped.map(({ contractor, projects: cps }) => (
-              <div key={contractor} className="border border-gray-200 overflow-hidden group hover:border-primary/40 hover:shadow-lg transition-all duration-300" data-testid={`contractor-card-${contractor.toLowerCase().replace(/\s+/g, "-")}`}>
+              <div
+                key={contractor}
+                className="border border-gray-200 overflow-hidden group hover:border-primary/40 hover:shadow-lg transition-all duration-300"
+                data-testid={`contractor-card-${contractor.toLowerCase().replace(/\s+/g, "-")}`}>
                 <div className="bg-gray-900 px-5 py-4 flex items-center gap-3  ">
                   <div className={`size-16 border rounded-xl overflow-hidden flex items-center justify-center transition-colors duration-300 ${contractorLogos[contractor]?.bg === "white" ? "bg-white" : "bg-black"}`}>
                     {contractorLogos[contractor] ? (
-                      <img
-                        src={contractorLogos[contractor].src}
-                        alt={contractorName(contractor)}
-                        className="size-19 object-contain"
-                        loading="lazy"
-                      />
+                      <img src={contractorLogos[contractor].src} alt={contractorName(contractor)} className="size-19 object-contain" loading="lazy" />
                     ) : (
                       <Building2 size={20} className="text-primary transition-colors duration-300" />
                     )}
                   </div>
                   <div>
                     <h3 className="font-display font-bold text-white text-base uppercase leading-tight">{contractorName(contractor)}</h3>
-                    <p className="text-gray-500 text-xs">
-                      {t(cps.length === 1 ? "projects.byContractor.projectCount_one" : "projects.byContractor.projectCount_other", { count: cps.length })}
-                    </p>
+                    <p className="text-gray-500 text-xs">{t(cps.length === 1 ? "projects.byContractor.projectCount_one" : "projects.byContractor.projectCount_other", { count: cps.length })}</p>
                   </div>
                 </div>
                 <div className="p-4 space-y-2">
@@ -76,14 +68,10 @@ export default function Projects() {
                         <div className="w-1.5 h-1.5 bg-primary rounded-full shrink-0" />
                         <div className="min-w-0">
                           <span className="block text-sm font-semibold text-gray-700 truncate">{projectName(project.id, project.projectName)}</span>
-                          {projectLocation(project.id) && (
-                            <span className="block text-xs text-gray-400 truncate">{projectLocation(project.id)}</span>
-                          )}
+                          {projectLocation(project.id) && <span className="block text-xs text-gray-400 truncate">{projectLocation(project.id)}</span>}
                         </div>
                       </div>
-                      <span className={`shrink-0 text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 border ${sectorColors[project.sector]}`}>
-                        {t(`projects.sectors.${project.sector}`)}
-                      </span>
+                      {project.sector && <span className={`shrink-0 text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 border ${sectorColors[project.sector]}`}>{t(`projects.sectors.${project.sector}`)}</span>}
                     </div>
                   ))}
                 </div>
@@ -100,7 +88,9 @@ export default function Projects() {
           <div className="bg-white border border-gray-200 overflow-hidden">
             <div className="grid grid-cols-3 bg-gray-900 px-5 py-3 rtl:flex  ">
               {[t("projects.fullList.contractor"), t("projects.fullList.project"), t("projects.fullList.sector")].map((h) => (
-                <div key={h} className="text-xs font-bold uppercase text-gray-400 tracking-wider">{h}</div>
+                <div key={h} className="text-xs font-bold uppercase text-gray-400 tracking-wider">
+                  {h}
+                </div>
               ))}
             </div>
             <div className="divide-y divide-gray-100">
@@ -109,14 +99,12 @@ export default function Projects() {
                   <div className="text-sm font-semibold text-gray-700">{contractorName(project.contractor)}</div>
                   <div>
                     <div className="text-sm font-bold text-gray-900">{projectName(project.id, project.projectName)}</div>
-                    {projectLocation(project.id) && (
-                      <div className="text-xs text-gray-400 mt-0.5">{projectLocation(project.id)}</div>
-                    )}
+                    {projectLocation(project.id) && <div className="text-xs text-gray-400 mt-0.5">{projectLocation(project.id)}</div>}
                   </div>
                   <div>
-                    <span className={`text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 border ${sectorColors[project.sector]}`}>
-                      {t(`projects.sectors.${project.sector}`)}
-                    </span>
+                    {project.sector ? (
+                      <span className={`text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 border ${sectorColors[project.sector]}`}>{t(`projects.sectors.${project.sector}`)}</span>
+                    ) : null}
                   </div>
                 </div>
               ))}
