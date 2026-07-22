@@ -2,7 +2,7 @@ export interface Project {
   id: string;
   contractor: string;
   projectName: string;
-  sector: 'residential' | 'commercial' | 'hospitality' | 'infrastructure' | 'mixed-use';
+  sector?: 'residential' | 'commercial' | 'hospitality' | 'infrastructure' | 'mixed-use';
   location?: string;
 }
 
@@ -13,7 +13,7 @@ export const projectStats = [
   { value: "10+", labelKey: "projects.stats.partnership" },
 ];
 
-export const sectorColors: Record<Project["sector"], string> = {
+export const sectorColors: Record<NonNullable<Project["sector"]>, string> = {
   residential: "bg-blue-50 text-blue-600 border-blue-100",
   commercial: "bg-purple-50 text-purple-600 border-purple-100",
   hospitality: "bg-amber-50 text-amber-600 border-amber-100",
@@ -28,6 +28,7 @@ export const projects: Project[] = [
   { id: 'p4', contractor: 'Solid Constructions', projectName: 'Wood Ville', sector: 'residential' },
   { id: 'p5', contractor: 'Hassan Allam Sons', projectName: 'Sodic October Plaza', sector: 'commercial' },
   { id: 'p6', contractor: 'Hassan Allam Sons', projectName: 'Swan Lake October', sector: 'residential' },
+  { id: 'p6', contractor: 'Hassan Allam Sons', projectName: 'Swan Lake Cairo', sector: 'residential' },
   { id: 'p7', contractor: 'Hassan Allam Sons', projectName: 'Sodic Beverly Hills', sector: 'residential' },
   { id: 'p8', contractor: 'Hassan Allam Sons', projectName: 'Hyper 1', sector: 'commercial' },
   { id: 'p9', contractor: 'Constructions & Design', projectName: 'Mövenpick Hotel', sector: 'hospitality' },
@@ -52,9 +53,32 @@ export const projects: Project[] = [
   { id: 'p28', contractor: 'Dorra', projectName: 'Palm Park', sector: 'residential' },
   { id: 'p29', contractor: 'Dorra', projectName: 'Sodic Block 34', sector: 'residential' },
   { id: 'p30', contractor: 'Global', projectName: 'Beverly Hills', sector: 'residential' },
+  { id: 'p31', contractor: 'Palm hills', projectName: 'the crown', sector: 'residential' },
+  { id: 'p32', contractor: 'Palm hills', projectName: 'wood ville', sector: 'residential' },
+  { id: 'p33', contractor: 'Palm hills', projectName: 'Katameya (PK1)', sector: 'residential' },
+  { id: 'p34', contractor: 'Palm hills', projectName: ' Katameya Extension (PK2)', sector: 'residential' },
+  { id: 'p35', contractor: 'Emaar', projectName: 'Uptown Cairo', sector: 'residential' },
+  { id: 'p36', contractor: 'Emaar', projectName: 'Belle Vie', sector: 'residential' },
+  { id: 'p37', contractor: 'Emaar', projectName: 'Mivida', sector: 'residential' },
+  // { id: 'p38', contractor: 'Emaar', projectName: '', sector: 'residential' },
+  { id: 'p39', contractor: 'Sodic', projectName: 'Beverly Hills', sector: 'residential' },
+  { id: 'p39', contractor: 'Sodic', projectName: 'Eastown', sector: 'residential' },
+  { id: 'p39', contractor: 'Sodic', projectName: 'Westown', sector: 'residential' },
+  { id: 'p43', contractor: 'NEWGIZA', projectName: 'NEWGIZA', sector: 'residential' },
+  { id: 'p44', contractor: 'NEWGIZA', projectName: 'Art Life', sector: 'residential' },
+  { id: 'p46', contractor: 'NEWGIZA', projectName: 'Seashell' },
+  { id: 'p47', contractor: 'NEWGIZA', projectName: 'PLAYA'},
+  // { id: 'p45', contractor: 'NEWGIZA', projectName: 'SunCit' },
+  // { id: 'p40', contractor: 'CCC', projectName: 'Beverly Hills', sector: 'residential' },
+  // { id: 'p41', contractor: 'Tectra', projectName: 'Beverly Hills', sector: 'residential' },
+  // { id: 'p42', contractor: 'Kharafi', projectName: 'Beverly Hills', sector: 'residential' },
 ];
 
 export const contractors = [
+  'Emaar',
+  'NEWGIZA',
+  'Palm hills',
+  'Sodic',
   'Redcon',
   'Rowad',
   'Concrete Plus',
@@ -71,4 +95,9 @@ export const contractors = [
   'Sama for Construction',
   'Dorra',
   'Global',
+  'CCC',
+  'Tectra',
+  'Tawheed',
+  'Kharafi',
+  'Cmc',
 ];

@@ -59,7 +59,7 @@ export default function Navbar() {
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href}>
                 <span
-                  className={`px-4 py-2 text-sm font-semibold uppercase tracking-wider transition-colors duration-200 cursor-pointer ${
+                  className={`px-4 py-2 text-[0.95rem] font-body font-semibold uppercase tracking-wider transition-colors duration-200 cursor-pointer ${
                     location === link.href
                       ? "text-primary"
                       : "text-gray-300 hover:text-white"
@@ -77,7 +77,7 @@ export default function Navbar() {
             {/* Language toggle */}
             <button
               onClick={toggleLang}
-              className="flex items-center gap-1.5 px-3 py-1.5 border border-gray-600 hover:border-primary text-gray-300 hover:text-primary transition-all duration-200 text-xs font-bold uppercase tracking-wider"
+              className="flex items-center gap-1.5 px-3 py-1.5 border border-gray-600 hover:border-primary text-gray-300 hover:text-primary transition-all duration-200 text-xs font-body font-semibold uppercase tracking-wider"
               data-testid="lang-toggle"
               aria-label="Switch language"
             >
@@ -87,7 +87,7 @@ export default function Navbar() {
             <Link href={quoteFormHref}>
               <button
                 onClick={scrollToQuoteForm}
-                className="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-5 py-2.5 font-display font-bold uppercase tracking-wider text-sm transition-all duration-200 hover:gap-3 group"
+                className="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-5 py-2.5 font-body font-bold uppercase tracking-wider text-sm leading-none transition-all duration-200 hover:gap-3 group"
                 data-testid="nav-cta-button"
               >
                 {t("nav.getQuote")}
@@ -131,7 +131,7 @@ export default function Navbar() {
           {navLinks.map((link) => (
             <Link key={link.href} href={link.href}>
               <span
-                className={`block px-4 py-3 font-display font-bold uppercase tracking-wider text-sm border-s-2 rtl:border-s-0 rtl:border-e-2 transition-all duration-200 cursor-pointer ${
+                className={`block px-4 py-3 font-body font-semibold uppercase tracking-wider text-[0.95rem] border-s-2 rtl:border-s-0 rtl:border-e-2 transition-all duration-200 cursor-pointer ${
                   location === link.href
                     ? "text-primary border-primary bg-primary/5 ps-6 rtl:ps-4 rtl:pe-6"
                     : "text-gray-300 border-transparent hover:text-white hover:border-gray-500 hover:ps-6 rtl:hover:ps-4 rtl:hover:pe-6"
@@ -145,7 +145,7 @@ export default function Navbar() {
           <Link href={quoteFormHref}>
             <button
               onClick={scrollToQuoteForm}
-              className="mt-4 w-full bg-primary hover:bg-primary/90 text-white px-5 py-3 font-display font-bold uppercase tracking-wider text-sm transition-colors duration-200"
+              className="mt-4 w-full bg-primary hover:bg-primary/90 text-white px-5 py-3 font-body font-bold uppercase tracking-wider text-sm leading-none transition-colors duration-200"
               data-testid="mobile-nav-cta"
             >
               {t("nav.getQuote")}

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -59,8 +59,10 @@
   --color-sidebar-accent-border: var(--sidebar-accent-border);
   --color-sidebar-ring: hsl(var(--sidebar-ring));
 
-  --font-sans: 'IBM Plex Sans Arabic', system-ui, sans-serif;
-  --font-display: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-heading: 'Alexandria', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-body: 'Alexandria', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
   --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;
 
@@ -112,7 +114,7 @@
   --chart-4: 48 97% 53%;
   --chart-5: 0 72% 51%;
 
-  --app-font-sans: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --app-font-sans: var(--font-body);
   --app-font-serif: Georgia, serif;
   --app-font-mono: Menlo, monospace;
   --radius: .375rem;
@@ -200,12 +202,29 @@
     @apply border-border;
   }
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply font-body antialiased bg-background text-foreground;
+    font-family: var(--font-body);
+    line-height: 1.8;
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+  h1 {
+    font-weight: 900;
+    line-height: 1.1;
+  }
+  h2, h3 {
     font-weight: 700;
-    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  p, li, span, button, input, textarea, select {
+    font-family: var(--font-body);
+    line-height: 1.8;
   }
 }
 
@@ -266,16 +285,17 @@
   .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
     inset: -1px;
   }
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
   .font-display {
-    font-family: 'Cairo', system-ui, sans-serif;
+    font-family: var(--font-heading);
   }
 }
 
 [dir="rtl"] {
-  --font-display: 'IBM Plex Sans Arabic', sans-serif;
-  font-family: 'IBM Plex Sans Arabic', sans-serif;
-}
-
-[dir="rtl"] .font-display {
-  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-family: var(--font-body);
 }

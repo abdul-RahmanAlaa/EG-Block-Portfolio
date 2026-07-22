@@ -27,10 +27,10 @@ export default function StatsBar({ stats, testId }: StatsBarProps) {
                   <Icon size={18} className="text-primary-foreground/80" />
                 </div>
               )}
-              <div className="font-display font-black text-4xl lg:text-5xl text-white">
+              <div className="font-heading font-black text-4xl lg:text-5xl text-white leading-[1.1]">
                 {value}
               </div>
-              <div className="text-primary-foreground/80 text-sm font-semibold uppercase tracking-wider">
+              <div className="text-primary-foreground/80 text-sm font-body font-medium uppercase tracking-wider">
                 {label}
               </div>
             </div>

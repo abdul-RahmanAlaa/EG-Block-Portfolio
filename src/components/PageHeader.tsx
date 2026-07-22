@@ -32,12 +32,12 @@ export default function PageHeader({
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 rtl:text-right">
         <div className="flex items-center gap-3 mb-4    ">
           <div className="h-px w-8 bg-primary" />
-          <span className="text-primary font-display font-bold uppercase tracking-widest text-sm">
+          <span className="text-primary font-heading font-semibold uppercase tracking-widest text-sm">
             {tag}
           </span>
         </div>
         <h1
-          className="font-display font-black text-5xl lg:text-7xl text-white uppercase leading-tight mb-6"
+          className="font-heading font-black text-5xl lg:text-7xl text-white uppercase leading-[1.1] tracking-[-0.02em] mb-6"
           data-testid={headingTestId}
         >
           {title}

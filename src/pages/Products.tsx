@@ -46,7 +46,7 @@ export default function Products() {
                 <div className={`text-2xl mb-2 transition-colors ${activeCategory === cat.id ? "text-primary" : "text-gray-600"}`}>
                   {categorySymbol[cat.id]}
                 </div>
-                <div className={`font-display font-bold text-sm uppercase tracking-wide ${activeCategory === cat.id ? "text-primary" : "text-gray-400"}`}>
+                <div className={`font-heading font-semibold text-sm uppercase tracking-wide ${activeCategory === cat.id ? "text-primary" : "text-gray-400"}`}>
                   {t(`categories.${cat.id}.label`)}
                 </div>
                 <div className="text-xs text-gray-600 mt-1">
@@ -70,7 +70,7 @@ export default function Products() {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat as "all" | ProductCategory)}
-                className={`px-4 py-2 font-display font-bold uppercase tracking-wider text-xs whitespace-nowrap transition-all duration-200 ${
+                className={`px-4 py-2 font-body font-semibold uppercase tracking-wider text-xs whitespace-nowrap transition-all duration-200 ${
                   activeCategory === cat
                     ? "bg-primary text-white"
                     : "bg-white border border-gray-200 text-gray-600 hover:border-primary/40 hover:text-primary"
@@ -93,7 +93,7 @@ export default function Products() {
           {filtered.length === 0 ? (
             <div className="text-center py-24 text-gray-400">
               <Filter size={40} className="mx-auto mb-4 opacity-30" />
-              <p className="font-display font-bold text-xl uppercase">{t("products.filter.all")}</p>
+              <p className="font-heading font-semibold text-xl uppercase">{t("products.filter.all")}</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -110,11 +110,11 @@ export default function Products() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
             <div>
-              <h3 className="font-display font-bold text-xl text-gray-900 uppercase mb-1">{t("products.materials.title")}</h3>
+              <h3 className="font-heading font-semibold text-xl text-gray-900 uppercase mb-1">{t("products.materials.title")}</h3>
               <p className="text-gray-500 text-sm">{t("products.materials.text")}</p>
             </div>
             <Link href="/contact">
-              <button className="shrink-0 bg-primary hover:bg-primary/90 text-white px-7 py-3 font-display font-bold uppercase tracking-wider text-sm transition-colors flex items-center gap-2  " data-testid="request-quote-btn">
+              <button className="shrink-0 bg-primary hover:bg-primary/90 text-white px-7 py-3 font-body font-bold uppercase tracking-wider text-sm leading-none transition-colors flex items-center gap-2  " data-testid="request-quote-btn">
                 {t("products.materials.cta")} <ArrowRight size={15} className="rtl:rotate-180" />
               </button>
             </Link>

@@ -21,10 +21,10 @@ export default function ProductDetail() {
     return (
       <main className="pt-16 min-h-screen flex items-center justify-center bg-gray-50">
         <div className="text-center">
-          <div className="font-display font-black text-6xl text-gray-200 mb-4">404</div>
-          <h1 className="font-display font-bold text-2xl text-gray-900 uppercase mb-4">{t("productDetail.notFound")}</h1>
+          <div className="font-heading font-black text-6xl text-gray-200 mb-4">404</div>
+          <h1 className="font-heading font-semibold text-2xl text-gray-900 uppercase mb-4">{t("productDetail.notFound")}</h1>
           <Link href="/products">
-            <button className="flex items-center gap-2 mx-auto bg-primary text-white px-6 py-3 font-display font-bold uppercase tracking-wider text-sm hover:bg-primary/90 transition-colors  ">
+            <button className="flex items-center gap-2 mx-auto bg-primary text-white px-6 py-3 font-body font-bold uppercase tracking-wider text-sm leading-none hover:bg-primary/90 transition-colors  ">
               <ArrowLeft size={16} className="rtl:rotate-180" /> {t("productDetail.backToProducts")}
             </button>
           </Link>
@@ -121,10 +121,10 @@ export default function ProductDetail() {
             <span className="inline-block bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider px-3 py-1 mb-3">
               {t(`categories.${product.category}.label`)}
             </span>
-            <h1 className="font-display font-black text-4xl lg:text-5xl text-gray-900 uppercase leading-tight mb-4" data-testid="product-name">
+            <h1 className="font-heading font-black text-4xl lg:text-5xl text-gray-900 uppercase leading-[1.1] tracking-[-0.02em] mb-4" data-testid="product-name">
               {productName}
             </h1>
-            <p className="text-gray-500 leading-relaxed mb-8">{productText("description", product.description)}</p>
+            <p className="text-gray-500 leading-[1.8] mb-8 font-body">{productText("description", product.description)}</p>
 
             <div className="grid grid-cols-2 gap-2 mb-8">
               {quickSpecs.slice(0, 6).map(({ label, value }) => (
@@ -150,12 +150,12 @@ export default function ProductDetail() {
 
             <div className="flex gap-3  ">
               <Link href="/contact">
-                <button className="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-7 py-3.5 font-display font-bold uppercase tracking-wider text-sm transition-colors group  " data-testid="product-inquiry-btn">
+                <button className="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-7 py-3.5 font-body font-bold uppercase tracking-wider text-sm leading-none transition-colors group  " data-testid="product-inquiry-btn">
                   {t("productDetail.requestQuote")} <ArrowRight size={15} className="group-hover:translate-x-1 rtl:rotate-180 transition-transform" />
                 </button>
               </Link>
               <Link href="/products">
-                <button className="flex items-center gap-2 border border-gray-300 hover:border-primary/40 text-gray-600 hover:text-primary px-7 py-3.5 font-display font-bold uppercase tracking-wider text-sm transition-all" data-testid="browse-more-btn">
+                <button className="flex items-center gap-2 border border-gray-300 hover:border-primary/40 text-gray-600 hover:text-primary px-7 py-3.5 font-body font-bold uppercase tracking-wider text-sm leading-none transition-all" data-testid="browse-more-btn">
                   {t("productDetail.browseMore")}
                 </button>
               </Link>
@@ -168,7 +168,7 @@ export default function ProductDetail() {
           <div className="lg:col-span-2 bg-white border border-gray-200 overflow-hidden" data-testid="full-specs-table">
             <div className="bg-gray-900 px-6 py-4 flex items-center gap-3  ">
               <FileText size={18} className="text-primary" />
-              <h2 className="font-display font-bold text-white uppercase tracking-wider">{t("productDetail.specs.title")}</h2>
+              <h2 className="font-heading font-semibold text-white uppercase tracking-wider">{t("productDetail.specs.title")}</h2>
             </div>
             <div className="divide-y divide-gray-100">
               {specs.map(({ label, value }) => (
@@ -184,7 +184,7 @@ export default function ProductDetail() {
             <div className="bg-white border border-gray-200 overflow-hidden" data-testid="materials-section">
               <div className="bg-gray-900 px-5 py-3 flex items-center gap-3  ">
                 <Wrench size={16} className="text-primary" />
-                <h2 className="font-display font-bold text-white text-sm uppercase tracking-wider">{t("productDetail.materials")}</h2>
+                <h2 className="font-heading font-semibold text-white text-sm uppercase tracking-wider">{t("productDetail.materials")}</h2>
               </div>
               <div className="p-5 space-y-2">
                 {materials.map((m) => (
@@ -199,7 +199,7 @@ export default function ProductDetail() {
             <div className="bg-white border border-gray-200 overflow-hidden" data-testid="packaging-section">
               <div className="bg-gray-900 px-5 py-3 flex items-center gap-3  ">
                 <Package size={16} className="text-primary" />
-                <h2 className="font-display font-bold text-white text-sm uppercase tracking-wider">{t("productDetail.packaging")}</h2>
+                <h2 className="font-heading font-semibold text-white text-sm uppercase tracking-wider">{t("productDetail.packaging")}</h2>
               </div>
               <div className="p-5 space-y-2">
                 {packaging.map((p) => (
@@ -214,7 +214,7 @@ export default function ProductDetail() {
             <div className="bg-primary p-5" data-testid="standards-section">
               <div className="flex items-center gap-2 mb-3  ">
                 <CheckCircle2 size={18} className="text-white" />
-                <h2 className="font-display font-bold text-white text-sm uppercase tracking-wider">{t("productDetail.standards")}</h2>
+                <h2 className="font-heading font-semibold text-white text-sm uppercase tracking-wider">{t("productDetail.standards")}</h2>
               </div>
               {standards.map((s) => (
                 <div key={s} className="text-primary-foreground/90 text-sm font-semibold">{s}</div>
@@ -228,7 +228,7 @@ export default function ProductDetail() {
         <div className="bg-white border border-gray-200 overflow-hidden mb-12" data-testid="applications-section">
           <div className="bg-gray-900 px-6 py-4 flex items-center gap-3  ">
             <CheckCircle2 size={18} className="text-primary" />
-            <h2 className="font-display font-bold text-white uppercase tracking-wider">{t("productDetail.applications")}</h2>
+            <h2 className="font-heading font-semibold text-white uppercase tracking-wider">{t("productDetail.applications")}</h2>
           </div>
           <div className="p-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {applications.map((app) => (
@@ -245,7 +245,7 @@ export default function ProductDetail() {
           <div data-testid="related-products">
             <div className="flex items-center gap-3 mb-6    ">
               <div className="h-px w-8 bg-primary" />
-              <h2 className="font-display font-bold text-xl text-gray-900 uppercase tracking-wider">
+              <h2 className="font-heading font-semibold text-xl text-gray-900 uppercase tracking-wider">
                 {t("productDetail.relatedTitle")} {t(`categories.${product.category}.label`)}
               </h2>
             </div>
@@ -269,7 +269,7 @@ export default function ProductDetail() {
                         )}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="font-display font-bold text-sm text-gray-900 uppercase truncate">{relatedName}</div>
+                        <div className="font-heading font-semibold text-sm text-gray-900 uppercase truncate">{relatedName}</div>
                         <div className="text-xs text-gray-400 mt-0.5">{relatedDimensions}</div>
                       </div>
                       <ArrowRight size={15} className="text-gray-300 group-hover:text-primary group-hover:translate-x-1 rtl:rotate-180 transition-all duration-200 shrink-0" />
