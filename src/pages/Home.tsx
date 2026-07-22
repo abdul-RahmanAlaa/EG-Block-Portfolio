@@ -8,6 +8,7 @@ import { categoryGradient, featuredClientNames, homeStatKeys, homeWhyUs } from "
 import SectionIntro from "@/components/SectionIntro";
 import StatsBar from "@/components/StatsBar";
 import ProductCard from "@/components/ProductCard";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function Home() {
   const { t } = useTranslation();
@@ -16,6 +17,36 @@ export default function Home() {
     value: t(`home.stats.${key}.value`),
     label: t(`home.stats.${key}.label`),
   }));
+
+  const downloadItems = [
+    {
+      key: "profile",
+      image: "/images/imgs-Downlods/EG-Block-Company-Profile.jpg",
+      alt: "Company Profile",
+      title: t("home.download.profileTitle"),
+      description: t("home.download.profileDesc"),
+      href: "https://drive.google.com/file/d/1Fc4i5hnKPyLzeBP7BJUy86MCqGwsYUx5/view?usp=sharing",
+      rel: undefined,
+    },
+    {
+      key: "brochure",
+      image: "/images/imgs-Downlods/EG-Block-Brochure.jpg",
+      alt: "Brochure",
+      title: t("home.download.brochureTitle"),
+      description: t("home.download.brochureDesc"),
+      href: "https://drive.google.com/file/d/10aiVkpzU_YA7PW6l9gOikchgq7D4mL0K/view?usp=sharing",
+      rel: "noopener noreferrer",
+    },
+    {
+      key: "quality",
+      image: "/images/imgs-Downlods/EG-Block-Quality.jpg",
+      alt: "Quality Tests",
+      title: t("home.download.qualityTitle"),
+      description: t("home.download.qualityDesc"),
+      href: "https://drive.google.com/file/d/11I3KredmKhE2686JkXJUW_SjMhijCjcL/view?usp=sharing",
+      rel: undefined,
+    },
+  ];
 
   return (
     <main className="overflow-x-hidden">
@@ -213,7 +244,7 @@ export default function Home() {
       </section>
 
       {/* PROJECTS TEASER */}
-      <section className="bg-white py-20 lg:py-28" data-testid="projects-teaser-section">
+      <section className="bg-white py-12 lg:py-14" data-testid="projects-teaser-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionIntro
             tag={t("home.clients.tag")}
@@ -259,6 +290,38 @@ export default function Home() {
                 <ArrowRight size={16} className="rtl:rotate-180" />
               </button>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Add Buttons To Download */}
+      <section className="bg-gray-50 py-10 lg:py-14" data-testid="download-section">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionIntro tag={t("home.download.tag")} title={t("home.download.mainTitle")} centered={true} className="mb-12" />
+
+          {/* Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {downloadItems.map((item) => (
+              <Card key={item.key} className="overflow-hidden border border-gray-100 bg-white shadow-md flex flex-col justify-between hover:shadow-lg transition-shadow">
+                <CardHeader className="p-6 pb-0">
+                  <div className="h-48 bg-gray-100 rounded-md mb-4 flex items-center justify-center overflow-hidden">
+                    <img src={item.image} alt={item.alt} className="object-fill h-full w-full" />
+                  </div>
+                  <CardTitle className="font-bold text-xl text-gray-800 mb-2">{item.title}</CardTitle>
+                  <CardDescription className="text-gray-600 text-sm mb-4">{item.description}</CardDescription>
+                </CardHeader>
+                <CardContent className="p-6 pt-0">
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    download={item.key !== "brochure" ? true : undefined}
+                    rel={item.rel}
+                    className="block w-full text-center bg-primary hover:bg-primary/90 text-white font-bold py-3 px-4 rounded transition-colors">
+                    {t("home.download.btnDownload")}
+                  </a>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
