@@ -292,12 +292,10 @@ export default function Home() {
             </Link>
           </div>
         </div>
-      </section>
-
       {/* Add Buttons To Download */}
-      <section className="bg-gray-50 py-10 lg:py-14" data-testid="download-section">
+      <section className=" py-6 lg:py-6" data-testid="download-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionIntro tag={t("home.download.tag")} title={t("home.download.mainTitle")} centered={true} className="mb-12" />
+          {/* <SectionIntro tag={t("home.download.tag")} title={t("home.download.mainTitle")} centered={true} className="mb-12" /> */}
 
           {/* Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -325,6 +323,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </section>
+
     </main>
   );
 }
