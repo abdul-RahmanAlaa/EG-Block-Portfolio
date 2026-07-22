@@ -70,6 +70,17 @@
       "title2": "Top Developers",
       "description": "From Palm Hills to Mövenpick, EG Block has supplied construction materials to Egypt's most prestigious residential, commercial, and hospitality projects.",
       "viewAll": "View All Projects"
+    },
+    "download": {
+      "tag": "DOWNLOADS",
+      "mainTitle": "DOWNLOAD CENTER",
+      "btnDownload": "Download (PDF)",
+      "qualityTitle": "Quality Assurance Testing",
+      "qualityDesc": "Certified compression tests and compliance reports for all cement products.",
+      "brochureTitle": "Product Catalog",
+      "brochureDesc": "Explore our full range of interlock, kerbstone, and cement blocks.",
+      "profileTitle": "Certifications",
+      "profileDesc": "Learn more about EG Block’s history, production capacity, and visions."
     }
   },
   "about": {
@@ -126,11 +137,20 @@
       "title": "Why Choose EG Block"
     },
     "why": {
-      "turkishMachinery": { "title": "Turkish Machinery", "desc": "We invested in the finest Turkish construction equipment and building material production lines, granting us the capacity to manufacture all kinds of cement products at scale with precision." },
-      "certifiedStandards": { "title": "Egyptian Standards Certified", "desc": "Every product is tested and certified to conform to Egyptian Standards (1292-2015) and is accredited by specialized research institutions in the field of building materials." },
+      "turkishMachinery": {
+        "title": "Turkish Machinery",
+        "desc": "We invested in the finest Turkish construction equipment and building material production lines, granting us the capacity to manufacture all kinds of cement products at scale with precision."
+      },
+      "certifiedStandards": {
+        "title": "Egyptian Standards Certified",
+        "desc": "Every product is tested and certified to conform to Egyptian Standards (1292-2015) and is accredited by specialized research institutions in the field of building materials."
+      },
       "nationwideFleet": { "title": "Nationwide Fleet", "desc": "EG Block owns a large transportation fleet of carriers that enables us to supply all Egyptian governorates with required materials in the agreed time — no exceptions." },
       "provenTrack": { "title": "Proven Track Record", "desc": "Privileged to have worked with Egypt's top real-estate and construction companies including Hassan Allam Sons, Arab Contractors, Palm Hills, Sodic, and many more." },
-      "internationalStandards": { "title": "International Standards", "desc": "Products conform to both Egyptian and international specifications, accredited by specialized research centers and institutions in building materials manufacturing." },
+      "internationalStandards": {
+        "title": "International Standards",
+        "desc": "Products conform to both Egyptian and international specifications, accredited by specialized research centers and institutions in building materials manufacturing."
+      },
       "expertTeam": { "title": "Expert Team", "desc": "Our experienced team of engineers and production specialists ensures every batch meets the highest quality benchmarks before leaving our factories." }
     },
     "ctaBtn": "Start Your Project"
