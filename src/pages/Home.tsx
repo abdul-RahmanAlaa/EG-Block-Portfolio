@@ -85,10 +85,10 @@ export default function Home() {
               <div className="h-px w-12 bg-primary" />
               <span className="text-primary font-heading font-semibold uppercase tracking-[0.3em] text-sm">{t("home.hero.tag")}</span>
             </div>
-            <h1 className="font-heading font-black text-3xl sm:text-5xl lg:text-7xl text-white leading-[1.1] tracking-[-0.02em] uppercase mb-6" data-testid="hero-heading">
+            <h1 className="font-heading font-black text-3xl sm:text-5xl lg:text-7xl text-white leading-[1.1] tracking-[-0.02em] uppercase " data-testid="hero-heading">
               <span className="block">{t("home.hero.line1")}</span>
               <span className="text-primary block">{t("home.hero.line2")}</span>
-              <span className="mt-4 block">{t("home.hero.line3")}</span>
+              <span className=" block">{t("home.hero.line3")}</span>
             </h1>
             <p className="text-gray-400 text-lg lg:text-xl max-w-2xl mb-10 leading-[1.8] font-body" data-testid="hero-description">
               {t("home.hero.description")}
@@ -293,7 +293,7 @@ export default function Home() {
           </div>
         </div>
       {/* Add Buttons To Download */}
-      <section className=" py-6 lg:py-6" data-testid="download-section">
+      <section id="download-section" className=" py-6 lg:py-6" data-testid="download-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* <SectionIntro tag={t("home.download.tag")} title={t("home.download.mainTitle")} centered={true} className="mb-12" /> */}
 

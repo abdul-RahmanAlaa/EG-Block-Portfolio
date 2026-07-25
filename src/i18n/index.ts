@@ -12,16 +12,15 @@ i18n
       ar: { translation: ar },
       en: { translation: en },
     },
-    lng: "ar",
-    fallbackLng: "ar",
+    fallbackLng: "en",
     supportedLngs: ["en", "ar"],
     interpolation: { escapeValue: false },
     pluralResolver: {
       plurals: {
-        en(n) {
+        en(n: number) {
           return n === 1 ? "one" : "other";
         },
-        ar(n) {
+        ar(n: number) {
           if (n === 0) return "zero";
           if (n === 1) return "one";
           if (n === 2) return "two";

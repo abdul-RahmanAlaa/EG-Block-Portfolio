@@ -28,7 +28,7 @@
       "scroll": "Scroll"
     },
     "stats": {
-      "years": { "value": "10+", "label": "Years of Experience" },
+      "years": { "value": "14+", "label": "Years of Experience" },
       "companies": { "value": "3", "label": "Companies Merged" },
       "contractors": { "value": "30+", "label": "Major Contractors" },
       "standards": { "value": "100%", "label": "Egyptian Standards" }
@@ -515,7 +515,7 @@
     "cta": {
       "title": "Need Certification Documents?",
       "subtitle": "Contact us to request official test reports for any product.",
-      "btn": "Request Documents"
+      "btn": "Our Documents"
     },
     "certData": {
       "cert-1": {
