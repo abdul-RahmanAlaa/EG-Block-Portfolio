@@ -285,7 +285,7 @@ export default function Home() {
           </div>
           <div className="text-center">
             <Link href="/projects">
-              <button className="flex items-center gap-3 mx-auto bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 font-body font-bold uppercase tracking-wider text-sm leading-none transition-colors " data-testid="view-projects-btn">
+              <button id="download-section" className="flex items-center gap-3 mx-auto bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 font-body font-bold uppercase tracking-wider text-sm leading-none transition-colors " data-testid="view-projects-btn">
                 {t("home.clients.viewAll")}
                 <ArrowRight size={16} className="rtl:rotate-180" />
               </button>
@@ -293,7 +293,7 @@ export default function Home() {
           </div>
         </div>
       {/* Add Buttons To Download */}
-      <section id="download-section" className=" py-6 lg:py-6" data-testid="download-section">
+      <section  className=" py-6 lg:py-6" data-testid="download-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* <SectionIntro tag={t("home.download.tag")} title={t("home.download.mainTitle")} centered={true} className="mb-12" /> */}
 
