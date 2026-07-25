@@ -293,7 +293,7 @@ export default function Home() {
           </div>
         </div>
       {/* Add Buttons To Download */}
-      <section className=" py-6 lg:py-6" data-testid="download-section">
+      <section id="download-section" className=" py-6 lg:py-6" data-testid="download-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* <SectionIntro tag={t("home.download.tag")} title={t("home.download.mainTitle")} centered={true} className="mb-12" /> */}
 

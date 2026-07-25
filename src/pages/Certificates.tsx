@@ -145,7 +145,7 @@ export default function Certificates() {
             <h3 className="font-heading font-black text-3xl text-white uppercase">{t("certificates.cta.title")}</h3>
             <p className="text-primary/20 mt-1 font-body">{t("certificates.cta.subtitle")}</p>
           </div>
-          <Link href="/contact">
+          <Link href="/#download-section">
             <button className="shrink-0 bg-white text-primary hover:bg-gray-100 px-8 py-4 font-body font-bold uppercase tracking-wider text-base leading-none transition-colors flex items-center gap-2  " data-testid="request-docs-btn">
               {t("certificates.cta.btn")} <ArrowRight size={16} className="rtl:rotate-180" />
             </button>
