@@ -224,7 +224,7 @@
   }
   p, li, span, button, input, textarea, select {
     font-family: var(--font-body);
-    line-height: 1.8;
+    line-height: 1.35;
   }
 }
 
