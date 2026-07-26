@@ -87,7 +87,7 @@ export default function Home() {
               <span className="text-primary font-heading font-semibold uppercase tracking-[0.3em] text-sm">{t("home.hero.tag")}</span>
             </div>
             <h1 className="font-heading font-black text-3xl sm:text-5xl lg:text-7xl text-white leading-[1.1] tracking-[-0.02em] uppercase " data-testid="hero-heading">
-              <span  className="block">{t("home.hero.line1")}</span>
+              <span className="block">{t("home.hero.line1")}</span>
               <span className="text-primary block">{t("home.hero.line2")}</span>
               <span className=" block">{t("home.hero.line3")}</span>
             </h1>
@@ -124,7 +124,6 @@ export default function Home() {
 
       {/* Logos Animation */}
       <LogosAnimation />
-
 
       {/* INTRO */}
       <section className="bg-white py-20 lg:py-28" data-testid="intro-section">
@@ -290,46 +289,48 @@ export default function Home() {
           </div>
           <div className="text-center">
             <Link href="/projects">
-              <button id="download-section"  className="flex items-center gap-3 mx-auto bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 font-body font-bold uppercase tracking-wider text-sm leading-none transition-colors " data-testid="view-projects-btn">
+              <button
+                id="download-section"
+                className="flex items-center gap-3 mx-auto bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 font-body font-bold uppercase tracking-wider text-sm leading-none transition-colors "
+                data-testid="view-projects-btn">
                 {t("home.clients.viewAll")}
                 <ArrowRight size={16} className="rtl:rotate-180" />
               </button>
             </Link>
           </div>
         </div>
-      {/* Add Buttons To Download */}
-      <section  className=" py-6 lg:py-6" data-testid="download-section">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* <SectionIntro tag={t("home.download.tag")} title={t("home.download.mainTitle")} centered={true} className="mb-12" /> */}
+        {/* Add Buttons To Download */}
+        <section className=" py-6 lg:py-6" data-testid="download-section">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* <SectionIntro tag={t("home.download.tag")} title={t("home.download.mainTitle")} centered={true} className="mb-12" /> */}
 
-          {/* Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {downloadItems.map((item) => (
-              <Card key={item.key} className="overflow-hidden border border-gray-100 bg-white shadow-md flex flex-col justify-between hover:shadow-lg transition-shadow">
-                <CardHeader className="p-6 pb-0">
-                  <div className="h-48 bg-gray-100 rounded-md mb-4 flex items-center justify-center overflow-hidden">
-                    <img src={item.image} alt={item.alt} className="object-fill h-full w-full" />
-                  </div>
-                  <CardTitle className="font-bold text-xl text-gray-800 mb-2">{item.title}</CardTitle>
-                  <CardDescription className="text-gray-600 text-sm mb-4">{item.description}</CardDescription>
-                </CardHeader>
-                <CardContent className="p-6 pt-0">
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    download={item.key !== "brochure" ? true : undefined}
-                    rel={item.rel}
-                    className="block w-full text-center bg-primary hover:bg-primary/90 text-white font-bold py-3 px-4 rounded transition-colors">
-                    {t("home.download.btnDownload")}
-                  </a>
-                </CardContent>
-              </Card>
-            ))}
+            {/* Cards Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {downloadItems.map((item) => (
+                <Card key={item.key} className="overflow-hidden border border-gray-100 bg-white shadow-md flex flex-col justify-between hover:shadow-lg transition-shadow">
+                  <CardHeader className="p-6 pb-0">
+                    <div className="h-48 bg-gray-100 rounded-md mb-4 flex items-center justify-center overflow-hidden">
+                      <img src={item.image} alt={item.alt} className="object-fill h-full w-full" />
+                    </div>
+                    <CardTitle className="font-bold text-xl text-gray-800 mb-2">{item.title}</CardTitle>
+                    <CardDescription className="text-gray-600 text-sm mb-4">{item.description}</CardDescription>
+                  </CardHeader>
+                  <CardContent className="p-6 pt-0">
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      download={item.key !== "brochure" ? true : undefined}
+                      rel={item.rel}
+                      className="block w-full text-center bg-primary hover:bg-primary/90 text-white font-bold py-3 px-4 rounded transition-colors">
+                      {t("home.download.btnDownload")}
+                    </a>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
-        </div>
+        </section>
       </section>
-      </section>
-
     </main>
   );
 }
