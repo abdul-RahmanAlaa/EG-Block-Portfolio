@@ -11,7 +11,7 @@ export const phonesNumbers = [
   "010 5555 1033",
 ];
 
-export const quickContactPhone = "010 0978 7330";
+export const quickContactPhone = "011 1647 7771";
 
 export const contactFormFields = [
   {

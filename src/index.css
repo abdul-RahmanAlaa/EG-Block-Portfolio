@@ -315,10 +315,15 @@
 .logo-slider-track {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 1rem;
   width: max-content;
   animation: logoScroll 100s linear infinite;
+
+  @media (min-width: 768px) {
+    gap: 2rem;
+  }
 }
+
 
 .logo-slider-container:hover .logo-slider-track {
   animation-play-state: paused;
