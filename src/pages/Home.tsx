@@ -9,6 +9,7 @@ import SectionIntro from "@/components/SectionIntro";
 import StatsBar from "@/components/StatsBar";
 import ProductCard from "@/components/ProductCard";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { LogosAnimation } from "@/components/LogosAnimation";
 
 export default function Home() {
   const { t } = useTranslation();
@@ -120,6 +121,10 @@ export default function Home() {
 
       {/* STATS */}
       <StatsBar stats={heroStats} testId="stats-section" />
+
+      {/* Logos Animation */}
+      <LogosAnimation />
+
 
       {/* INTRO */}
       <section className="bg-white py-20 lg:py-28" data-testid="intro-section">
