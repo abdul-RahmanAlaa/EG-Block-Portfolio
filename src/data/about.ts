@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 export const aboutStats: { value: string; labelKey: string; icon: LucideIcon }[] = [
-  { value: "10+", labelKey: "about.stats.years", icon: Clock },
+  { value: "14+", labelKey: "about.stats.years", icon: Clock },
   { value: "3", labelKey: "about.stats.companies", icon: Factory },
   { value: "4", labelKey: "about.stats.categories", icon: Wrench },
   { value: "30+", labelKey: "about.stats.contractors", icon: Users },

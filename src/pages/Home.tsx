@@ -9,6 +9,7 @@ import SectionIntro from "@/components/SectionIntro";
 import StatsBar from "@/components/StatsBar";
 import ProductCard from "@/components/ProductCard";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { LogosAnimation } from "@/components/LogosAnimation";
 
 export default function Home() {
   const { t } = useTranslation();
@@ -86,7 +87,7 @@ export default function Home() {
               <span className="text-primary font-heading font-semibold uppercase tracking-[0.3em] text-sm">{t("home.hero.tag")}</span>
             </div>
             <h1 className="font-heading font-black text-3xl sm:text-5xl lg:text-7xl text-white leading-[1.1] tracking-[-0.02em] uppercase " data-testid="hero-heading">
-              <span className="block">{t("home.hero.line1")}</span>
+              <span  className="block">{t("home.hero.line1")}</span>
               <span className="text-primary block">{t("home.hero.line2")}</span>
               <span className=" block">{t("home.hero.line3")}</span>
             </h1>
@@ -120,6 +121,10 @@ export default function Home() {
 
       {/* STATS */}
       <StatsBar stats={heroStats} testId="stats-section" />
+
+      {/* Logos Animation */}
+      <LogosAnimation />
+
 
       {/* INTRO */}
       <section className="bg-white py-20 lg:py-28" data-testid="intro-section">
@@ -285,7 +290,7 @@ export default function Home() {
           </div>
           <div className="text-center">
             <Link href="/projects">
-              <button id="download-section" className="flex items-center gap-3 mx-auto bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 font-body font-bold uppercase tracking-wider text-sm leading-none transition-colors " data-testid="view-projects-btn">
+              <button id="download-section"  className="flex items-center gap-3 mx-auto bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 font-body font-bold uppercase tracking-wider text-sm leading-none transition-colors " data-testid="view-projects-btn">
                 {t("home.clients.viewAll")}
                 <ArrowRight size={16} className="rtl:rotate-180" />
               </button>

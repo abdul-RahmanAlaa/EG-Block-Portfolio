@@ -224,7 +224,7 @@
   }
   p, li, span, button, input, textarea, select {
     font-family: var(--font-body);
-    line-height: 1.8;
+    line-height: 1.55;
   }
 }
 
@@ -298,4 +298,62 @@
 
 [dir="rtl"] {
   font-family: var(--font-body);
+}
+
+/* LogosAnimation styles (moved from component) */
+:root { --slider-dir: -1; }
+[dir="rtl"] { --slider-dir: 1; }
+
+.logo-slider-container {
+  width: 100%;
+  overflow: hidden;
+  background-color: transparent;
+  padding: 1rem 0;
+  display: flex;
+}
+
+.logo-slider-track {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  width: max-content;
+  animation: logoScroll 100s linear infinite;
+}
+
+.logo-slider-container:hover .logo-slider-track {
+  animation-play-state: paused;
+}
+
+.logo-slider-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100px;
+  min-width: 200px;
+  padding: 0.65rem 0.85rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+  opacity: 0.75;
+  transition:  0.8s ease;
+}
+
+.logo-slider-item:hover {
+  transform: translateY(-2px);
+  opacity: 1;
+}
+
+.logo-slider-image {
+  max-height: 135px;
+  width: auto;
+  object-fit: contain;
+}
+
+@keyframes logoScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(var(--slider-dir) * 50%));
+  }
 }
