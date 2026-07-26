@@ -62,7 +62,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="font-heading font-semibold text-white text-lg uppercase tracking-wider mb-5">{t("footer.contact")}</h3>
+            <h3 className=" font-heading font-semibold text-white text-lg uppercase tracking-wider mb-5">{t("footer.contact")}</h3>
             <ul className="grid gap-4">
               <li>
                 <a href={`mailto:${contactEmail}`} className="flex items-start gap-3 text-sm hover:text-primary transition-colors" data-testid="footer-email">
