@@ -9,7 +9,7 @@ export const categoryImages: Record<string, string> = {
   "hollow-blocks": `${BASE}/block-10x20x40.jpg`,
   "solid-bricks": `${BASE}/solid-6x10x20.jpg`,
   interlock: `${BASE}/interlock-rectangular-6x10x20-8x10x20.jpg`,
-  curbstones: `${BASE}/cs-medium-50.png`,
+  curbstones: `${BASE}/Medium Curbstone.webp`,
 };
 
 export const productImages: Record<string, string> = {
