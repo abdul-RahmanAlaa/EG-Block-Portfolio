@@ -584,11 +584,15 @@
       "submit": "Send Message"
     },
     "info": {
-      "tag": "Contact Info",
-      "title": "Reach Us Directly",
+      "tag": "Contact Information",
+      "title": "Connect with Our Team",
+      "socialTitle": "Follow Us",
+      "socialDescription": "Stay connected with EG Block through social media.",
+      "emailDescription": "We typically reply within 24 hours.",
+      "phoneDescription": "Speak directly with our team for quotes, delivery schedules, and project support.",
       "phones": "Phone Numbers",
       "email": "Email",
-      "hours": "Working Hours",
+      "hours": "Business Hours",
       "satToThu": "Saturday – Thursday",
       "satHours": "8:00 AM – 6:00 PM",
       "friday": "Friday",
