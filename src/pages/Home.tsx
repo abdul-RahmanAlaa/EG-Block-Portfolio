@@ -55,6 +55,7 @@ export default function Home() {
 
       <section className="relative min-h-screen flex items-center pt-8" data-testid="hero-section">
         <div className="absolute inset-0 bg-brand-dark" />
+        {/* <img src="/images/products/car.webp" alt="car Photo" className="absolute opacity-50 right-0 top-1/2 -translate-y-1/3 w-1/2 max-w-2xl h-auto object-contain z-10" /> */}
         <div
           className="absolute inset-0 opacity-[0.04]"
           style={{

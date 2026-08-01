@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mail, Phone, MapPin, Clock, Send, CheckCircle2, Linkedin, Facebook, Instagram } from "lucide-react";
+import { Mail, Phone, MapPin, Send, CheckCircle2, Linkedin, Facebook, Instagram, MessageCircle } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -29,9 +29,9 @@ export default function Contact() {
   });
 
   const socialLinks = [
-    { href: "https://www.linkedin.com/company/egblock/", label: "LinkedIn", Icon: Linkedin, hoverClass: "hover:bg-[#0A66C2] hover:text-white" },
-    { href: "https://www.instagram.com/egblock/", label: "Instagram", Icon: Instagram, hoverClass: "hover:bg-gradient-to-br hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#515BD4] hover:text-white" },
-    { href: "https://www.facebook.com/egblock/", label: "Facebook", Icon: Facebook, hoverClass: "hover:bg-[#1877F2] hover:text-white " },
+    { href: "https://www.linkedin.com/company/egblock/", label: "LinkedIn", Icon: Linkedin },
+    { href: "https://www.instagram.com/egblock/", label: "Instagram", Icon: Instagram },
+    { href: "https://www.facebook.com/egblock/", label: "Facebook", Icon: Facebook },
   ];
 
   function onSubmit(data: ContactForm) {
@@ -154,8 +154,8 @@ export default function Contact() {
             <div id="social-media">
               <SectionIntro tag={t("contact.info.tag")} centered={false} className="mb-8" />
 
-              <div  className="space-y-4">
-                <div className="rounded-2xl border border-gray-200 bg-linear-to-br from-gray-50 to-white p-12 shadow-sm">
+              <div className="space-y-4">
+                <div className="rounded-2xl border border-gray-200 bg-linear-to-br from-gray-50 to-white p-5 shadow-sm">
                   <div className="flex items-center gap-3 mb-5">
                     <div className="w-11 h-11 rounded-full bg-primary/10 text-primary flex items-center justify-center">
                       <Send size={20} />
@@ -166,16 +166,15 @@ export default function Contact() {
                     </div>
                   </div>
 
-                  <div className="grid gap-3 sm:grid-cols-1 ">
-                    {socialLinks.map(({ href, label, Icon, hoverClass }) => (
+                  <div className=" flex gap-4 sm:grid-cols-3 ">
+                    {socialLinks.map(({ href, label, Icon }) => (
                       <a
                         key={label}
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`group flex items-center justify-center rounded-xl border border-gray-200 bg-white p-5 text-gray-600 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary hover:shadow-md ${hoverClass}`}
-                      >
-                        <Icon className="h-auto w-10 transition-transform duration-300 group-hover:scale-110" />
+                        className={"group w-20 flex items-center justify-center rounded-xl border border-gray-200 bg-white p-2 text-gray-600 transition-all duration-300 hover:-translate-y-0.5  hover:shadow-md"}>
+                        <Icon className="h-auto w-10 transition-transform duration-300 group-hover:scale-101" />
                         <span className="sr-only">{label}</span>
                       </a>
                     ))}
@@ -188,17 +187,17 @@ export default function Contact() {
                       <Mail size={18} className="text-white" />
                     </div>
                     <div>
-                      <h3 className="font-heading font-semibold text-gray-900 uppercase">{t("contact.info.email")}</h3>
-                      <p className="p-2 text-sm text-gray-500">{t("contact.info.emailDescription")}</p>
+                      {/* <h3 className="font-heading font-semibold text-gray-900 uppercase">{t("contact.info.email")}</h3> */}
+                      {/* <p className="p-2 text-sm text-gray-500">{t("contact.info.emailDescription")}</p> */}
+                      <a href={`mailto:${contactEmail}`} className=" text-gray-700 hover:text-primary font-semibold transition-colors" data-testid="contact-email-link">
+                        {contactEmail}
+                      </a>
                     </div>
                   </div>
-                  <a href={`mailto:${contactEmail}`} className=" text-gray-700 hover:text-primary font-semibold transition-colors" data-testid="contact-email-link">
-                    {contactEmail}
-                  </a>
                 </div>
 
-                {/* <div className="rounded-2xl bg-primary p-6 text-white shadow-sm" data-testid="phone-list"> */}
-                  {/* <div className="flex items-start gap-3 mb-4">
+                <div className="rounded-2xl bg-primary p-6 text-white shadow-sm" data-testid="phone-list">
+                  <div className="flex items-start gap-3 mb-4">
                     <div className="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center shrink-0">
                       <Phone size={18} className="text-white" />
                     </div>
@@ -206,28 +205,28 @@ export default function Contact() {
                       <h3 className="font-heading font-semibold text-white uppercase tracking-wide">{t("contact.info.phones")}</h3>
                       <p className="text-sm text-white/80 mt-1">{t("contact.info.phoneDescription")}</p>
                     </div>
-                  </div> */}
+                  </div>
 
-                  {/* <div className="space-y-2 mb-5">
+                  <div className="space-y-2 ">
                     {phonesNumbers.map((number) => (
                       <a key={number} href={`tel:${number.replace(/\s/g, "")}`} className="block text-sm font-semibold text-white/95 hover:text-white transition-colors" dir="ltr">
                         {number}
                       </a>
                     ))}
-                  </div> */}
+                  </div>
 
-                  {/* <div className="border-t border-white/20 pt-4 flex items-start gap-2 text-sm text-white/90">
-                    <Clock size={16} className="mt-0.5 shrink-0" />
-                    <span>
+                  {/* <div className="border-t border-white/20 pt-4 flex items-start gap-2 text-sm text-white/90"> */}
+                  {/* <Clock size={16} className="mt-0.5 shrink-0" /> */}
+                  {/* <span>
                       {t("contact.info.hours")}: {t("contact.info.satToThu")} · {t("contact.info.satHours")}<br />
                       {t("contact.info.friday")}: {t("contact.info.fridayStatus")}
-                    </span>
-                  </div> */}
+                    </span> */}
+                  {/* </div> */}
                 </div>
               </div>
             </div>
           </div>
-        {/* </div> */}
+        </div>
       </section>
 
       {/* LOCATIONS */}
