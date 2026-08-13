@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { Mail, Phone, MapPin, Linkedin, Youtube, Facebook, Instagram, MessageCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { contactEmail, phonesNumbers } from "@/data/contacts";
-import { footerCompanyLinks, footerProductLinks, navLinks } from "@/data/navigation";
+import { footerCompanyLinks, footerProductLinks, navLinks, navLinksMenu } from "@/data/navigation";
 
 const locations = [
   {
@@ -31,8 +31,8 @@ export default function Footer() {
   return (
     <footer className="border-t border-gray-800 bg-gray-900 text-gray-400">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-[1.75fr_repeat(3,1fr)] lg:gap-x-12 xl:gap-x-16">
-          <div className="sm:col-span-2 lg:col-span-1 lg:border-e lg:border-gray-700 lg:pe-10 xl:pe-12">
+        <div className="grid grid-cols-1  sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-[1.75fr_repeat(3,1fr)] lg:gap-x-12 xl:gap-x-16">
+          <div className="sm:col-span-2 lg:col-span-1 lg:border-e lg:border-gray-700 lg:pe-10 xl:pe-12 ">
             <Link href="/" data-testid="footer-logo" className="inline-block">
               <img className="h-16 w-auto" src="/logo.png" alt="EG Block" />
             </Link>
@@ -51,7 +51,9 @@ export default function Footer() {
                       <a href={`tel:${phone.replace(/\s/g, "")}`} className="transition-colors hover:text-white" data-testid={`footer-phone-${phone.replace(/\s/g, "")}`}>
                         <span dir="ltr">{phone}</span>
                       </a>
-                      {phone !== phonesNumbers.at(-1) && <span className="mx-2 text-gray-600" aria-hidden="true">|</span>}
+                      <span className="mx-2 text-gray-600" aria-hidden="true">
+                        |
+                      </span>
                     </span>
                   ))}
                 </div>
@@ -61,7 +63,8 @@ export default function Footer() {
                 <span>{contactEmail}</span>
               </a>
             </div>
-            <div className="mt-7 flex flex-wrap items-center gap-3 border-s border-gray-700 ps-4" aria-label="Social media">
+
+            <div className="mt-7  flex-wrap hidden lg:flex  items-center gap-3 border-s border-gray-700 ps-4" aria-label="Social media">
               {socialLinks.map(({ label, href, Icon }) => (
                 <a
                   key={label}
@@ -69,40 +72,49 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex size-11 items-center justify-center border border-gray-600 text-gray-200 transition-colors hover:border-primary hover:bg-primary hover:text-white"
-                >
+                  className="flex size-11 items-center justify-center border border-gray-600 text-gray-200 transition-colors hover:border-primary hover:bg-primary hover:text-white">
                   <Icon size={23} strokeWidth={1.9} />
                 </a>
               ))}
             </div>
           </div>
 
-          <FooterLinks title={t("footer.menu")} links={navLinks} t={t} />
+          <FooterLinks title={t("footer.menu")} links={navLinksMenu} t={t} />
           <FooterLinks title={t("footer.company")} links={footerCompanyLinks} t={t} />
           <FooterLinks title={t("footer.products")} links={footerProductLinks} t={t} />
+          <div className="mt-7  flex flex-wrap lg:hidden  items-center gap-3 border-s border-gray-700 ps-4" aria-label="Social media">
+            {socialLinks.map(({ label, href, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="flex size-11 items-center justify-center border border-gray-600 text-gray-200 transition-colors hover:border-primary hover:bg-primary hover:text-white">
+                <Icon size={23} strokeWidth={1.9} />
+              </a>
+            ))}
+          </div>
+          <div className="h-px bg-gray-700 col-span-full">
+            <div className="bg-gray-900 h-px w-[16svw]"></div>
+          </div>
         </div>
 
-        <div className="mt-14 border-t border-gray-700 pt-7 text-center text-sm text-gray-400">
-          <p>&copy; {new Date().getFullYear()} EG Block. {t("footer.rights")}</p>
+        <div className="mt-5  pt-2 text-center text-sm text-gray-400">
+          <p>
+            &copy; {new Date().getFullYear()} EG Block. {t("footer.rights")}
+          </p>
         </div>
       </div>
     </footer>
   );
 }
 
-function FooterLinks({
-  title,
-  links,
-  t,
-}: {
-  title: string;
-  links: { key: string; href: string }[];
-  t: (key: string) => string;
-}) {
+function FooterLinks({ title, links, t }: { title: string; links: { key: string; href: string }[]; t: (key: string) => string }) {
   return (
     <div>
-      <div className="inline-block border-b-2 border-primary pb-2">
-        <h2 className="font-heading text-2xl font-bold text-white">{title}</h2>
+      <div className=" mt-10 inline-block border-b-2 border-primary pb-2">
+        <h2 className="font-heading text-4xl font-bold text-white">{title}</h2>
       </div>
       <ul className="mt-7 space-y-4">
         {links.map((link) => (

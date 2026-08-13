@@ -11,6 +11,11 @@ export const navLinks: NavLink[] = [
   { key: "nav.certificates", href: "/certificates" },
   { key: "nav.contact", href: "/contact" },
 ];
+export const navLinksMenu: NavLink[] = [
+  { key: "nav.home", href: "/" },
+  { key: "nav.products", href: "/products" },
+  { key: "nav.certificates", href: "/certificates" },
+];
 
 export const footerProductLinks: NavLink[] = [
   {
