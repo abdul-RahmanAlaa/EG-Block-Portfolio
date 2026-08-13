@@ -30,8 +30,8 @@ export default function Contact() {
 
   const socialLinks = [
     { href: "https://www.linkedin.com/company/egblock/", label: "LinkedIn", Icon: Linkedin },
-    { href: "https://www.instagram.com/egblock/", label: "Instagram", Icon: Instagram },
     { href: "https://www.facebook.com/egblock/", label: "Facebook", Icon: Facebook },
+    { href: "https://www.instagram.com/egblock/", label: "Instagram", Icon: Instagram },
   ];
 
   function onSubmit(data: ContactForm) {
