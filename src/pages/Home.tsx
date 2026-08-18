@@ -308,7 +308,7 @@ export default function Home() {
             {/* <SectionIntro tag={t("home.download.tag")} title={t("home.download.mainTitle")} centered={true} className="mb-12" /> */}
 
             {/* Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {downloadItems.map((item) => (
                 <Card key={item.key} className="overflow-hidden border border-gray-100 bg-white shadow-md flex flex-col justify-between hover:shadow-lg transition-shadow">
                   <CardHeader className="p-6 pb-0">
@@ -330,7 +330,7 @@ export default function Home() {
                   </CardContent>
                 </Card>
               ))}
-            </div>
+            </div> */}
           </div>
         </section>
       </section>

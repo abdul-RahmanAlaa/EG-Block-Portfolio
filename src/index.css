@@ -286,6 +286,7 @@
     inset: -1px;
   }
   .font-heading {
+    cursor: pointer;
     font-family: var(--font-heading);
   }
   .font-body {

@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import { motion } from "framer-motion";
 import { downloads } from "@/data/downloads";
 import DownloadCard from "@/components/DownloadCard";
 
@@ -16,15 +15,11 @@ export default function Downloads() {
             alt="Background" 
             className="w-full h-full object-cover opacity-20"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-brand-dark/80 via-brand-dark to-brand-dark" />
+          <div className="absolute inset-0 bg-linear-to-b from-brand-dark/80 via-brand-dark to-brand-dark" />
         </div>
         
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
+          <div>
             <div className="flex items-center gap-3 mb-6 justify-center">
               <div className="h-px w-12 bg-primary" />
               <span className="text-primary font-heading font-semibold uppercase tracking-[0.3em] text-sm">
@@ -40,7 +35,7 @@ export default function Downloads() {
             <p className="font-body text-gray-400 text-lg max-w-2xl mx-auto">
               {t("downloads.hero.subtitle")}
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -48,16 +43,10 @@ export default function Downloads() {
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {downloads.map((item, index) => (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-              >
+            {downloads.map((item) => (
+              <div key={item.id}>
                 <DownloadCard item={item} />
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -91,3 +80,4 @@ export default function Downloads() {
     </main>
   );
 }
+
