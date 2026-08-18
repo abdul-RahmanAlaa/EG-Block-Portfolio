@@ -636,7 +636,35 @@
       "description": "Precision-formed curbstones for road separation, garden edging, and vehicle barriers."
     }
   },
+  "downloads": {
+    "hero": {
+      "tag": "Resources",
+      "title": "Download Center",
+      "subtitle": "Access our latest product catalogs, technical specifications, and quality certifications."
+    },
+    "banner": {
+      "title": "DOWNLOAD CENTER",
+      "subtitle": "Get our latest catalogs and technical documents",
+      "cta": "FIND OUT MORE"
+    },
+    "items": {
+      "companyProfile": {
+        "title": "Company Profile",
+        "description": "Comprehensive overview of EG Block's history, facilities, and product range."
+      },
+      "productBrochure": {
+        "title": "Product Brochure",
+        "description": "Detailed specifications for our hollow blocks, interlock pavers, and curbstones."
+      },
+      "qualityTests": {
+        "title": "Quality Assurance Testing",
+        "description": "Certified laboratory test results confirming compliance with Egyptian Standards (ES 1292-2015)."
+      }
+    },
+    "btnDownload": "Download (PDF)"
+  },
   "common": {
+
     "featured": "Featured",
     "esStandard": "ES 1292-2015",
     "viewDetails": "View Details",

@@ -11,6 +11,8 @@ import ProductCard from "@/components/ProductCard";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { LogosAnimation } from "@/components/LogosAnimation";
 
+import DownloadBanner from "@/components/DownloadBanner";
+
 export default function Home() {
   const { t } = useTranslation();
 
@@ -332,6 +334,7 @@ export default function Home() {
           </div>
         </section>
       </section>
+      <DownloadBanner />
     </main>
   );
 }
