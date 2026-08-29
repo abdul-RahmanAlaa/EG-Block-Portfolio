@@ -83,15 +83,15 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-18 lg:py-18">
           <div className="max-w-5xl">
             <div className="flex items-center gap-3 mb-6    ">
               <div className="h-px w-12 bg-primary" />
               <span className="text-primary font-heading font-semibold uppercase tracking-[0.3em] text-sm">{t("home.hero.tag")}</span>
             </div>
-            <h1 className="font-heading font-black text-3xl sm:text-5xl lg:text-7xl text-white leading-[1.1] tracking-[-0.02em] uppercase " data-testid="hero-heading">
-              <span className="block">{t("home.hero.line1")}</span>
-              <span className="text-primary block">{t("home.hero.line2")}</span>
+            <h1 className="font-heading font-black text-3xl sm:text-5xl lg:text-7xl text-white leading-\[1\.0\] tracking-[-0.02em] uppercase " data-testid="hero-heading">
+              <span className="block -mt-3">{t("home.hero.line1")}</span>
+              <span className="text-primary block mt-3">{t("home.hero.line2")}</span>
               <span className=" block">{t("home.hero.line3")}</span>
             </h1>
             <p className="text-gray-400 text-lg lg:text-xl max-w-2xl mb-10 leading-[1.8] font-body" data-testid="hero-description">
@@ -174,7 +174,7 @@ export default function Home() {
             {categories.map((cat) => (
               <Link key={cat.id} href={`/products?category=${cat.id}`}>
                 <div
-                  className={`relative overflow-hidden bg-linear-to-b ${categoryGradient[cat.id]} p-8 cursor-pointer group hover:-translate-y-1 transition-all duration-300 hover:border-primary/50 border border-white/10 min-h-[340px] flex flex-col justify-between`}
+                  className={`relative overflow-hidden bg-linear-to-b ${categoryGradient[cat.id]} p-8 cursor-pointer group hover:-translate-y-1 transition-all duration-300 hover:border-primary/50 border border-white/10 min-h-\[340px\] flex flex-col justify-between`}
                   data-testid={`category-card-${cat.id}`}>
                   {categoryImages[cat.id] && (
                     <img
@@ -227,7 +227,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
             <div>
-              <h2 className="font-heading font-black text-4xl lg:text-5xl text-white uppercase leading-[1.25] tracking-[-0.02em]">
+              <h2 className="font-heading font-black text-4xl lg:text-5xl text-white uppercase leading-\[1\.25\] tracking-[-0.02em]">
                 {t("home.cta.title1")}
                 <br />
                 {t("home.cta.title2")}

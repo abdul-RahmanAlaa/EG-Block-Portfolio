@@ -30,9 +30,9 @@
     },
     "stats": {
       "years": { "value": "14+", "label": "سنوات من الخبرة" },
-      "companies": { "value": "3", "label": "شركات متحدة" },
-      "contractors": { "value": "30+", "label": "من كبار المقاولين" },
-      "standards": { "value": "100%", "label": "وفق المواصفات المصرية" }
+      "companies": { "value": "5", "label": "خطوط إنتاج حديثة" },
+      "contractors": { "value": "30+", "label": "شريك ونموذج نجاح" },
+      "standards": { "value": "100%", "label": "مطابقة للمواصفات القياسية" }
     },
     "intro": {
       "tag": "من نحن",
