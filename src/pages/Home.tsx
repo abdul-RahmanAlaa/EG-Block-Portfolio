@@ -168,13 +168,13 @@ export default function Home() {
 
       {/* PRODUCT CATEGORIES */}
       <section className="bg-gray-900 py-20 lg:py-28" data-testid="categories-section">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto  px-4 sm:px-6 lg:px-8">
           <SectionIntro tag={t("home.categories.tag")} title={t("home.categories.title")} dark />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {categories.map((cat) => (
-              <Link key={cat.id} href={`/products?category=${cat.id}`}>
+              <Link className="block h-full" key={cat.id} href={`/products?category=${cat.id}`}>
                 <div
-                  className={`relative overflow-hidden bg-linear-to-b ${categoryGradient[cat.id]} p-8 cursor-pointer group hover:-translate-y-1 transition-all duration-300 hover:border-primary/50 border border-white/10 min-h-\[340px\] flex flex-col justify-between`}
+                  className={`h-full flex flex-col relative overflow-hidden bg-linear-to-b ${categoryGradient[cat.id]} p-8 cursor-pointer group hover:-translate-y-1 transition-all duration-300 hover:border-primary/50 border border-white/10 min-h-\[340px\] flex flex-col justify-between`}
                   data-testid={`category-card-${cat.id}`}>
                   {categoryImages[cat.id] && (
                     <img
