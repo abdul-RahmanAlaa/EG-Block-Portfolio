@@ -11,7 +11,7 @@ const locations = [
   },
   {
     translationKey: "contact.locations.giza.address",
-    href: "https://www.google.com/maps/place/33R5%2B3RM,+Kerdasa,+Giza+Governorate+3651632/@30.090387,31.0594905,225m/data=!3m1!1e3!4m5!3m4!1s0x14585ca4ace58833:0xe518373c68b67b7a!8m2!3d30.0902125!4d31.0595469",
+    href: "https://maps.app.goo.gl/5x4kLiAait69Z75A8",
   },
 ];
 
