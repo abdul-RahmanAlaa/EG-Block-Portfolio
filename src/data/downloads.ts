@@ -13,7 +13,7 @@ export const downloads: DownloadItem[] = [
     titleKey: "downloads.items.companyProfile.title",
     descriptionKey: "downloads.items.companyProfile.description",
     thumbnail: "/images/imgs-Downlods/EG-Block-Company-Profile.jpg",
-    pdfUrl: "https://drive.google.com/file/d/1Fc4i5hnKPyLzeBP7BJUy86MCqGwsYUx5/view?usp=sharing",
+    pdfUrl: "https://drive.google.com/file/d/1Y3HkjBaaA8BdCc51bi_slZL59HD5OMG7/view?usp=sharing",
     category: "catalog",
   },
   {
@@ -21,7 +21,7 @@ export const downloads: DownloadItem[] = [
     titleKey: "downloads.items.productBrochure.title",
     descriptionKey: "downloads.items.productBrochure.description",
     thumbnail: "/images/imgs-Downlods/EG-Block-Brochure.jpg",
-    pdfUrl: "https://drive.google.com/file/d/10aiVkpzU_YA7PW6l9gOikchgq7D4mL0K/view?usp=sharing",
+    pdfUrl: "https://drive.google.com/file/d/1DRFlhHf3KUpQp9nT3qiWFw1r7ruFpBSm/view?usp=sharing",
     category: "catalog",
   },
   {
@@ -29,7 +29,7 @@ export const downloads: DownloadItem[] = [
     titleKey: "downloads.items.qualityTests.title",
     descriptionKey: "downloads.items.qualityTests.description",
     thumbnail: "/images/imgs-Downlods/EG-Block-Quality.jpg",
-    pdfUrl: "https://drive.google.com/file/d/11I3KredmKhE2686JkXJUW_SjMhijCjcL/view?usp=sharing",
+    pdfUrl: "https://drive.google.com/file/d/1KVrSB2UYV9eBZ75YRGTHHYU5QZxJQC5z/view?usp=sharing",
     category: "technical",
   },
 ];
