@@ -9,7 +9,7 @@ export const categoryImages: Record<string, string> = {
   "hollow-blocks": `${BASE}/block-10x20x40.jpg`,
   "solid-bricks": `${BASE}/solid-6x10x20.jpg`,
   interlock: `${BASE}/interlock-rectangular-6x10x20-8x10x20.jpg`,
-  curbstones: `${BASE}/cs-medium-50.png`,
+  curbstones: `${BASE}/Medium Curbstone.webp`,
 };
 
 export const productImages: Record<string, string> = {
@@ -22,9 +22,9 @@ export const productImages: Record<string, string> = {
   "il-rect-6": `${BASE}/interlock-rectangular-6x10x20-8x10x20.jpg`,
   "il-hex-6": `${BASE}/interlock-hexagonal-6x20x23-8x20x23.jpg`,
   "il-ishape-6": `${BASE}/interlock-i-shape-6x16-5x20-8x16-5x20.jpg`,
-  "cs-medium-50": `${BASE}/cs-medium-50.png`,
-  "cs-medium-100": `${BASE}/cs-medium-100.png`,
-  "cs-garden-8": `${BASE}/cs-garden-8.png`,
+  "cs-medium-50": `${BASE}/Medium Curbstone.webp`,
+  "cs-medium-100": `${BASE}/Barrier Curbstone.webp`,
+  "cs-garden-8": `${BASE}/Garden Curbstone.webp`,
 };
 
 export const heroImage = u("1581094794329-c8112a89af12", 1920, 1080);

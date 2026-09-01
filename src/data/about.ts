@@ -12,12 +12,12 @@ import {
 
 export const aboutStats: { value: string; labelKey: string; icon: LucideIcon }[] = [
   { value: "14+", labelKey: "about.stats.years", icon: Clock },
-  { value: "3", labelKey: "about.stats.companies", icon: Factory },
+  { value: "5", labelKey: "about.stats.companies", icon: Factory },
   { value: "4", labelKey: "about.stats.categories", icon: Wrench },
   { value: "30+", labelKey: "about.stats.contractors", icon: Users },
 ];
 
-export const milestones = ["2014", "2016", "2018", "2020", "2023"] as const;
+export const milestones = ["2014", "2016", "2018", "2020", "2023", "2026"] as const;
 
 export const whyChooseUs: { key: string; icon: LucideIcon }[] = [
   { key: "turkishMachinery", icon: Factory },

@@ -3,12 +3,13 @@ export const websiteUrl = "http://www.egblock.co";
 export const websiteLabel = "www.egblock.co";
 
 export const phonesNumbers = [
-  "011 1647 7771",
+  "+2011 1647 7771",
   // "010 5555 1088",
   // "010 5555 1077",
-  "010 4054 7777",
-  "010 5555 1022",
-  "010 5555 1033",
+  "+2010 4054 7777",
+  "+2010 5555 1022",
+  "+2010 5555 1033",
+  // "011 1647 7771",
 ];
 
 export const quickContactPhone = "011 1647 7771";

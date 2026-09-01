@@ -48,7 +48,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16 lg:h-18">
           {/* Logo */}
           <Link href="/" data-testid="nav-logo">
-            <img className="sm:h-10 h-8 mt-2" src="/logo.png" alt="logo" />
+            <img className="sm:h-14 h-11  m-2" src="/logo.png" alt="logo" />
           </Link>
 
           {/* Desktop Nav */}

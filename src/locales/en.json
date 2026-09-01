@@ -10,6 +10,7 @@
   },
   "footer": {
     "tagline": "Egypt's premier construction materials manufacturer. Built on a foundation of quality, innovation, and trust since our founding.",
+    "menu": "Menu",
     "products": "Products",
     "company": "Company",
     "contact": "Contact",
@@ -22,16 +23,16 @@
       "line1": "Building Egypt",
       "line2": " with Premium",
       "line3": "Cement Products",
-      "description": "Egypt's leading manufacturer of all types of concrete products, including hollow blocks, solid bricks, interlock pavers, and curbstones. Products built to last, delivered on time.",
+      "description": "Egypt's leading manufacturer of all types of cement products, including hollow blocks, solid bricks, interlock pavers, and curbstones. Products built to last, delivered on time.",
       "btnProducts": "View Products",
       "btnContact": "Contact Us",
       "scroll": "Scroll"
     },
     "stats": {
       "years": { "value": "14+", "label": "Years of Experience" },
-      "companies": { "value": "3", "label": "Companies Merged" },
-      "contractors": { "value": "30+", "label": "Major Contractors" },
-      "standards": { "value": "100%", "label": "Egyptian Standards" }
+      "companies": { "value": "5", "label": "Automated Production Lines" },
+      "contractors": { "value": "30+", "label": "Trusted Partners & Contractors" },
+      "standards": { "value": "100%", "label": "Egyptian Standard Compliant" }
     },
     "intro": {
       "tag": "Who We Are",
@@ -92,9 +93,9 @@
     },
     "stats": {
       "years": "Years of Excellence",
-      "companies": "Merged Companies",
+      "companies": "Automated Production Lines",
       "categories": "Product Categories",
-      "contractors": "Major Contractors"
+      "contractors": "Trusted Partners & Contractors"
     },
     "story": {
       "tag": "Our Story",
@@ -110,7 +111,8 @@
       "2016": "Investment in state-of-the-art Turkish production machinery",
       "2018": "Expansion to three factory locations across Egypt",
       "2020": "Partnership with Egypt's top 30+ real-estate contractors",
-      "2023": "ISO-compliant processes, Egyptian Standards (1292-2015) certified"
+      "2023": "ISO-compliant processes, Egyptian Standards (1292-2015) certified",
+      "2026": "Adding a new production line to boost capacity"
     },
     "direction": {
       "tag": "Direction",
@@ -400,7 +402,7 @@
       "standards": ["Egyptian Standard (1292-2015)"]
     },
     "cs-medium-100": {
-      "name": "Medium Curbstone 100×30×15/12",
+      "name": "Barrier Curbstone 100×30×15/12",
       "dimensions": "Length: 100 cm × Height: 30 cm × Width: 15/12 cm",
       "weight": "Approximately 90 kg",
       "density": "2200 kg/m³",
@@ -584,11 +586,15 @@
       "submit": "Send Message"
     },
     "info": {
-      "tag": "Contact Info",
-      "title": "Reach Us Directly",
+      "tag": "Contact Information",
+      "title": "Connect with Our Team",
+      "socialTitle": "Follow Us",
+      "socialDescription": "Stay connected with EG Block through social media.",
+      "emailDescription": "We typically reply within 24 hours.",
+      "phoneDescription": "Speak directly with our team for quotes, delivery schedules, and project support.",
       "phones": "Phone Numbers",
       "email": "Email",
-      "hours": "Working Hours",
+      "hours": "Business Hours",
       "satToThu": "Saturday – Thursday",
       "satHours": "8:00 AM – 6:00 PM",
       "friday": "Friday",
@@ -631,7 +637,35 @@
       "description": "Precision-formed curbstones for road separation, garden edging, and vehicle barriers."
     }
   },
+  "downloads": {
+    "hero": {
+      "tag": "Resources",
+      "title": "Download Center",
+      "subtitle": "Access our latest product catalogs, technical specifications, and quality certifications."
+    },
+    "banner": {
+      "title": "DOWNLOAD CENTER",
+      "subtitle": "Get our latest catalogs and technical documents",
+      "cta": "FIND OUT MORE"
+    },
+    "items": {
+      "companyProfile": {
+        "title": "Certifications",
+        "description": "Comprehensive overview of EG Block's approved usage across major real estate and construction projects."
+      },
+      "productBrochure": {
+        "title": "Product Brochure",
+        "description": "Detailed specifications for our hollow blocks, interlock pavers, and curbstones."
+      },
+      "qualityTests": {
+        "title": "Quality Assurance Testing",
+        "description": "Certified laboratory test results confirming compliance with Egyptian Standards (ES 1292-2015)."
+      }
+    },
+    "btnDownload": "Download (PDF)"
+  },
   "common": {
+
     "featured": "Featured",
     "esStandard": "ES 1292-2015",
     "viewDetails": "View Details",

@@ -13,6 +13,8 @@ import ProductDetail from "@/pages/ProductDetail";
 import Projects from "@/pages/Projects";
 import Certificates from "@/pages/Certificates";
 import Contact from "@/pages/Contact";
+
+import Downloads from "@/pages/Downloads";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -62,6 +64,7 @@ function Router() {
         <Route path="/projects" component={Projects} />
         <Route path="/certificates" component={Certificates} />
         <Route path="/contact" component={Contact} />
+        <Route path="/downloads" component={Downloads} />
         <Route component={NotFound} />
       </Switch>
       <Footer />

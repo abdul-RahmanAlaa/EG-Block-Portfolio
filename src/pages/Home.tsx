@@ -11,6 +11,8 @@ import ProductCard from "@/components/ProductCard";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { LogosAnimation } from "@/components/LogosAnimation";
 
+import DownloadBanner from "@/components/DownloadBanner";
+
 export default function Home() {
   const { t } = useTranslation();
 
@@ -55,6 +57,7 @@ export default function Home() {
 
       <section className="relative min-h-screen flex items-center pt-8" data-testid="hero-section">
         <div className="absolute inset-0 bg-brand-dark" />
+        {/* <img src="/images/products/car.webp" alt="car Photo" className="absolute opacity-50 right-0 top-1/2 -translate-y-1/3 w-1/2 max-w-2xl h-auto object-contain z-10" /> */}
         <div
           className="absolute inset-0 opacity-[0.04]"
           style={{
@@ -80,15 +83,15 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-18 lg:py-18">
           <div className="max-w-5xl">
             <div className="flex items-center gap-3 mb-6    ">
               <div className="h-px w-12 bg-primary" />
               <span className="text-primary font-heading font-semibold uppercase tracking-[0.3em] text-sm">{t("home.hero.tag")}</span>
             </div>
-            <h1 className="font-heading font-black text-3xl sm:text-5xl lg:text-7xl text-white leading-[1.1] tracking-[-0.02em] uppercase " data-testid="hero-heading">
-              <span className="block">{t("home.hero.line1")}</span>
-              <span className="text-primary block">{t("home.hero.line2")}</span>
+            <h1 className="font-heading font-black text-3xl sm:text-5xl lg:text-7xl text-white leading-\[1\.0\] tracking-[-0.02em] uppercase " data-testid="hero-heading">
+              <span className="block -mt-3">{t("home.hero.line1")}</span>
+              <span className="text-primary block mt-3">{t("home.hero.line2")}</span>
               <span className=" block">{t("home.hero.line3")}</span>
             </h1>
             <p className="text-gray-400 text-lg lg:text-xl max-w-2xl mb-10 leading-[1.8] font-body" data-testid="hero-description">
@@ -165,13 +168,13 @@ export default function Home() {
 
       {/* PRODUCT CATEGORIES */}
       <section className="bg-gray-900 py-20 lg:py-28" data-testid="categories-section">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto  px-4 sm:px-6 lg:px-8">
           <SectionIntro tag={t("home.categories.tag")} title={t("home.categories.title")} dark />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {categories.map((cat) => (
-              <Link key={cat.id} href={`/products?category=${cat.id}`}>
+              <Link className="block h-full" key={cat.id} href={`/products?category=${cat.id}`}>
                 <div
-                  className={`relative overflow-hidden bg-linear-to-b ${categoryGradient[cat.id]} p-8 cursor-pointer group hover:-translate-y-1 transition-all duration-300 hover:border-primary/50 border border-white/10 min-h-[340px] flex flex-col justify-between`}
+                  className={`h-full flex flex-col relative overflow-hidden bg-linear-to-b ${categoryGradient[cat.id]} p-8 cursor-pointer group hover:-translate-y-1 transition-all duration-300 hover:border-primary/50 border border-white/10 min-h-\[340px\] flex flex-col justify-between`}
                   data-testid={`category-card-${cat.id}`}>
                   {categoryImages[cat.id] && (
                     <img
@@ -305,7 +308,7 @@ export default function Home() {
             {/* <SectionIntro tag={t("home.download.tag")} title={t("home.download.mainTitle")} centered={true} className="mb-12" /> */}
 
             {/* Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {downloadItems.map((item) => (
                 <Card key={item.key} className="overflow-hidden border border-gray-100 bg-white shadow-md flex flex-col justify-between hover:shadow-lg transition-shadow">
                   <CardHeader className="p-6 pb-0">
@@ -327,10 +330,11 @@ export default function Home() {
                   </CardContent>
                 </Card>
               ))}
-            </div>
+            </div> */}
           </div>
         </section>
       </section>
+      <DownloadBanner />
     </main>
   );
 }
